@@ -604,7 +604,12 @@ switch, and train the network itself to switch less while staying accurate.
   8 cores, 7.4 GB RAM + 8 GB swap. `runs/` copied from the MacBook over
   Tailscale (4,683 files, 3.97 GB); every file's SHA-256 matches the Mac
   copy and all 12 step 4.5 model/manifest hashes match the tracked summary.
-  No `.venv` or open-source FPGA tools are installed on this machine yet.
+  `.venv` now matches the Mac's torch 2.15.0 (CPU build), numpy 2.5.4,
+  scikit-learn 1.9.1, scipy 1.18.1 and pytest 9.2.0, but on Python 3.12.13
+  (Mac: 3.13.7). Icarus 13.0 from EPEL (same as the Mac); Yosys and nextpnr
+  are not packaged for Rocky 10 and are not installed. Full suite here:
+  **313 passed, 24 skipped (all for Yosys/nextpnr), 0 failed**, after
+  fixing a fixture that errored instead of skipping without Yosys (`2d536f6`).
   Installed **Radiant 2026.1.1** (with QuestaSim) under `~/lscc/radiant/`
   with the free node-locked Radiant Base license (`LSC_RADIANT`). Rocky 10.2
   is not a Lattice-supported OS (2026.1 lists RHEL 8.10/9.6, Ubuntu
