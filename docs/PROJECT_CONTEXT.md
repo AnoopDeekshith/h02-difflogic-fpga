@@ -600,6 +600,26 @@ switch, and train the network itself to switch less while staying accurate.
   also has a Windows laptop. Next: prepare design files and instructions for
   the installed tool. Hold 4.14 until the professor replies. See
   [Nov 19 discussion](discussions/2026-11-19-paper-direction-power-tools-and-professor-update.md).
+- **Linux machine and Radiant setup (Nov 21):** x86_64 Rocky Linux 10.2,
+  8 cores, 7.4 GB RAM + 8 GB swap. `runs/` copied from the MacBook over
+  Tailscale (4,683 files, 3.97 GB); every file's SHA-256 matches the Mac
+  copy and all 12 step 4.5 model/manifest hashes match the tracked summary.
+  No `.venv` or open-source FPGA tools are installed on this machine yet.
+  Installed **Radiant 2026.1.1** (with QuestaSim) under `~/lscc/radiant/`
+  with the free node-locked Radiant Base license (`LSC_RADIANT`). Rocky 10.2
+  is not a Lattice-supported OS (2026.1 lists RHEL 8.10/9.6, Ubuntu
+  22.04/24.04); `libxcrypt-compat` and `libXt` were added. The 24-bit counter
+  smoke design for iCE40UP5K-SG48I at 12 MHz completed LSE synthesis,
+  map, PAR and bitstream export with 0 errors: 28 LUT4, 24 registers,
+  pins 35/11 located, no setup/hold violations, 77.84 MHz estimate. Counter
+  only, not DLGN timing. Scripted `pwc_*` power runs work, but the first
+  attempt did not load the routed design (empty logic/clock tables,
+  0 W dynamic). The iCE40UP power model reports status **Preliminary**.
+  Radiant help says VCD import fills **frequency and activity-factor cells
+  per clock domain** and needs a post-PAR timing-simulation netlist. Whether
+  it uses per-net activity or one average per clock domain is unverified and
+  decides how much the estimate adds beyond mapped toggle counts. Evidence:
+  `runs/radiant_smoke.try1/` (missing-library errors) and `.try2/` (clean).
 - **Next research decision:** assess the proposed energy pilot before more
   weaker-lambda tuning. Do not promote lambda 0.3 as a robust default,
   cherry-pick seed 3 or relabel failed accuracy decisions. Step 4.6's own
