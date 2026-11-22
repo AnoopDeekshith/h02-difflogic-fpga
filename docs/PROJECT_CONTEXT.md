@@ -637,6 +637,12 @@ switch, and train the network itself to switch less while staying accurate.
   per-domain AF. How `pwc_set_afpervcd` derives that AF from a VCD is still
   untested. Evidence: `runs/radiant_smoke.try2/gui_calc.pcf`, `p6_af10.csv`,
   `p6_af20.csv`.
+- **Decision (Nov 21):** Anoop chose to **pause power-tool work until the
+  professor answers** whether a device power estimate is essential, and to
+  tell him the Radiant per-clock-domain finding. If an estimate is needed,
+  Vivado (per-net SAIF activity, Artix-7, separate device experiment) is the
+  leading option; Radiant remains usable only as a labelled per-domain vendor
+  estimate. Icarus (EPEL `iverilog` 13.0) is not yet installed. 4.14 stays on hold.
 - **Next research decision:** assess the proposed energy pilot before more
   weaker-lambda tuning. Do not promote lambda 0.3 as a robust default,
   cherry-pick seed 3 or relabel failed accuracy decisions. Step 4.6's own
