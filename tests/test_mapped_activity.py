@@ -252,6 +252,11 @@ def test_window_starting_at_or_after_trace_end_rejected(tmp_path, start):
 
 @pytest.fixture(scope='module')
 def toy_mapped(tmp_path_factory):
+    # Needs both tools. Check Yosys explicitly: make_capture only skips when
+    # Icarus is missing, so with Icarus but no Yosys this used to error.
+    for tool in ('yosys', 'iverilog'):
+        if not shutil.which(tool):
+            pytest.skip('Native Yosys and Icarus required for mapped-activity verification')
     from capture_mapped_activity import capture
     folder = tmp_path_factory.mktemp('mapped-real-tools')
     baseline = folder/'baseline'
