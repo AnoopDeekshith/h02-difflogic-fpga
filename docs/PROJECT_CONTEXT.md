@@ -620,6 +620,23 @@ switch, and train the network itself to switch less while staying accurate.
   it uses per-net activity or one average per clock domain is unverified and
   decides how much the estimate adds beyond mapped toggle counts. Evidence:
   `runs/radiant_smoke.try1/` (missing-library errors) and `.try2/` (clean).
+- **Radiant power-model structure (Nov 21):** scripted `pwc_new_project`
+  always stays in Estimation mode; `pwccalwrap` reports "Cannot get Radiant
+  project". The Radiant GUI's Power Calculator crashes (SIGSEGV in
+  `QTableView::paintEvent`); GUI OpenGL needed
+  `LD_PRELOAD=/usr/lib64/libstdc++.so.6` because Radiant bundles
+  GLIBCXX_3.4.28 and Rocky 10 Mesa needs 3.4.33 (launcher `~/bin/radiant-gui`).
+  The **standalone** `powercal` GUI loaded the routed counter `.udb` in
+  Calculation mode; the saved `.pcf` then calculates from `radiantc`.
+  The `.pcf` stores the design as **one row per clock domain**: frequency,
+  one activity factor and resource counts (counter: 26 LUT, 24 FF, 13 carry,
+  routing-wire-type counts), plus a combinatorial row; no per-net list.
+  At 12 MHz, logic dynamic power is 11 µW at AF 10% and 22 µW at AF 20%
+  (exactly linear). So a Radiant iCE40UP estimate weights activity by
+  resource counts, not by each net's own load; VCD import can only change the
+  per-domain AF. How `pwc_set_afpervcd` derives that AF from a VCD is still
+  untested. Evidence: `runs/radiant_smoke.try2/gui_calc.pcf`, `p6_af10.csv`,
+  `p6_af20.csv`.
 - **Next research decision:** assess the proposed energy pilot before more
   weaker-lambda tuning. Do not promote lambda 0.3 as a robust default,
   cherry-pick seed 3 or relabel failed accuracy decisions. Step 4.6's own
