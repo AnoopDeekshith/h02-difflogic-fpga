@@ -6,8 +6,11 @@ import math
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from dlgn.uart_export import UART_SOURCES  # noqa: E402
 SYNTH_FILES = ("dlgn_top.sv", "uart.sv", "dlgn_uart.sv", "board_top.sv", "params.json",
                "synth_uart.json", "synth_uart_stat.txt")
 
@@ -32,9 +35,19 @@ def check_synth(folder):
     for name, expected in manifest["files"].items():
         if digest(folder/name) != expected:
             raise ValueError(f"Stale synthesis artifact {name}; export/synthesize again")
-    for name in ("uart.sv", "dlgn_uart.sv"):
-        if digest(folder/name) != digest(ROOT/"rtl"/name):
-            raise ValueError(f"Export contains outdated {name}; export/synthesize again")
+    # The exported UART pair must equal one counter encoding's current sources
+    # exactly; a Gray export (params.json counter_encoding) must match Gray.
+    matches = [enc for enc, sources in UART_SOURCES.items()
+               if all(digest(folder/name) == digest(ROOT/"rtl"/src) for name, src in sources.items())]
+    if not matches:
+        raise ValueError("Export contains outdated uart.sv/dlgn_uart.sv; export/synthesize again")
+    try:
+        declared = json.loads((folder/"params.json").read_text()).get("counter_encoding", "binary")
+    except (ValueError, AttributeError):
+        declared = "binary"  # only exports with valid JSON can declare a non-default encoding
+    if declared not in matches:
+        raise ValueError(f"params.json declares {declared} counters but the export's UART sources "
+                         f"match {matches}; export/synthesize again")
     return manifest
 
 
