@@ -312,21 +312,35 @@ def _tool(name, sibling=None):
     return str(Path(path).resolve())
 
 
-def capture(n_images):
+ARCHIVED_SEED = 1   # implement_uart_ice40.sh routes with --seed 1
+
+
+def capture(n_images, export=EXPORT, implementation=IMPLEMENTATION, seed=ARCHIVED_SEED,
+            out_root=OUT_ROOT):
+    """Defaults reproduce step 3.9. Step 4.11 passes another validated export/
+    implementation (for example Gray counters) and placement seeds; only the
+    implementation's own seed must reproduce its archived bitstream exactly."""
     if type(n_images) is not int or not 1 <= n_images <= 450:
         raise ValueError('n_images must be 1..450')
-    archived = json.loads((IMPLEMENTATION/'validated_result.json').read_text())
-    if (IMPLEMENTATION/'status.txt').read_text().strip() != 'validated_route_passed':
+    if type(seed) is not int or seed < 1:
+        raise ValueError('seed must be a positive integer')
+    export, implementation, out_root = Path(export), Path(implementation), Path(out_root)
+    if implementation.parent.resolve() != export.resolve():
+        raise ValueError('Implementation must be an attempt folder inside the export')
+    archived = json.loads((implementation/'validated_result.json').read_text())
+    if (implementation/'status.txt').read_text().strip() != 'validated_route_passed':
         raise ValueError('Archived implementation is not a validated passing route')
+    nextpnr_args = list(NEXTPNR_ARGS)
+    nextpnr_args[nextpnr_args.index('--seed')+1] = str(seed)
     source_hashes = {str(p): digest(p) for p in SOURCE_FILES}
-    OUT_ROOT.mkdir(exist_ok=True)
-    folder = Path(tempfile.mkdtemp(prefix='timed-activity.', dir=OUT_ROOT))
+    out_root.mkdir(exist_ok=True)
+    folder = Path(tempfile.mkdtemp(prefix='timed-activity.', dir=out_root))
     report = folder/'result.json'
     result = dict(status='running', directory=str(folder), scope=__doc__.strip())
     report.write_text(json.dumps(result, indent=2)+'\n')
     try:
         for name in ('synth_uart.json', 'icebreaker_uart.pcf', 'icebreaker_uart.sdc'):
-            shutil.copyfile(IMPLEMENTATION/name, folder/name)
+            shutil.copyfile(implementation/name, folder/name)
             if digest(folder/name) != archived['input_files'][name]:
                 raise ValueError(f'Archived input {name} differs from validated record')
         # Bind the routed design to the model and saved inputs.
@@ -335,14 +349,14 @@ def capture(n_images):
         x = np.load(MODEL_RUN/'x_test_bits.npy')
         if not np.isin(x, (0, 1)).all():
             raise ValueError('Saved inputs must be 0/1')
-        params = json.loads((EXPORT/'params.json').read_text())
+        params = json.loads((export/'params.json').read_text())
         rtl, _ = emit_rtl(net, pipeline=False, head_pipeline=True)
-        manifest = json.loads((IMPLEMENTATION/'synth_manifest.json').read_text())
+        manifest = json.loads((implementation/'synth_manifest.json').read_text())
         if digest_text(rtl) != manifest['files']['dlgn_top.sv']:
             raise ValueError('Model does not regenerate the routed core RTL')
         write_vectors(net, x[:n_images], folder, params)
         for name in ('x.hex', 'exp_scores.hex', 'exp_class.hex'):
-            ref = (EXPORT/name).read_text().splitlines()[:n_images]
+            ref = (export/name).read_text().splitlines()[:n_images]
             if (folder/name).read_text().splitlines() != ref:
                 raise ValueError(f'Fresh NumPy {name} differs from export')
         tools = dict(nextpnr=_tool('nextpnr-ice40'), yosys=_tool('yosys'),
@@ -352,12 +366,15 @@ def capture(n_images):
         datdir = subprocess.check_output([tools['yosys-config'], '--datdir'], text=True).strip()
         library = Path(datdir)/'ice40/cells_sim.v'
         shutil.copyfile(library, folder/'cells_sim.v')
-        log = _run([tools['nextpnr']] + NEXTPNR_ARGS, folder, 'pnr.log', 1800)
-        if digest(folder/'routed_uart.asc') != archived['files']['routed_uart.asc']:
+        log = _run([tools['nextpnr']] + nextpnr_args, folder, 'pnr.log', 1800)
+        bitstream = digest(folder/'routed_uart.asc')
+        if seed == ARCHIVED_SEED and bitstream != archived['files']['routed_uart.asc']:
             raise ValueError('Re-route is not bit-identical to the archived bitstream')
         fmax = re.findall(r'Max frequency for clock .*?: ([0-9.]+) MHz \(PASS', log)
         if not fmax:
             raise ValueError('Re-route did not pass timing')
+        if 'ERROR:' in log or 'Routing complete.' not in log or 'Program finished normally.' not in log:
+            raise ValueError('Re-route log does not establish successful routing')
         routed = json.loads((folder/'routed_uart.json').read_text())
         renamed, sdf, rewritten, simple = rename_design(routed, (folder/'routed.sdf').read_text())
         (folder/'renamed.json').write_text(json.dumps(renamed)+'\n')
@@ -394,7 +411,10 @@ def capture(n_images):
             raise ValueError('Source changed during capture')
         result.update(
             status='passed', n_images=n_images, image_order='first N of saved test order',
-            implementation=str(IMPLEMENTATION), bitstream_sha256=archived['files']['routed_uart.asc'],
+            implementation=str(implementation), export=str(export),
+            counter_encoding=params.get('counter_encoding', 'binary'), placement_seed=seed,
+            bitstream_sha256=bitstream,
+            bitstream_matches_archive=bitstream == archived['files']['routed_uart.asc'],
             reroute_fmax_mhz=float(fmax[-1]), sdf_rewritten=rewritten,
             clock=dict(nominal_hz=12_000_000, simulated_period_ps=2*HALF_PS,
                        uart_clks_per_bit=params['hardware_clks_per_bit']),
@@ -432,4 +452,10 @@ def digest_text(text):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--n', type=int, default=8, help='images from the saved order (1..450)')
-    capture(ap.parse_args().n)
+    ap.add_argument('--export', type=Path, default=EXPORT, help='UART export folder (default: step 3.9)')
+    ap.add_argument('--implementation', type=Path, default=IMPLEMENTATION,
+                    help='validated implementation attempt inside the export')
+    ap.add_argument('--seed', type=int, default=ARCHIVED_SEED, help='nextpnr placement seed')
+    ap.add_argument('--out-root', type=Path, default=OUT_ROOT)
+    a = ap.parse_args()
+    capture(a.n, a.export, a.implementation, a.seed, a.out_root)
