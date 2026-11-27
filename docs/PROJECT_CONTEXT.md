@@ -606,10 +606,16 @@ switch, and train the network itself to switch less while staying accurate.
   copy and all 12 step 4.5 model/manifest hashes match the tracked summary.
   `.venv` now matches the Mac's torch 2.15.0 (CPU build), numpy 2.5.4,
   scikit-learn 1.9.1, scipy 1.18.1 and pytest 9.2.0, but on Python 3.12.13
-  (Mac: 3.13.7). Icarus 13.0 from EPEL (same as the Mac); Yosys and nextpnr
-  are not packaged for Rocky 10 and are not installed. Full suite here:
-  **313 passed, 24 skipped (all for Yosys/nextpnr), 0 failed**, after
-  fixing a fixture that errored instead of skipping without Yosys (`2d536f6`).
+  (Mac: 3.13.7). Icarus 13.0 from EPEL (same as the Mac). Without Yosys the
+  suite gave 313 passed / 24 skipped after fixing a fixture that errored
+  instead of skipping (`2d536f6`). **Nov 26:** built the Mac's Homebrew
+  source versions into `~/opt/oss-fpga` (linked from `~/bin`), each tarball
+  matching the Homebrew SHA-256: Yosys 0.63 (git 70a11c6, g++ 14.4.1),
+  IceStorm v1.1, nextpnr-0.11.1 (`-DARCH=ice40`). Full suite: **337 passed,
+  0 skipped** in 39.73 s. The step 2.5 counter flow reproduces 79.74 MHz and
+  a **byte-identical bitstream** to the Mac (`runs/toolchain_smoke.linux/`).
+  Same sources, different compiler; DLGN-scale outputs not yet compared.
+  Mac remains the main machine for the archived open-source flow.
   Installed **Radiant 2026.1.1** (with QuestaSim) under `~/lscc/radiant/`
   with the free node-locked Radiant Base license (`LSC_RADIANT`). Rocky 10.2
   is not a Lattice-supported OS (2026.1 lists RHEL 8.10/9.6, Ubuntu
