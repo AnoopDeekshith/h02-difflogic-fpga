@@ -614,8 +614,25 @@ switch, and train the network itself to switch less while staying accurate.
   IceStorm v1.1, nextpnr-0.11.1 (`-DARCH=ice40`). Full suite: **337 passed,
   0 skipped** in 39.73 s. The step 2.5 counter flow reproduces 79.74 MHz and
   a **byte-identical bitstream** to the Mac (`runs/toolchain_smoke.linux/`).
-  Same sources, different compiler; DLGN-scale outputs not yet compared.
-  Mac remains the main machine for the archived open-source flow.
+  Same sources, different compiler. **DLGN-scale outputs do not reproduce
+  across machines:** the archived UART board synthesizes to 3,444 LUT4 here vs
+  3,449 on the Mac, and nextpnr placement diverges at the first analytic-placer
+  iteration. Compare designs only within one machine. Mac remains the main
+  machine for the archived open-source flow.
+- **Step 4.11 second part (Nov 26, independently verified):** Gray-coded UART
+  bit timers and idle timeout counter (`--gray-counters`, new
+  `rtl/uart_gray.sv`/`rtl/dlgn_uart_gray.sv`; originals untouched),
+  lockstep-equivalent to binary on every clock. Both boards built on Linux,
+  seeds 1–3, SDF-timed 8-image captures: counter flip-flop toggles −48.2%,
+  converter LUT transitions ×11.5, routed-board transitions (clock once)
+  **+52.8%**; +85 LUT4, +88 packed cells, Fmax unchanged. Negative result for
+  this decode/±1/encode implementation; transitions, not energy. Untested
+  next lever: count less (pause the timeout counter when not needed), which
+  changes behaviour and needs Anoop's approval. Checklist: **66 tasks, 38
+  complete, 9 partial, 19 pending.** See
+  [walkthrough](steps/4.11-assess-gray-coding.md),
+  [results](results/step-4.11-gray-counters.json),
+  [review](reviews/step-4.11-gray-independent-review.md).
   Installed **Radiant 2026.1.1** (with QuestaSim) under `~/lscc/radiant/`
   with the free node-locked Radiant Base license (`LSC_RADIANT`). Rocky 10.2
   is not a Lattice-supported OS (2026.1 lists RHEL 8.10/9.6, Ubuntu

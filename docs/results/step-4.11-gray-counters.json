@@ -1,0 +1,943 @@
+{
+  "scope": "Step 4.11 (second part): binary vs Gray-coded UART counters on the routed board.",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "workload": {
+    "n_images": 8,
+    "samples": 325680
+  },
+  "rule": "A difference is claimed only when the seed ranges do not overlap.",
+  "summary": {
+    "board_timed_clock_once": {
+      "binary": {
+        "mean": 4024489.3333333335,
+        "min": 4023080,
+        "max": 4026428,
+        "values": [
+          4023960,
+          4026428,
+          4023080
+        ]
+      },
+      "gray": {
+        "mean": 6150483.333333333,
+        "min": 6143688,
+        "max": 6153956,
+        "values": [
+          6143688,
+          6153956,
+          6153806
+        ]
+      },
+      "gray_minus_binary_mean": 2125993.9999999995,
+      "relative_change": 0.5282642899289581,
+      "seed_ranges_separated": true
+    },
+    "board_timed_without_clock": {
+      "binary": {
+        "mean": 3373129.3333333335,
+        "min": 3371720,
+        "max": 3375068,
+        "values": [
+          3372600,
+          3375068,
+          3371720
+        ]
+      },
+      "gray": {
+        "mean": 5499123.333333333,
+        "min": 5492328,
+        "max": 5502596,
+        "values": [
+          5492328,
+          5502596,
+          5502446
+        ]
+      },
+      "gray_minus_binary_mean": 2125993.9999999995,
+      "relative_change": 0.6302734908474701,
+      "seed_ranges_separated": true
+    },
+    "interface_timed": {
+      "binary": {
+        "mean": 3340337.3333333335,
+        "min": 3338786,
+        "max": 3342120,
+        "values": [
+          3340106,
+          3342120,
+          3338786
+        ]
+      },
+      "gray": {
+        "mean": 5466278.666666667,
+        "min": 5459056,
+        "max": 5470048,
+        "values": [
+          5459056,
+          5470048,
+          5469732
+        ]
+      },
+      "gray_minus_binary_mean": 2125941.3333333335,
+      "relative_change": 0.6364451015526177,
+      "seed_ranges_separated": true
+    },
+    "interface_ff_timed": {
+      "binary": {
+        "mean": 1055117,
+        "min": 1055117,
+        "max": 1055117,
+        "values": [
+          1055117,
+          1055117,
+          1055117
+        ]
+      },
+      "gray": {
+        "mean": 546731,
+        "min": 546731,
+        "max": 546731,
+        "values": [
+          546731,
+          546731,
+          546731
+        ]
+      },
+      "gray_minus_binary_mean": -508386,
+      "relative_change": -0.48182902938726224,
+      "seed_ranges_separated": true
+    },
+    "interface_ff_settled": {
+      "binary": {
+        "mean": 1055117,
+        "min": 1055117,
+        "max": 1055117,
+        "values": [
+          1055117,
+          1055117,
+          1055117
+        ]
+      },
+      "gray": {
+        "mean": 546731,
+        "min": 546731,
+        "max": 546731,
+        "values": [
+          546731,
+          546731,
+          546731
+        ]
+      },
+      "gray_minus_binary_mean": -508386,
+      "relative_change": -0.48182902938726224,
+      "seed_ranges_separated": true
+    },
+    "interface_lut_timed": {
+      "binary": {
+        "mean": 248995.66666666666,
+        "min": 247849,
+        "max": 249985,
+        "values": [
+          249153,
+          249985,
+          247849
+        ]
+      },
+      "gray": {
+        "mean": 2871931.6666666665,
+        "min": 2862195,
+        "max": 2876943,
+        "values": [
+          2862195,
+          2876943,
+          2876657
+        ]
+      },
+      "gray_minus_binary_mean": 2622936.0,
+      "relative_change": 10.534062841789751,
+      "seed_ranges_separated": true
+    },
+    "interface_carry_timed": {
+      "binary": {
+        "mean": 2036224.6666666667,
+        "min": 2035820,
+        "max": 2037018,
+        "values": [
+          2035836,
+          2037018,
+          2035820
+        ]
+      },
+      "gray": {
+        "mean": 2047616,
+        "min": 2046344,
+        "max": 2050130,
+        "values": [
+          2050130,
+          2046374,
+          2046344
+        ]
+      },
+      "gray_minus_binary_mean": 11391.333333333256,
+      "relative_change": 0.005594340113746415,
+      "seed_ranges_separated": true
+    },
+    "core_timed": {
+      "binary": {
+        "mean": 31428,
+        "min": 31130,
+        "max": 31584,
+        "values": [
+          31130,
+          31584,
+          31570
+        ]
+      },
+      "gray": {
+        "mean": 31480.666666666668,
+        "min": 31184,
+        "max": 31908,
+        "values": [
+          31908,
+          31184,
+          31350
+        ]
+      },
+      "gray_minus_binary_mean": 52.66666666666788,
+      "relative_change": 0.001675788044631153,
+      "seed_ranges_separated": false
+    },
+    "fmax_mhz": {
+      "binary": {
+        "mean": 19.866666666666667,
+        "min": 19.58,
+        "max": 20.38,
+        "values": [
+          20.38,
+          19.58,
+          19.64
+        ]
+      },
+      "gray": {
+        "mean": 19.613333333333333,
+        "min": 19.51,
+        "max": 19.78,
+        "values": [
+          19.55,
+          19.78,
+          19.51
+        ]
+      },
+      "gray_minus_binary_mean": -0.25333333333333385,
+      "relative_change": -0.012751677852349019,
+      "seed_ranges_separated": false
+    },
+    "packed_logic_cells": {
+      "binary": {
+        "mean": 4157,
+        "min": 4157,
+        "max": 4157,
+        "values": [
+          4157,
+          4157,
+          4157
+        ]
+      },
+      "gray": {
+        "mean": 4245,
+        "min": 4245,
+        "max": 4245,
+        "values": [
+          4245,
+          4245,
+          4245
+        ]
+      },
+      "gray_minus_binary_mean": 88,
+      "relative_change": 0.021169112340630264,
+      "seed_ranges_separated": true
+    }
+  },
+  "runs": {
+    "binary": [
+      {
+        "capture": "runs/step4.11-gray/captures-uart_comb_head_binary/timed-activity.qwwvfkil",
+        "counter_encoding": "binary",
+        "placement_seed": 2,
+        "fmax_mhz": 20.38,
+        "packed_logic_cells": 4157,
+        "n_images": 8,
+        "samples": 325680,
+        "board_timed_clock_once": 4023960,
+        "board_timed_without_clock": 3372600,
+        "interface": {
+          "nets": 1067,
+          "timed": 3340106,
+          "settled": 2251852
+        },
+        "groups": {
+          "clock": {
+            "nets": 2,
+            "timed": 1302720,
+            "settled": 0
+          },
+          "global_buffer": {
+            "nets": 4,
+            "timed": 608,
+            "settled": 608
+          },
+          "io": {
+            "nets": 2,
+            "timed": 756,
+            "settled": 756
+          },
+          "core": {
+            "nets": 3243,
+            "timed": 31130,
+            "settled": 11680
+          },
+          "interface_ff": {
+            "nets": 647,
+            "timed": 1055117,
+            "settled": 1055117
+          },
+          "interface_lut": {
+            "nets": 345,
+            "timed": 249153,
+            "settled": 144905
+          },
+          "interface_carry": {
+            "nets": 75,
+            "timed": 2035836,
+            "settled": 1051830
+          }
+        },
+        "name_blocks": {
+          "rx_timer.next_state_logic": {
+            "nets": 11,
+            "timed": 705952,
+            "settled": 251264
+          },
+          "unclassified": {
+            "nets": 42,
+            "timed": 690636,
+            "settled": 690534
+          },
+          "idle_count.next_state_logic": {
+            "nets": 20,
+            "timed": 609200,
+            "settled": 207200
+          },
+          "idle_count.register": {
+            "nets": 22,
+            "timed": 416000,
+            "settled": 416000
+          },
+          "rx_timer.register": {
+            "nets": 4,
+            "timed": 383136,
+            "settled": 383136
+          },
+          "tx_timer.next_state_logic": {
+            "nets": 10,
+            "timed": 335319,
+            "settled": 128999
+          },
+          "rx_other": {
+            "nets": 70,
+            "timed": 126870,
+            "settled": 104832
+          },
+          "tx_timer.register": {
+            "nets": 5,
+            "timed": 52003,
+            "settled": 52003
+          },
+          "interface_other": {
+            "nets": 867,
+            "timed": 13214,
+            "settled": 11370
+          },
+          "tx_other": {
+            "nets": 16,
+            "timed": 7776,
+            "settled": 6514
+          }
+        },
+        "files_sha256": {
+          "result.json": "f8b566f1d0240e399e566baf468d204cfb4310cf1f9ddd81d021f3559a2bd845",
+          "net-ledger.json": "567496013300a6a02851e1f0ed1e8f1668fa9601f413f61de37b4ee119b4fdb0",
+          "counts_timed.txt": "1f07e6c274b302a89b94e6b15eb01b46775d620aaf993b627aaa3a3d4640007b",
+          "renamed.json": "b68d1207e95eacf961748d909e9f7782f4af05035d076f6cc3de4bcf113209df",
+          "pnr.log": "5cdb70f73fa789e63e1724077b61ea9843b7a77ded1106274c4c40254ec253b5"
+        }
+      },
+      {
+        "capture": "runs/step4.11-gray/captures-uart_comb_head_binary/timed-activity.uvjbsicl",
+        "counter_encoding": "binary",
+        "placement_seed": 1,
+        "fmax_mhz": 19.58,
+        "packed_logic_cells": 4157,
+        "n_images": 8,
+        "samples": 325680,
+        "board_timed_clock_once": 4026428,
+        "board_timed_without_clock": 3375068,
+        "interface": {
+          "nets": 1067,
+          "timed": 3342120,
+          "settled": 2251852
+        },
+        "groups": {
+          "clock": {
+            "nets": 2,
+            "timed": 1302720,
+            "settled": 0
+          },
+          "global_buffer": {
+            "nets": 4,
+            "timed": 608,
+            "settled": 608
+          },
+          "io": {
+            "nets": 2,
+            "timed": 756,
+            "settled": 756
+          },
+          "core": {
+            "nets": 3243,
+            "timed": 31584,
+            "settled": 11680
+          },
+          "interface_ff": {
+            "nets": 647,
+            "timed": 1055117,
+            "settled": 1055117
+          },
+          "interface_lut": {
+            "nets": 345,
+            "timed": 249985,
+            "settled": 144905
+          },
+          "interface_carry": {
+            "nets": 75,
+            "timed": 2037018,
+            "settled": 1051830
+          }
+        },
+        "name_blocks": {
+          "rx_timer.next_state_logic": {
+            "nets": 11,
+            "timed": 705952,
+            "settled": 251264
+          },
+          "unclassified": {
+            "nets": 42,
+            "timed": 690618,
+            "settled": 690534
+          },
+          "idle_count.next_state_logic": {
+            "nets": 20,
+            "timed": 610400,
+            "settled": 207200
+          },
+          "idle_count.register": {
+            "nets": 22,
+            "timed": 416000,
+            "settled": 416000
+          },
+          "rx_timer.register": {
+            "nets": 4,
+            "timed": 383136,
+            "settled": 383136
+          },
+          "tx_timer.next_state_logic": {
+            "nets": 10,
+            "timed": 334919,
+            "settled": 128999
+          },
+          "rx_other": {
+            "nets": 70,
+            "timed": 127894,
+            "settled": 104832
+          },
+          "tx_timer.register": {
+            "nets": 5,
+            "timed": 52003,
+            "settled": 52003
+          },
+          "interface_other": {
+            "nets": 867,
+            "timed": 13422,
+            "settled": 11370
+          },
+          "tx_other": {
+            "nets": 16,
+            "timed": 7776,
+            "settled": 6514
+          }
+        },
+        "files_sha256": {
+          "result.json": "65ef41976d705bdec875022db4b23e9cd95ec534e030e5dfca34454024273ef7",
+          "net-ledger.json": "567496013300a6a02851e1f0ed1e8f1668fa9601f413f61de37b4ee119b4fdb0",
+          "counts_timed.txt": "c2f119691732f38beb0654c5eff2ecb5ca54a03289dafd708e4128534e3100a3",
+          "renamed.json": "f4e81950fef19647e7065b2ac977c3a443c39d09177558e20af7e8d0978fa156",
+          "pnr.log": "34f27f76bf565a0511f8ad58fa8524bc921f59dced299dd69364a672ae3fc9b8"
+        }
+      },
+      {
+        "capture": "runs/step4.11-gray/captures-uart_comb_head_binary/timed-activity.wiiyzd3h",
+        "counter_encoding": "binary",
+        "placement_seed": 3,
+        "fmax_mhz": 19.64,
+        "packed_logic_cells": 4157,
+        "n_images": 8,
+        "samples": 325680,
+        "board_timed_clock_once": 4023080,
+        "board_timed_without_clock": 3371720,
+        "interface": {
+          "nets": 1067,
+          "timed": 3338786,
+          "settled": 2251852
+        },
+        "groups": {
+          "clock": {
+            "nets": 2,
+            "timed": 1302720,
+            "settled": 0
+          },
+          "global_buffer": {
+            "nets": 4,
+            "timed": 608,
+            "settled": 608
+          },
+          "io": {
+            "nets": 2,
+            "timed": 756,
+            "settled": 756
+          },
+          "core": {
+            "nets": 3243,
+            "timed": 31570,
+            "settled": 11680
+          },
+          "interface_ff": {
+            "nets": 647,
+            "timed": 1055117,
+            "settled": 1055117
+          },
+          "interface_lut": {
+            "nets": 345,
+            "timed": 247849,
+            "settled": 144905
+          },
+          "interface_carry": {
+            "nets": 75,
+            "timed": 2035820,
+            "settled": 1051830
+          }
+        },
+        "name_blocks": {
+          "rx_timer.next_state_logic": {
+            "nets": 11,
+            "timed": 705952,
+            "settled": 251264
+          },
+          "unclassified": {
+            "nets": 42,
+            "timed": 690620,
+            "settled": 690534
+          },
+          "idle_count.next_state_logic": {
+            "nets": 20,
+            "timed": 609200,
+            "settled": 207200
+          },
+          "idle_count.register": {
+            "nets": 22,
+            "timed": 416000,
+            "settled": 416000
+          },
+          "rx_timer.register": {
+            "nets": 4,
+            "timed": 383136,
+            "settled": 383136
+          },
+          "tx_timer.next_state_logic": {
+            "nets": 10,
+            "timed": 334919,
+            "settled": 128999
+          },
+          "rx_other": {
+            "nets": 70,
+            "timed": 125834,
+            "settled": 104832
+          },
+          "tx_timer.register": {
+            "nets": 5,
+            "timed": 52003,
+            "settled": 52003
+          },
+          "interface_other": {
+            "nets": 867,
+            "timed": 13346,
+            "settled": 11370
+          },
+          "tx_other": {
+            "nets": 16,
+            "timed": 7776,
+            "settled": 6514
+          }
+        },
+        "files_sha256": {
+          "result.json": "ae88a3c05d59727becc775b90b7bb4c5169fda9d991db1d2adf6f281ac31c0d1",
+          "net-ledger.json": "567496013300a6a02851e1f0ed1e8f1668fa9601f413f61de37b4ee119b4fdb0",
+          "counts_timed.txt": "c15d56a2418fb3aad588b1ef559101e8db2ff2d7368541b318ce2cbc53804f89",
+          "renamed.json": "7f70d6f48ea70ff39b93d98ea2caf514077a57b5c5be366f8f5e059861d8b10a",
+          "pnr.log": "c6a85f39a1412e6058c70b5c8a1a2c967da40b4ba28edcf0782194966b242065"
+        }
+      }
+    ],
+    "gray": [
+      {
+        "capture": "runs/step4.11-gray/captures-uart_comb_head_gray/timed-activity.2co_qfuz",
+        "counter_encoding": "gray",
+        "placement_seed": 1,
+        "fmax_mhz": 19.55,
+        "packed_logic_cells": 4245,
+        "n_images": 8,
+        "samples": 325680,
+        "board_timed_clock_once": 6143688,
+        "board_timed_without_clock": 5492328,
+        "interface": {
+          "nets": 1155,
+          "timed": 5459056,
+          "settled": 3085130
+        },
+        "groups": {
+          "clock": {
+            "nets": 2,
+            "timed": 1302720,
+            "settled": 0
+          },
+          "global_buffer": {
+            "nets": 4,
+            "timed": 608,
+            "settled": 608
+          },
+          "io": {
+            "nets": 2,
+            "timed": 756,
+            "settled": 756
+          },
+          "core": {
+            "nets": 3241,
+            "timed": 31908,
+            "settled": 11578
+          },
+          "interface_ff": {
+            "nets": 647,
+            "timed": 546731,
+            "settled": 546731
+          },
+          "interface_lut": {
+            "nets": 433,
+            "timed": 2862195,
+            "settled": 1486563
+          },
+          "interface_carry": {
+            "nets": 75,
+            "timed": 2050130,
+            "settled": 1051836
+          }
+        },
+        "name_blocks": {
+          "rx_timer.next_state_logic": {
+            "nets": 18,
+            "timed": 1771328,
+            "settled": 775424
+          },
+          "idle_count.next_state_logic": {
+            "nets": 63,
+            "timed": 1563600,
+            "settled": 728800
+          },
+          "tx_timer.next_state_logic": {
+            "nets": 23,
+            "timed": 946471,
+            "settled": 424367
+          },
+          "unclassified": {
+            "nets": 42,
+            "timed": 536896,
+            "settled": 529130
+          },
+          "idle_count.register": {
+            "nets": 22,
+            "timed": 208800,
+            "settled": 208800
+          },
+          "rx_timer.register": {
+            "nets": 4,
+            "timed": 162240,
+            "settled": 162240
+          },
+          "rx_other": {
+            "nets": 76,
+            "timed": 138458,
+            "settled": 128320
+          },
+          "tx_timer.register": {
+            "nets": 7,
+            "timed": 110243,
+            "settled": 110243
+          },
+          "interface_other": {
+            "nets": 886,
+            "timed": 14700,
+            "settled": 12124
+          },
+          "tx_other": {
+            "nets": 14,
+            "timed": 6320,
+            "settled": 5682
+          }
+        },
+        "files_sha256": {
+          "result.json": "63043157479bebb2ea0bb0a140c3e30d7a2459a8a477d272e8c1774df90e1e0a",
+          "net-ledger.json": "749e911ee3fb97949dd5d4d81782a6aed417da21853634791d90fb313fd88ab0",
+          "counts_timed.txt": "4c245fdecc06237f7180dd940013a5e56d078d66b404db35aa61adbab21e577e",
+          "renamed.json": "c51656c17ac8bd2006e521207aa6bf9e52b8473e434f33e187334b563f8de354",
+          "pnr.log": "ebb8e5688dd34b9739f35e3369bec0eb8921cd0ba4c143778dcd1afed0209301"
+        }
+      },
+      {
+        "capture": "runs/step4.11-gray/captures-uart_comb_head_gray/timed-activity.s2ouqcl_",
+        "counter_encoding": "gray",
+        "placement_seed": 2,
+        "fmax_mhz": 19.78,
+        "packed_logic_cells": 4245,
+        "n_images": 8,
+        "samples": 325680,
+        "board_timed_clock_once": 6153956,
+        "board_timed_without_clock": 5502596,
+        "interface": {
+          "nets": 1155,
+          "timed": 5470048,
+          "settled": 3085130
+        },
+        "groups": {
+          "clock": {
+            "nets": 2,
+            "timed": 1302720,
+            "settled": 0
+          },
+          "global_buffer": {
+            "nets": 4,
+            "timed": 608,
+            "settled": 608
+          },
+          "io": {
+            "nets": 2,
+            "timed": 756,
+            "settled": 756
+          },
+          "core": {
+            "nets": 3241,
+            "timed": 31184,
+            "settled": 11578
+          },
+          "interface_ff": {
+            "nets": 647,
+            "timed": 546731,
+            "settled": 546731
+          },
+          "interface_lut": {
+            "nets": 433,
+            "timed": 2876943,
+            "settled": 1486563
+          },
+          "interface_carry": {
+            "nets": 75,
+            "timed": 2046374,
+            "settled": 1051836
+          }
+        },
+        "name_blocks": {
+          "rx_timer.next_state_logic": {
+            "nets": 18,
+            "timed": 1760096,
+            "settled": 775424
+          },
+          "idle_count.next_state_logic": {
+            "nets": 63,
+            "timed": 1589600,
+            "settled": 728800
+          },
+          "tx_timer.next_state_logic": {
+            "nets": 23,
+            "timed": 946471,
+            "settled": 424367
+          },
+          "unclassified": {
+            "nets": 42,
+            "timed": 533140,
+            "settled": 529130
+          },
+          "idle_count.register": {
+            "nets": 22,
+            "timed": 208800,
+            "settled": 208800
+          },
+          "rx_timer.register": {
+            "nets": 4,
+            "timed": 162240,
+            "settled": 162240
+          },
+          "rx_other": {
+            "nets": 76,
+            "timed": 138474,
+            "settled": 128320
+          },
+          "tx_timer.register": {
+            "nets": 7,
+            "timed": 110243,
+            "settled": 110243
+          },
+          "interface_other": {
+            "nets": 886,
+            "timed": 14664,
+            "settled": 12124
+          },
+          "tx_other": {
+            "nets": 14,
+            "timed": 6320,
+            "settled": 5682
+          }
+        },
+        "files_sha256": {
+          "result.json": "4284c95e176d764fa567f71bb81879d92c0fdca71ac703a0a0a2c736424460f2",
+          "net-ledger.json": "749e911ee3fb97949dd5d4d81782a6aed417da21853634791d90fb313fd88ab0",
+          "counts_timed.txt": "9a035dc08460a158f3d1cc04390ed2d7d2765278c041f92b14b2ab6d9202938e",
+          "renamed.json": "e4d6865f6bb0c0a72295fe6d1c4552fac6347057e8d984b531d40ca4faf0e61f",
+          "pnr.log": "641a2333f4537b66b9e904c846d571e4fa3e1fcbe1c189b637a24a3442cf9bdc"
+        }
+      },
+      {
+        "capture": "runs/step4.11-gray/captures-uart_comb_head_gray/timed-activity.zyanceuu",
+        "counter_encoding": "gray",
+        "placement_seed": 3,
+        "fmax_mhz": 19.51,
+        "packed_logic_cells": 4245,
+        "n_images": 8,
+        "samples": 325680,
+        "board_timed_clock_once": 6153806,
+        "board_timed_without_clock": 5502446,
+        "interface": {
+          "nets": 1155,
+          "timed": 5469732,
+          "settled": 3085130
+        },
+        "groups": {
+          "clock": {
+            "nets": 2,
+            "timed": 1302720,
+            "settled": 0
+          },
+          "global_buffer": {
+            "nets": 4,
+            "timed": 608,
+            "settled": 608
+          },
+          "io": {
+            "nets": 2,
+            "timed": 756,
+            "settled": 756
+          },
+          "core": {
+            "nets": 3241,
+            "timed": 31350,
+            "settled": 11578
+          },
+          "interface_ff": {
+            "nets": 647,
+            "timed": 546731,
+            "settled": 546731
+          },
+          "interface_lut": {
+            "nets": 433,
+            "timed": 2876657,
+            "settled": 1486563
+          },
+          "interface_carry": {
+            "nets": 75,
+            "timed": 2046344,
+            "settled": 1051836
+          }
+        },
+        "name_blocks": {
+          "rx_timer.next_state_logic": {
+            "nets": 18,
+            "timed": 1761760,
+            "settled": 775424
+          },
+          "idle_count.next_state_logic": {
+            "nets": 63,
+            "timed": 1589600,
+            "settled": 728800
+          },
+          "tx_timer.next_state_logic": {
+            "nets": 23,
+            "timed": 944389,
+            "settled": 424367
+          },
+          "unclassified": {
+            "nets": 42,
+            "timed": 533110,
+            "settled": 529130
+          },
+          "idle_count.register": {
+            "nets": 22,
+            "timed": 208800,
+            "settled": 208800
+          },
+          "rx_timer.register": {
+            "nets": 4,
+            "timed": 162240,
+            "settled": 162240
+          },
+          "rx_other": {
+            "nets": 76,
+            "timed": 138458,
+            "settled": 128320
+          },
+          "tx_timer.register": {
+            "nets": 7,
+            "timed": 110243,
+            "settled": 110243
+          },
+          "interface_other": {
+            "nets": 886,
+            "timed": 14812,
+            "settled": 12124
+          },
+          "tx_other": {
+            "nets": 14,
+            "timed": 6320,
+            "settled": 5682
+          }
+        },
+        "files_sha256": {
+          "result.json": "758eefba8f9de0aba6461f21b3a61dc11971bf7deb2102dbd0858824010fd39c",
+          "net-ledger.json": "749e911ee3fb97949dd5d4d81782a6aed417da21853634791d90fb313fd88ab0",
+          "counts_timed.txt": "40944c811f4370d6145ebbef4856b5d0b942fc89d96a56bf9c556d89920b2522",
+          "renamed.json": "8f07cdee6b871e283428dce02f4588da06b6c8b47d3fd5266756266e6ec35bdf",
+          "pnr.log": "9b01f9510d4b10364094905eb5f29bbcca55f6331b6d48de6402931a6d90f1d3"
+        }
+      }
+    ]
+  }
+}

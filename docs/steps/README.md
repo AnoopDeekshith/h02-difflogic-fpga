@@ -47,6 +47,7 @@ A completed learning note does not imply hardware deployment or energy reduction
 | 4.4 | [Sweep penalty strengths](4.4-sweep-penalty-strengths.md) — independently verified eight-point seed-0 grid; lambda 0.3 meets the validation accuracy allowance with lower logical switching |
 | 4.5 | [Repeat the selected penalty across seeds](4.5-repeat-the-selected-penalty-across-seeds.md) — independently verified four-new-pair repeat; lower logical switching but only one meets accuracy allowance |
 | 4.10 | [Prepare validation-only selection](4.10-prepare-validation-only-selection.md) — independently verified deferred test mode, frozen selection policy, provenance and separate final evaluation |
+| 4.11 | [Assess Gray coding](4.11-assess-gray-coding.md) — Gray-coded UART counters halve register toggles but raise routed-board transitions 52.8% (converter logic ×11.5); independently verified |
 | 4.12 | [Freeze the hardware-switching stop rule](4.12-freeze-the-hardware-stop-rule.md) — 2% core-level PAUSE/CONTINUE and STOP/PROCEED/INCONCLUSIVE rule, frozen and twice amended before any measurement; independently verified |
 | 4.13 | [Run the screening probe](4.13-run-the-screening-probe.md) — seed-1 mapped core toggles fall 3.2% (logical 16.0%); CONTINUE with thin margin; independently verified |
 | 4.15 | [Test a layer-targeted penalty](4.15-test-a-layer-targeted-penalty.md) — targeting layers does not reliably beat uniform; chip-level reduction ≤ ~3.6% within accuracy rule; independently verified |
