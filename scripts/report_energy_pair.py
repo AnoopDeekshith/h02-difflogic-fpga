@@ -157,7 +157,7 @@ def main():
         plan=str(PLAN.relative_to(ROOT)), plan_sha256=digest(PLAN), models=models,
         comparison=dict(
             logic_dynamic_energy_saving_percent=100*(1 - p['logic_dynamic_w']/c['logic_dynamic_w']),
-            total_streaming_energy_saving_percent=100*(1 - p['total_w']/c['total_w']),
+            total_streaming_energy_saving_percent_excluding_clock_tree=100*(1 - p['total_w']/c['total_w']),
             logic_energy_saved_per_inference_j=c['logic_dynamic_energy_per_inference_j'] - p['logic_dynamic_energy_per_inference_j'],
             uart_view_percent_of_prediction_energy=None,
             uart_view_note='Withdrawn: the step 5.3 denominator comes from a project without routing columns, '
@@ -172,9 +172,16 @@ def main():
                          control_clock_tree_w=c['sensitivity'][key]['clocks_dynamic_w'],
                          penalty_clock_tree_w=p['sensitivity'][key]['clocks_dynamic_w'])
                for key in ('clock_tree_12mhz', 'clock_tree_12mhz_no_routing')},
-            reading='Logic dynamic saving is stable (about 2.5-2.7%); total energy saving is not established: its sign '
-                    'depends on the placement-dependent clock tree (penalty 3.77 vs control 3.61 mW) with one placement per model.'),
-        deviations=['2026-12-01, after the step 2 review: these GUI-saved projects include routing-resource '
+            reading='Two calculations on ONE placement per model, not a stability result. Logic dynamic saving 2.45% '
+                    '(2.66% with routing zeroed); total energy saving not established: it changes sign between variants, '
+                    'driven by the clock tree (penalty 3.77 vs control 3.61 mW) and by single-placement routing counts.',
+            decomposition_of_logic_saving='About 0.88 points from lower per-net activity (AF 42.08% vs 41.71%) and about '
+                    '1.58 points from Radiant resource counts (routing elements 49,217 vs 48,288, -1.89%; LUT4 4,810 vs 4,703, -2.22%).',
+            timing_note='The two sensitivity runs (11:30) were computed before the commit that designated the primary (31a1b80, 11:31).'),
+        deviations=['2026-12-01: the primary leaves the extracted Clocks rows at 0 MHz (code written for step-5.3-style '
+                    'projects with no clock rows); the plan asks for explicit 12 MHz per row, which arguably points to the '
+                    'clock-tree variant (total saving 2.04%). The primary total (2.40%) therefore EXCLUDES clock-tree power.',
+                    '2026-12-01, after the step 2 review: these GUI-saved projects include routing-resource '
                     'columns and clock rows, unlike the step 5.3 project, so the frozen plan limit "Radiant omits '
                     'routing and internal clock-tree power" does not apply here; absolute power is not comparable '
                     'with step 5.3. The clock pad is the clk_c input row (bank 0); data pads at 0%.'],
@@ -183,17 +190,18 @@ def main():
                                  'Energy per inference is for a streamed core (one image per clock, 12 M/s calculated), not the UART board',
                                  'Energy at lambda 0.3 only; the sweep exists in switching units only; 2.45% does not clear the stop-rule 2% bar (needs 3 placements and a noise margin)',
                                  'CSV values rounded to 1 microwatt',
-                                 'The saving mostly reflects fewer mapped nets / LUTs (per-net activity 42.08% vs 41.71%); '
-                                 'it restates the step 4.13 mapped reduction through Radiant resource counts and is not independent evidence',
-                                 'Absolute power is uncertain: the step 5.3 project without routing columns gave about 90x lower logic '
-                                 'power for the same tool and settings; the 42% core activity is also applied to idle UART logic',
+                                 'The saving mostly reflects fewer Radiant routing elements and LUTs (see decomposition); with the per-net '
+                                 'activity it restates the step 4.13 mapped reduction and is not independent evidence',
+                                 'Absolute power is uncertain: routing elements are about 99% of logic power here; the step 5.3 project '
+                                 '(probably built from a pre-placement database) had none and gave about 90x lower logic power; the 42% '
+                                 'core activity is also applied to idle UART logic; Radiant model Preliminary',
                                  'One Radiant placement per model (stop-rule v3 asks for three for routed decisions); Radiant LSE netlist not simulated',
                                  'Accuracy is validation (270 images); test evaluation remains deferred',
                                  'Lambda 0.3 seed 1 fails the 1-point accuracy rule; diagnostic only'])
     Path(a.out).write_text(json.dumps(result, indent=2) + '\n')
     k = result['comparison']
     print(f"logic dynamic energy saving {k['logic_dynamic_energy_saving_percent']:.2f}%, total streaming "
-          f"{k['total_streaming_energy_saving_percent']:.2f}%, {1e12*k['logic_energy_saved_per_inference_j']:.2f} pJ "
+          f"{k['total_streaming_energy_saving_percent_excluding_clock_tree']:.2f}% (excl. clock tree), {1e12*k['logic_energy_saved_per_inference_j']:.2f} pJ "
           f"per inference; "
           f"accuracy cost {k['accuracy_cost_points']:.2f} pt")
 
