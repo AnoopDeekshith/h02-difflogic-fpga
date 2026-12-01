@@ -1,36 +1,37 @@
 {
   "scope": "Course item B / step 5.x (partial): Radiant static/dynamic power and energy per prediction.",
-  "status": "revised after independent review (clock pad now at 100%)",
+  "status": "redone from the routed database (Dec 1); earlier base.pcf versions were pre-placement and are superseded",
   "design": {
     "folder": "runs/radiant-power/board_head",
     "device": "iCE40UP5K-SG48I",
     "clock_mhz": 12,
     "synthesis": "Radiant 2026.1.1 LSE: 4,792 LUT4, 903 registers, 16.516 MHz estimate",
-    "base_pcf_sha256": "dfb4c21ea96b8773d2454c9f1d8914faf4e77309af2f31ff925b42d9840da29e",
+    "routed_pcf": "board_power_routed.pcf",
+    "routed_pcf_sha256": "190047e1406f45626f8dc5feb378293c2c1efea9e73e3bddf1dafc9547937e29",
     "power_model_status": "Preliminary"
   },
   "reports": {
     "uart_as_used": {
-      "pcf": "v_uart_clk100_r2.pcf",
-      "pcf_sha256": "0be6aacc6ec92adb2ac78e79d36c08eead44a5b2b133887864ec207e5eaa261d",
-      "static_w": 0.00014,
-      "dynamic_w": 0.000718,
-      "total_w": 0.000858,
-      "logic_dynamic_w": 4e-06,
+      "pcf": "routed_uart_as_used.pcf",
+      "pcf_sha256": "595e75e4eb84ef65b2cf391f277f22382558d54cb9a0c69f1233441998ade268",
+      "static_w": 0.000717,
+      "dynamic_w": 0.004754,
+      "total_w": 0.005471,
+      "logic_dynamic_w": 0.000343,
       "io_dynamic_w": 0.000714,
-      "clocks_dynamic_w": 0.0,
+      "clocks_dynamic_w": 0.003696,
       "logic_rows": [
         {
           "clock": "clk_c",
           "freq_mhz": 12.0,
           "af_percent": 0.24,
-          "dynamic_w": 1e-06
+          "dynamic_w": 0.00015
         },
         {
           "clock": "COMBINATORIAL",
           "freq_mhz": 12.0,
           "af_percent": 0.24,
-          "dynamic_w": 3e-06
+          "dynamic_w": 0.000194
         }
       ],
       "io_rows": [
@@ -42,31 +43,25 @@
         },
         {
           "clock": "COMBINATORIAL",
+          "freq_mhz": 12.0,
+          "af_percent": 0.24,
+          "dynamic_w": 3e-06
+        },
+        {
+          "clock": "clk_c",
           "freq_mhz": 12.0,
           "af_percent": 100.0,
           "dynamic_w": 0.000706
-        },
-        {
-          "clock": "clk_c",
-          "freq_mhz": 12.0,
-          "af_percent": 0.24,
-          "dynamic_w": 2e-06
-        },
-        {
-          "clock": "COMBINATORIAL",
-          "freq_mhz": 12.0,
-          "af_percent": 0.24,
-          "dynamic_w": 2e-06
         }
       ]
     },
-    "uart_clock_row_check": {
-      "pcf": "v_uart_clk100_r4.pcf",
-      "pcf_sha256": "6adb667ad87a7006cef5f4b41dda983269d62484e32cd97bdb9175a7811c5fd0",
-      "static_w": 0.00014,
-      "dynamic_w": 0.000718,
-      "total_w": 0.000858,
-      "logic_dynamic_w": 4e-06,
+    "uart_as_used_excluding_clock_tree": {
+      "pcf": "routed_uart_as_used_excluding_clock_tree.pcf",
+      "pcf_sha256": "c852c98cc19bac2cfbc56220511701cd9c5901376b909641e3c58400bac27b49",
+      "static_w": 0.000716,
+      "dynamic_w": 0.001058,
+      "total_w": 0.001774,
+      "logic_dynamic_w": 0.000343,
       "io_dynamic_w": 0.000714,
       "clocks_dynamic_w": 0.0,
       "logic_rows": [
@@ -74,13 +69,13 @@
           "clock": "clk_c",
           "freq_mhz": 12.0,
           "af_percent": 0.24,
-          "dynamic_w": 1e-06
+          "dynamic_w": 0.00015
         },
         {
           "clock": "COMBINATORIAL",
           "freq_mhz": 12.0,
           "af_percent": 0.24,
-          "dynamic_w": 3e-06
+          "dynamic_w": 0.000194
         }
       ],
       "io_rows": [
@@ -94,16 +89,10 @@
           "clock": "COMBINATORIAL",
           "freq_mhz": 12.0,
           "af_percent": 0.24,
-          "dynamic_w": 2e-06
+          "dynamic_w": 3e-06
         },
         {
           "clock": "clk_c",
-          "freq_mhz": 12.0,
-          "af_percent": 0.24,
-          "dynamic_w": 2e-06
-        },
-        {
-          "clock": "COMBINATORIAL",
           "freq_mhz": 12.0,
           "af_percent": 100.0,
           "dynamic_w": 0.000706
@@ -111,26 +100,26 @@
       ]
     },
     "streaming_logic_42": {
-      "pcf": "v_stream_clk100.pcf",
-      "pcf_sha256": "687bce33e42f85913b1593ad9274982bb2320d18678b8529074542f32ac5199d",
-      "static_w": 0.00014,
-      "dynamic_w": 0.001379,
-      "total_w": 0.001518,
-      "logic_dynamic_w": 0.000673,
+      "pcf": "routed_streaming_logic_42.pcf",
+      "pcf_sha256": "f0b7e1befb424c58b7a0e27c84b670aaf135bf81a743720de8359294b999e771",
+      "static_w": 0.000728,
+      "dynamic_w": 0.064915,
+      "total_w": 0.065643,
+      "logic_dynamic_w": 0.060513,
       "io_dynamic_w": 0.000706,
-      "clocks_dynamic_w": 0.0,
+      "clocks_dynamic_w": 0.003696,
       "logic_rows": [
         {
           "clock": "clk_c",
           "freq_mhz": 12.0,
-          "af_percent": 42.0,
-          "dynamic_w": 0.000219
+          "af_percent": 42.3,
+          "dynamic_w": 0.026365
         },
         {
           "clock": "COMBINATORIAL",
           "freq_mhz": 12.0,
-          "af_percent": 42.0,
-          "dynamic_w": 0.000454
+          "af_percent": 42.3,
+          "dynamic_w": 0.034148
         }
       ],
       "io_rows": [
@@ -143,44 +132,38 @@
         {
           "clock": "COMBINATORIAL",
           "freq_mhz": 12.0,
-          "af_percent": 100.0,
-          "dynamic_w": 0.000706
+          "af_percent": 0.0,
+          "dynamic_w": 0.0
         },
         {
           "clock": "clk_c",
           "freq_mhz": 12.0,
-          "af_percent": 0.0,
-          "dynamic_w": 0.0
-        },
-        {
-          "clock": "COMBINATORIAL",
-          "freq_mhz": 12.0,
-          "af_percent": 0.0,
-          "dynamic_w": 0.0
+          "af_percent": 100.0,
+          "dynamic_w": 0.000706
         }
       ]
     },
     "streaming_logic_100": {
-      "pcf": "v_stream100_clk100.pcf",
-      "pcf_sha256": "087a8aa1d497d7be614dbe6b241f4e1957a179b0dc26188a31bca43ca854710f",
-      "static_w": 0.00014,
-      "dynamic_w": 0.002308,
-      "total_w": 0.002447,
-      "logic_dynamic_w": 0.001602,
+      "pcf": "routed_streaming_logic_100.pcf",
+      "pcf_sha256": "a82270d820ec8bafd49afabe5d84d015db1ba2fde71a5d8d61be548331cf4f6a",
+      "static_w": 0.000743,
+      "dynamic_w": 0.14746,
+      "total_w": 0.148203,
+      "logic_dynamic_w": 0.143058,
       "io_dynamic_w": 0.000706,
-      "clocks_dynamic_w": 0.0,
+      "clocks_dynamic_w": 0.003696,
       "logic_rows": [
         {
           "clock": "clk_c",
           "freq_mhz": 12.0,
           "af_percent": 100.0,
-          "dynamic_w": 0.000521
+          "dynamic_w": 0.06233
         },
         {
           "clock": "COMBINATORIAL",
           "freq_mhz": 12.0,
           "af_percent": 100.0,
-          "dynamic_w": 0.00108
+          "dynamic_w": 0.080728
         }
       ],
       "io_rows": [
@@ -193,41 +176,38 @@
         {
           "clock": "COMBINATORIAL",
           "freq_mhz": 12.0,
-          "af_percent": 100.0,
-          "dynamic_w": 0.000706
+          "af_percent": 0.0,
+          "dynamic_w": 0.0
         },
         {
           "clock": "clk_c",
           "freq_mhz": 12.0,
-          "af_percent": 0.0,
-          "dynamic_w": 0.0
-        },
-        {
-          "clock": "COMBINATORIAL",
-          "freq_mhz": 12.0,
-          "af_percent": 0.0,
-          "dynamic_w": 0.0
+          "af_percent": 100.0,
+          "dynamic_w": 0.000706
         }
       ]
     }
   },
   "uart_workload": {
     "seconds_per_prediction": 0.003377375,
-    "energy_per_prediction_j": 2.8977877500000003e-06,
-    "dynamic_energy_per_prediction_j": 2.42495525e-06,
-    "static_fraction": 0.16317016317016314,
-    "io_dynamic_fraction_of_total_mostly_clock_pad": 0.8321678321678322,
-    "logic_dynamic_fraction_of_total": 0.004662004662004662
+    "energy_per_prediction_j": 1.8477618625e-05,
+    "dynamic_energy_per_prediction_j": 1.6056040750000003e-05,
+    "static_fraction": 0.1310546518004021,
+    "io_dynamic_fraction_of_total_mostly_clock_pad": 0.13050630597696947,
+    "clock_tree_fraction_of_total": 0.6755620544690184,
+    "energy_per_prediction_excluding_clock_tree_j": 5.9914632500000005e-06,
+    "logic_dynamic_fraction_of_total": 0.06269420581246572
   },
   "streaming": {
     "predictions_per_second": 12000000.0,
-    "energy_per_prediction_j": 1.265e-10,
-    "energy_per_prediction_at_logic_af_100_j": 2.0391666666666666e-10,
-    "static_fraction": 0.09222661396574439
+    "energy_per_prediction_j": 5.470250000000001e-09,
+    "energy_per_prediction_at_logic_af_100_j": 1.235025e-08,
+    "static_fraction": 0.011090291424828237
   },
   "limits": [
     "Vendor per-clock-domain estimate, power model status Preliminary; not a measurement",
-    "One AF per logic clock-domain row; Radiant extracted zero routing-resource counts and no clock-tree rows for this design, so interconnect and internal clock-tree power appear to be omitted (dynamic power likely underestimated)",
+    "One AF per logic clock-domain row, applied to all logic and routing elements of that row",
+    "Routing elements dominate logic power in this model; one placement; values not calibrated",
     "Clock input pad at 100% (Radiant convention for clocks); a clock changes twice per cycle, so by the changes-per-clock definition it would be 200%, which Radiant rejects: the clock-pad figure is a lower end",
     "UART AF includes glitches (timed); streaming 42.3% is settled (zero-delay); 100% is the upper end tested, not a bound (settled x 2.68 glitch ratio would exceed 100%)",
     "Streaming applies the core AF to the whole board netlist, including idle UART logic, and is a calculated rate (one image per clock), not demonstrated on the board",
