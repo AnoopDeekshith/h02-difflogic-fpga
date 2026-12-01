@@ -1,0 +1,492 @@
+{
+  "step": "4.9",
+  "scope": "Step 4.9: batch-mean vs per-sample switching penalty (validation only).",
+  "lambda_": 0.3,
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "metric": "settled logical changes per gate per adjacent validation-image pair (270 images, 269 pairs)",
+  "limits": [
+    "Logical switching only; no mapped, routed, power or energy result",
+    "One lambda; four seeds; digits 4x1000 only"
+  ],
+  "summary": {
+    "batch": {
+      "mean_switching_reduction_percent": 16.71498050199292,
+      "sd_switching_reduction_points": 0.8060444860750295,
+      "mean_accuracy_change_points": -1.4814814814814814,
+      "seeds_within_one_point": 1
+    },
+    "sample": {
+      "mean_switching_reduction_percent": 6.75698992382725,
+      "sd_switching_reduction_points": 0.40970350709437153,
+      "mean_accuracy_change_points": -1.388888888888889,
+      "seeds_within_one_point": 2
+    }
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "runs": {
+        "control": {
+          "run": "runs/step4.5-seeds.vyq2h2nf/seed_1_control",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.0,
+            "act_mode": "batch",
+            "seed": 1,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/seed_1_control"
+          },
+          "model_sha256": "f4cf5d74c9cb2505418093d7e6d6b74b4ed05367295d94e259f155af9a4fe105",
+          "hard_correct": 248,
+          "n_validation": 270,
+          "changes": 379602,
+          "opportunities": 1076000,
+          "rate": 0.3527899628252788,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        },
+        "batch": {
+          "run": "runs/step4.5-seeds.vyq2h2nf/seed_1_penalty",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.3,
+            "act_mode": "batch",
+            "seed": 1,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/seed_1_penalty"
+          },
+          "model_sha256": "bff429b74610a81085d49aec239ef7fcf0967fe31a20dd681baf27068a97abfa",
+          "hard_correct": 245,
+          "n_validation": 270,
+          "changes": 318730,
+          "opportunities": 1076000,
+          "rate": 0.2962174721189591,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        },
+        "sample": {
+          "run": "runs/step4.9-ablation/seed_1_sample_l0p3",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.3,
+            "act_mode": "sample",
+            "act_layer_weights": null,
+            "seed": 1,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "runs/step4.9-ablation/seed_1_sample_l0p3"
+          },
+          "model_sha256": "9a0cc4e897dcc985e15c46db69e342ff6c6f1b8c1754117bf55add4ec8774003",
+          "hard_correct": 250,
+          "n_validation": 270,
+          "changes": 356236,
+          "opportunities": 1076000,
+          "rate": 0.3310743494423792,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        }
+      },
+      "batch": {
+        "switching_reduction_percent": 16.035742698932044,
+        "accuracy_change_points": -1.1111111111111112,
+        "within_one_point": false
+      },
+      "sample": {
+        "switching_reduction_percent": 6.155394334065678,
+        "accuracy_change_points": 0.7407407407407407,
+        "within_one_point": true
+      }
+    },
+    {
+      "seed": 2,
+      "runs": {
+        "control": {
+          "run": "runs/step4.5-seeds.vyq2h2nf/seed_2_control",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.0,
+            "act_mode": "batch",
+            "seed": 2,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/seed_2_control"
+          },
+          "model_sha256": "9a8b17d26c9ca9cafcca4495c628deabbb935da6ecd6988a121db8333b3a56df",
+          "hard_correct": 253,
+          "n_validation": 270,
+          "changes": 377280,
+          "opportunities": 1076000,
+          "rate": 0.350631970260223,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        },
+        "batch": {
+          "run": "runs/step4.5-seeds.vyq2h2nf/seed_2_penalty",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.3,
+            "act_mode": "batch",
+            "seed": 2,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/seed_2_penalty"
+          },
+          "model_sha256": "741faaa4cc78be7384318e8ed396531e9a4facf02ba23d587ed65e93902cbcd0",
+          "hard_correct": 247,
+          "n_validation": 270,
+          "changes": 314169,
+          "opportunities": 1076000,
+          "rate": 0.291978624535316,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        },
+        "sample": {
+          "run": "runs/step4.9-ablation/seed_2_sample_l0p3",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.3,
+            "act_mode": "sample",
+            "act_layer_weights": null,
+            "seed": 2,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "runs/step4.9-ablation/seed_2_sample_l0p3"
+          },
+          "model_sha256": "ea1bda515a9062d493bb89c3166493327f2b3a0a2ce2c56be9f192aad895e2b2",
+          "hard_correct": 242,
+          "n_validation": 270,
+          "changes": 351340,
+          "opportunities": 1076000,
+          "rate": 0.32652416356877323,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        }
+      },
+      "batch": {
+        "switching_reduction_percent": 16.727894402035627,
+        "accuracy_change_points": -2.2222222222222223,
+        "within_one_point": false
+      },
+      "sample": {
+        "switching_reduction_percent": 6.87553011026294,
+        "accuracy_change_points": -4.074074074074074,
+        "within_one_point": false
+      }
+    },
+    {
+      "seed": 3,
+      "runs": {
+        "control": {
+          "run": "runs/step4.5-seeds.vyq2h2nf/seed_3_control",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.0,
+            "act_mode": "batch",
+            "seed": 3,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/seed_3_control"
+          },
+          "model_sha256": "8fe51f7a54738510a489737d002da715e6d634d327a2a89d37ac4a05d75bcf3b",
+          "hard_correct": 248,
+          "n_validation": 270,
+          "changes": 376560,
+          "opportunities": 1076000,
+          "rate": 0.3499628252788104,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        },
+        "batch": {
+          "run": "runs/step4.5-seeds.vyq2h2nf/seed_3_penalty",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.3,
+            "act_mode": "batch",
+            "seed": 3,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/seed_3_penalty"
+          },
+          "model_sha256": "54800d395c67e7282e2d86d21dbb1f67e74a9b3aa767380ac147da081a42e7ca",
+          "hard_correct": 248,
+          "n_validation": 270,
+          "changes": 315359,
+          "opportunities": 1076000,
+          "rate": 0.2930845724907063,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        },
+        "sample": {
+          "run": "runs/step4.9-ablation/seed_3_sample_l0p3",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.3,
+            "act_mode": "sample",
+            "act_layer_weights": null,
+            "seed": 3,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "runs/step4.9-ablation/seed_3_sample_l0p3"
+          },
+          "model_sha256": "7e4ebf043b92de2dbe3c0e3bff04d4166bbf240428bcea14e072ab7161e55c8a",
+          "hard_correct": 248,
+          "n_validation": 270,
+          "changes": 349928,
+          "opportunities": 1076000,
+          "rate": 0.32521189591078065,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        }
+      },
+      "batch": {
+        "switching_reduction_percent": 16.252655619290422,
+        "accuracy_change_points": 0.0,
+        "within_one_point": true
+      },
+      "sample": {
+        "switching_reduction_percent": 7.072445294242613,
+        "accuracy_change_points": 0.0,
+        "within_one_point": true
+      }
+    },
+    {
+      "seed": 4,
+      "runs": {
+        "control": {
+          "run": "runs/step4.5-seeds.vyq2h2nf/seed_4_control",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.0,
+            "act_mode": "batch",
+            "seed": 4,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/seed_4_control"
+          },
+          "model_sha256": "e6bdbcd8d8a9be7b61b928bbfa677d230ea0f8e617c815b8d7c9d90ee98678d9",
+          "hard_correct": 249,
+          "n_validation": 270,
+          "changes": 379777,
+          "opportunities": 1076000,
+          "rate": 0.35295260223048325,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        },
+        "batch": {
+          "run": "runs/step4.5-seeds.vyq2h2nf/seed_4_penalty",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.3,
+            "act_mode": "batch",
+            "seed": 4,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "/Users/anoopdeekshithr/h02-difflogic-fpga/runs/step4.5-seeds.vyq2h2nf/seed_4_penalty"
+          },
+          "model_sha256": "9171fd0b23a628db351616552b661ec872044d0a1706f1adf70bc823d867ceb5",
+          "hard_correct": 242,
+          "n_validation": 270,
+          "changes": 312011,
+          "opportunities": 1076000,
+          "rate": 0.28997304832713755,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        },
+        "sample": {
+          "run": "runs/step4.9-ablation/seed_4_sample_l0p3",
+          "args": {
+            "dataset": "digits",
+            "pool": 1,
+            "width": 1000,
+            "depth": 4,
+            "tau": 10.0,
+            "epochs": 60,
+            "bs": 100,
+            "lr": 0.01,
+            "act_weight": 0.3,
+            "act_mode": "sample",
+            "act_layer_weights": null,
+            "seed": 4,
+            "split_seed": 0,
+            "val_frac": 0.2,
+            "device": "cpu",
+            "defer_test": true,
+            "selection_policy": "runs/step4.5-seeds.vyq2h2nf/selection_policy.json",
+            "out": "runs/step4.9-ablation/seed_4_sample_l0p3"
+          },
+          "model_sha256": "45ad7df0bd31d986fbb9eae768f70e4925142aab014fc8c8209722ab63d516f4",
+          "hard_correct": 243,
+          "n_validation": 270,
+          "changes": 353479,
+          "opportunities": 1076000,
+          "rate": 0.3285120817843866,
+          "split": {
+            "train": "8e09e5f0a4399d2c5d9906e4c3bf9546494847eedca217f3032fd2b3574964cf",
+            "validation": "1c9d93371580ee6b5cfdee8c23671ad9d217617e6c4ad09b62d365431816e534"
+          },
+          "policy_sha256": "3d9c106d47b80476c2c7b19ca2475040c220a9dd8b65f35e4b6d39f65b751051"
+        }
+      },
+      "batch": {
+        "switching_reduction_percent": 17.84362928771358,
+        "accuracy_change_points": -2.5925925925925926,
+        "within_one_point": false
+      },
+      "sample": {
+        "switching_reduction_percent": 6.92458995673777,
+        "accuracy_change_points": -2.2222222222222223,
+        "within_one_point": false
+      }
+    }
+  ]
+}
