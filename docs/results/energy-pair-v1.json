@@ -100,7 +100,7 @@
   },
   "sensitivity_post_hoc": {
     "date": "2026-12-01",
-    "note": "Added after the primary run; not part of the frozen plan. Clock-tree rows are at 0 MHz in the primary (as extracted), so clock-tree power is excluded there.",
+    "note": "Not part of the frozen plan; first computed before the primary was designated. Clock-tree rows are at 0 MHz in the primary (as extracted), so clock-tree power is excluded there.",
     "clock_tree_12mhz": {
       "logic_saving_percent": 2.453318573265828,
       "total_saving_percent": 2.035106719010882,

@@ -165,7 +165,7 @@ def main():
             accuracy_cost_points=100*(c['validation_correct'] - p['validation_correct'])/270,
             mapped_core_toggle_reduction_percent=100*(1 - p['mapped_core']['M1']/c['mapped_core']['M1'])),
         sensitivity_post_hoc=dict(
-            date='2026-12-01', note='Added after the primary run; not part of the frozen plan. Clock-tree rows '
+            date='2026-12-01', note='Not part of the frozen plan; first computed before the primary was designated. Clock-tree rows '
             'are at 0 MHz in the primary (as extracted), so clock-tree power is excluded there.',
             **{key: dict(logic_saving_percent=100*(1 - p['sensitivity'][key]['logic_dynamic_w']/c['sensitivity'][key]['logic_dynamic_w']),
                          total_saving_percent=100*(1 - p['sensitivity'][key]['total_w']/c['sensitivity'][key]['total_w']),
