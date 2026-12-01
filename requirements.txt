@@ -4,3 +4,4 @@ scikit-learn
 pytest
 verilator      # RTL simulator (installs the `verilator-cli` command)
 yowasp-yosys   # open-source synthesis, for LUT counts without a board
+python-pptx    # builds the final presentation (scripts/make_presentation.py)

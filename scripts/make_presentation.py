@@ -4,6 +4,15 @@ Numbers come from verified result files in docs/results/ (read at build time)
 or from verified step notes (literals, with their step cited). Output:
 docs/presentation/H02_final_presentation.pptx
 
+Order: base paper, problem, method, results (including the live board demo),
+the conclusion on the base paper's method, then the energy and switching
+metrics of our switching penalty.
+
+Media in docs/presentation/media/: board-demo.mp4 (screen recording of
+scripts/board_demo_view.py, converted from logic_video.mov) and its poster
+frame. An optional board photo, icebreaker-board.jpg/.jpeg/.png, is embedded
+when present; otherwise the slide shows a labelled frame to insert it into.
+
   .venv/bin/python scripts/make_presentation.py
 """
 import json
@@ -13,13 +22,32 @@ from pptx import Presentation
 from pptx.chart.data import CategoryChartData, XyChartData
 from pptx.dml.color import RGBColor
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
+from pptx.enum.dml import MSO_LINE_DASH_STYLE
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.parts.image import Image
 from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT/'docs/results'
 OUT = ROOT/'docs/presentation/H02_final_presentation.pptx'
+MEDIA = ROOT/'docs/presentation/media'
+VIDEO, POSTER = MEDIA/'board-demo.mp4', MEDIA/'board-demo-poster.png'
+# Part of the recording that holds the demo text (the rest is empty terminal).
+VIDEO_CROP = dict(left=0.01, right=0.66, top=0.035, bottom=0.73)
+
+
+def board_photo():
+    return next((p for p in (MEDIA/f'icebreaker-board.{e}' for e in ('jpg', 'jpeg', 'png')) if p.exists()), None)
+
+
+def fit_picture(slide, path, x, y, w, h):
+    """Add a picture scaled to fit inside the box, centred, keeping its aspect ratio."""
+    iw, ih = Image.from_file(str(path)).size
+    scale = min(w/iw, h/ih)
+    pw, ph = iw*scale, ih*scale
+    return slide.shapes.add_picture(str(path), Inches(x + (w - pw)/2), Inches(y + (h - ph)/2),
+                                    Inches(pw), Inches(ph))
 
 NAVY, TEAL, AMBER = RGBColor(0x14, 0x21, 0x3D), RGBColor(0x0E, 0x7C, 0x86), RGBColor(0xC2, 0x6A, 0x12)
 INK, MUTED, CARD = RGBColor(0x1F, 0x29, 0x33), RGBColor(0x55, 0x60, 0x6B), RGBColor(0xEE, 0xF2, 0xF5)
@@ -207,9 +235,8 @@ def build():
         text(s, 7.15, y + 0.45, 5.6, 0.9, body, size=14, color=MUTED)
     footer(s, 'Prior work: Wormald et al. 2026 (DLGNs on an Alveo FPGA, accuracy-only); Fieldhouse 2026 (area-aware DLGN training, ASIC); DiffPower 2026 (differentiable switching power, not DLGNs)', 3)
     s.notes_slide.notes_text_frame.text = (
-        'About 40 seconds. Dynamic power is the sum over wires of how often each toggles, alpha, times its '
-        'capacitance, voltage squared and clock. Designers usually attack voltage, capacitance or frequency. '
-        'A logic-gate network removes multipliers and weight memory, so what remains is gates toggling, and the '
+        'About 35 seconds. Dynamic power is the sum over wires of how often each toggles, alpha, times its '
+        'capacitance, voltage squared and clock. A logic-gate network removes multipliers and weight memory, so what remains is gates toggling, and the '
         'network itself is learned, so training could reduce alpha. Prior hardware work on these networks '
         'trained for accuracy or area only.')
 
@@ -236,9 +263,8 @@ def build():
         text(s, x, 5.45, 3.9, 0.7, small, size=15, color=MUTED)
     footer(s, 'Petersen et al., NeurIPS 2022: Table 1 (16 gates), Sec. 4 (relaxation), Table 4 (MNIST)', 4)
     s.notes_slide.notes_text_frame.text = (
-        'About 35 seconds. The trick in the base paper: replace each gate by a probabilistic version, so AND '
-        'becomes a times b, and let each neuron be a softmax mixture of all 16. That is differentiable, so it '
-        'trains with ordinary gradient descent. Afterwards each neuron keeps its most likely gate, and inference '
+        'About 30 seconds. The trick in the base paper: replace each gate by a probabilistic version and let '
+        'each neuron be a softmax mixture of all 16, so it trains with ordinary gradient descent. Afterwards each neuron keeps its most likely gate, and inference '
         'is just logic, popcounts and an argmax. Their small MNIST model reaches 97.7 percent with almost no '
         'loss from discretizing.')
 
@@ -307,14 +333,86 @@ def build():
                     run.font.color.rgb = WHITE if r == 0 else INK
     footer(s, 'Historical exploratory model (its test set was seen during development) · Fmax is a nextpnr estimate', 6)
     s.notes_slide.notes_text_frame.text = (
-        'About 45 seconds. This is the instructor\'s baseline: soft, hard and hardware versions agree. '
+        'About 35 seconds. This is the instructor\'s baseline: soft, hard and hardware versions agree. '
         'Discretizing costs only 0.22 points. More importantly, the hardware is bit-exact, not just equally '
-        'accurate: six images have tied top scores, and only an exact check catches a wrong tie rule. We '
-        'programmed the iCEBreaker and sent all 450 images over USB: every reply matched, all ten scores and '
-        'the class. The design uses about 79 percent of the chip and meets 12 MHz with margin. The fully '
-        'pipelined version does not fit.')
+        'accurate: six images have tied top scores, and only an exact check catches a wrong tie rule. The '
+        'design uses about 79 percent of the chip and meets 12 MHz with margin. The fully pipelined version '
+        'does not fit.')
 
-    # 7 Switching ---------------------------------------------------------------
+    # 7 Results: live on the board -------------------------------------------
+    s = prs.slides.add_slide(blank)
+    background(s, WHITE)
+    title(s, 'Results', 'Running live on the iCEBreaker')
+    vx, vy, vw = 0.6, 1.75, 7.4
+    c = VIDEO_CROP
+    vh = vw*(1 - c['top'] - c['bottom'])*976/((1 - c['left'] - c['right'])*1920)
+    rect(s, vx - 0.06, vy - 0.06, vw + 0.12, vh + 0.12, NAVY, shape=MSO_SHAPE.RECTANGLE)
+    mv = s.shapes.add_movie(str(VIDEO), Inches(vx), Inches(vy), Inches(vw), Inches(vh),
+                            poster_frame_image=str(POSTER), mime_type='video/mp4')
+    mv.crop_left, mv.crop_right, mv.crop_top, mv.crop_bottom = c['left'], c['right'], c['top'], c['bottom']
+    text(s, vx, vy + vh + 0.12, vw, 0.6,
+         'Screen recording (click to play): each digit goes to the board over USB; its answer is checked '
+         'against the Python model, all 10 scores bit for bit.', size=13, color=MUTED)
+    stats = [(f"{board['exact_matches']} / {board['images']}", 'replies bit-exact on the board'),
+             (str(board['tied_images']), 'tied-score images, lowest class wins'),
+             (f"≈ {board['wall_images_per_second']:.0f}/s", 'images, limited by the USB serial link')]
+    for i, (big, small) in enumerate(stats):
+        x = vx + i*2.5
+        text(s, x, 5.2, 2.4, 0.7, big, size=28, bold=True, font=HEAD, color=TEAL)
+        text(s, x, 5.85, 2.3, 0.8, small, size=13, color=INK)
+    px, py, pw, ph = 8.35, 1.69, 4.35, 4.55
+    photo = board_photo()
+    if photo:
+        fit_picture(s, photo, px, py, pw, ph)
+    else:
+        frame = rect(s, px, py, pw, ph, CARD, line=GREY)
+        frame.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+        text(s, px + 0.3, py + 1.6, pw - 0.6, 1.4,
+             [[('iCEBreaker board photo', {'bold': True, 'color': NAVY, 'size': 16})],
+              'Insert → Picture here, or save it as docs/presentation/media/icebreaker-board.jpg and rebuild'],
+             size=12, color=MUTED, align=PP_ALIGN.CENTER)
+    text(s, px, py + ph + 0.1, pw, 0.4, 'iCEBreaker V1.1b · Lattice iCE40UP5K · 12 MHz', size=13,
+         color=MUTED, align=PP_ALIGN.CENTER)
+    footer(s, 'Historical exploratory model · 115200-baud USB serial · '
+              f"{board['board_accuracy_vs_labels']:.2%} of board answers match the true labels", 7)
+    s.notes_slide.notes_text_frame.text = (
+        'About 30 seconds. Here it is running on the real board. The laptop sends each digit over USB, the '
+        'board answers, and the script checks all ten scores against the Python model. All 450 replies '
+        'matched exactly, including the six tied images. It handles about 60 images per second, limited by '
+        'the serial link, not by the network.')
+
+    # 8 Conclusion on the base paper's method ---------------------------------
+    s = prs.slides.add_slide(blank)
+    background(s, NAVY)
+    text(s, 0.7, 0.55, 11.9, 0.4, 'CONCLUSION', size=14, bold=True, color=ICE)
+    text(s, 0.7, 0.95, 11.9, 0.9, 'The base paper\'s method works on a real FPGA', size=32, bold=True,
+         font=HEAD, color=WHITE)
+    points = [('Learned gates discretize cleanly',
+               '93.78% soft → 93.56% hard on 8×8 digits (4 × 1,000 gates): only 0.22 points lost.'),
+              ('The trained network is a circuit',
+               'Verilog of logic gates, a popcount per class and an argmax: no multipliers, no weight memory.'),
+              ('Exact on hardware',
+               'Soft, hard, RTL and the iCEBreaker agree bit for bit on all 450 images, ties included.'),
+              ('Fits a small FPGA',
+               '4,160 of 5,280 logic cells; est. 19.4 MHz vs a 12 MHz target; answer 2 clocks after input.')]
+    for i, (head, body) in enumerate(points):
+        y = 1.95 + i*0.98
+        badge(s, 0.7, y + 0.05, str(i + 1), fill=TEAL, d=0.5, size=16)
+        text(s, 1.4, y, 11.2, 0.42, head, size=18, bold=True, color=WHITE)
+        text(s, 1.4, y + 0.42, 11.2, 0.5, body, size=15, color=ICE)
+    rect(s, 0.7, 5.95, 11.95, 0.65, RGBColor(0x22, 0x33, 0x55))
+    text(s, 0.95, 6.0, 11.5, 0.55, [[('Next, our addition: ', {'bold': True, 'color': WHITE}),
+                                     ('can training make this circuit switch less, and does that save energy?',
+                                      {'color': ICE})]], size=15, anchor=MSO_ANCHOR.MIDDLE)
+    footer(s, 'Historical exploratory model (its test set was seen during development) · Fmax is a nextpnr estimate', 8,
+           dark=True)
+    s.notes_slide.notes_text_frame.text = (
+        'About 30 seconds. So, the conclusion for the base paper\'s method. It works: discretizing costs about '
+        'a fifth of a point, the trained network is plain logic, and it runs exactly on a small FPGA, every '
+        'score bit for bit. That completes the instructor\'s baseline. Now our addition: can we train this '
+        'circuit to switch less, and does that save energy?')
+
+    # 9 Switching ---------------------------------------------------------------
     s = prs.slides.add_slide(blank)
     background(s, WHITE)
     title(s, 'Energy and switching: what training saves', 'A 16% saving in software shrinks on the chip')
@@ -359,18 +457,17 @@ def build():
         y = 1.75 + i*1.25
         text(s, 8.0, y, 1.85, 0.7, big, size=28, bold=True, font=HEAD, color=AMBER if i == 3 else TEAL)
         text(s, 9.85, y + 0.05, 2.85, 1.15, small, size=14, color=INK)
-    footer(s, 'Validation only (270 images) · chart: one predeclared seed, λ = 0.3 fails the 1-point rule; the 2.5% comes mostly from fewer LUTs/routing · 0.8% and 79%: historical model, 8 requests, one routed timed placement', 7)
+    footer(s, 'Validation only (270 images) · chart: one predeclared seed, λ = 0.3 fails the 1-point rule; the 2.5% comes mostly from fewer LUTs/routing · 0.8% and 79%: historical model, 8 requests, one routed timed placement', 9)
     s.notes_slide.notes_text_frame.text = (
-        'About 55 seconds, the key slide. Training with the penalty cuts gate switching about 17 percent on all '
+        'About 50 seconds, the key slide. Training with the penalty cuts gate switching about 17 percent on all '
         'four seeds, but only one seed stays within our one-point accuracy budget, so it is a trade-off. The '
         'per-sample version of the penalty, our ablation, cuts only 7 percent at the same lambda; we tried only one '
         'lambda for it. Then the chain: 16 percent fewer gate changes in software becomes about 3 percent '
         'once synthesis packs the gates into LUTs, and about 2.5 percent of estimated logic energy. On the '
         'routed board the network is under 1 percent of all switching; the serial interface dominates. A '
-        'textbook fix there, Gray-coded counters, made the board switch 53 percent more. With routed delays the core '
-        'also makes about 1.7 extra transitions per settled change (8 images), so zero-delay counts understate activity.')
+        'textbook fix there, Gray-coded counters, made the board switch 53 percent more.')
 
-    # 8 Energy --------------------------------------------------------------
+    # 10 Energy -------------------------------------------------------------
     s = prs.slides.add_slide(blank)
     background(s, WHITE)
     title(s, 'Energy and switching: what the chip spends', 'Energy depends on how the chip is used')
@@ -408,45 +505,15 @@ def build():
         text(s, 5.9, y + 0.15, 6.5, 0.4, head, size=16, bold=True, color=NAVY)
         text(s, 5.9, y + 0.55, 2.4, 0.8, big, size=32, bold=True, font=HEAD, color=TEAL)
         text(s, 8.35, y + 0.6, 4.2, 1.5, body, size=14, color=INK)
-    footer(s, 'Lattice Radiant 2026.1.1 estimate, "Preliminary", 12 MHz, one placement, simulated activity, not measured · 16 µJ / 5.4 nJ: historical-model build; 2.5%: seed-1 pair builds · replaces the proposed Vivado/SAIF', 8)
+    footer(s, 'Lattice Radiant 2026.1.1 estimate, "Preliminary", 12 MHz, one placement, simulated activity, not measured · 16 µJ / 5.4 nJ: historical-model build; 2.5%: seed-1 pair builds', 10)
     s.notes_slide.notes_text_frame.text = (
-        'About 45 seconds. The proposal promised static versus dynamic power and energy per inference. We used '
-        'Lattice Radiant, the iCE40\'s own power tool, with our simulated activity; it takes one activity factor '
-        'per clock domain, unlike the per-net Vivado flow we proposed. Over the serial link the chip mostly '
+        'About 45 seconds. For static versus dynamic power and energy per inference we used Lattice Radiant, '
+        'the iCE40\'s own power tool, with our simulated activity; it takes one activity factor per clock '
+        'domain. Over the serial link the chip mostly '
         'waits: about 4.7 milliwatts, about 16 microjoules per prediction, dominated by the clock tree, with all '
         'logic at 7 percent. Streaming one image per clock, logic dominates, about 5.4 nanojoules per inference, '
         'and there the penalty saves about 2.5 percent of logic energy, mostly because the penalized design has about '
-        '2 percent fewer LUTs and routing elements; lower per-net activity is only about 0.9 points of it. This is a vendor estimate, not a measurement.')
-
-    # 9 Conclusion -----------------------------------------------------------
-    s = prs.slides.add_slide(blank)
-    background(s, NAVY)
-    text(s, 0.7, 0.55, 11.9, 0.4, 'CONCLUSION', size=14, bold=True, color=ICE)
-    text(s, 0.7, 0.95, 11.9, 0.9, 'Verified on hardware; little saving survives', size=32, bold=True,
-         font=HEAD, color=WHITE)
-    points = [('Verified end to end', 'Soft, hard, RTL and the real iCEBreaker agree bit for bit on all 450 images.'),
-              ('Training reduces switching, at a cost', 'Gate switching −17%, but only 1 of 4 seeds keeps accuracy within 1 point.'),
-              ('Little reaches the chip', '16% in software → 3% mapped → ≈ 2.5% estimated logic energy; over UART the clock tree dominates.')]
-    for i, (head, body) in enumerate(points):
-        y = 2.15 + i*1.15
-        badge(s, 0.7, y + 0.05, str(i + 1), fill=TEAL, d=0.5, size=16)
-        text(s, 1.4, y, 11.2, 0.45, head, size=18, bold=True, color=WHITE)
-        text(s, 1.4, y + 0.45, 11.2, 0.6, body, size=15, color=ICE)
-    rect(s, 0.7, 5.6, 5.8, 1.15, RGBColor(0x22, 0x33, 0x55))
-    text(s, 0.9, 5.68, 5.4, 1.0, [[('Not delivered: ', {'bold': True, 'color': WHITE}),
-                                   ('MNIST and 2–3 model sizes, Vivado/SAIF, energy across the λ sweep, test accuracy for trained models, glitch power (glitch activity measured only).',
-                                    {'color': ICE})]], size=13)
-    rect(s, 6.8, 5.6, 5.85, 1.15, RGBColor(0x22, 0x33, 0x55))
-    text(s, 7.0, 5.68, 5.45, 1.0, [[('Next: ', {'bold': True, 'color': WHITE}),
-                                    ('routed pilot across seeds and placements, a per-net power flow, and an MCSoC 2027 paper (due Dec 31).',
-                                     {'color': ICE})]], size=13)
-    footer(s, 'Code and every result: github.com/AnoopDeekshith/h02-difflogic-fpga', 9, dark=True)
-    s.notes_slide.notes_text_frame.text = (
-        'About 35 seconds. Three takeaways. The flow is verified end to end, including on real hardware. '
-        'Training does reduce gate switching, at an accuracy cost. But most of the saving disappears on a real '
-        'FPGA, after mapping and in the vendor estimate: what matters for energy there is the system around the network, the clock tree and interface. We '
-        'say plainly what we did not deliver from the proposal. Next is a routed pilot across seeds and '
-        'placements and a characterization paper for MCSoC 2027. Thank you.')
+        '2 percent fewer LUTs and routing elements; lower per-net activity is only about 0.9 points of it. This is a vendor estimate, not a measurement. Thank you.')
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)

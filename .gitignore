@@ -6,3 +6,6 @@ __pycache__/
 runs/
 obj_dir/
 docs/papers/
+
+# Office lock files
+~$*
