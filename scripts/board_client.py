@@ -53,10 +53,12 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def run(port, model_run, inputs, n, out_root, baud=115200, timeout=2.0):
+def run(port, model_run, inputs, n, out_root, baud=115200, timeout=2.0, bitstream=None):
     import serial
     net = hard.load(Path(model_run)/'model.json')
     x = np.load(inputs)
+    if x.ndim != 2 or x.shape[1] != net['in_dim']:
+        raise ValueError(f'Inputs have shape {x.shape}; model expects {net["in_dim"]} bits per image')
     if n:
         x = x[:n]
     scores = hard.scores(net, x)
@@ -66,16 +68,25 @@ def run(port, model_run, inputs, n, out_root, baud=115200, timeout=2.0):
     folder = Path(tempfile.mkdtemp(prefix='board-run.', dir=out_root))
     result = dict(status='running', port=port, baud=baud, model=str(Path(model_run)/'model.json'),
                   model_sha256=digest(Path(model_run)/'model.json'), inputs=str(inputs),
-                  inputs_sha256=digest(inputs), n_images=len(x))
-    rows, mismatches = [], []
+                  inputs_sha256=digest(inputs), n_images=len(x),
+                  bitstream=str(bitstream) if bitstream else None,
+                  bitstream_sha256=digest(bitstream) if bitstream else None)
+    rows, mismatches, error = [], [], None
+    start = time.perf_counter()
     with serial.Serial(port, baud, timeout=timeout) as link:
-        time.sleep(0.2)
+        # Longer than the adapter's receive timeout (250 ms at 12 MHz), so any
+        # partial request left in the board is discarded before request 0.
+        time.sleep(0.5)
         link.reset_input_buffer()
         start = time.perf_counter()
         for i, row in enumerate(x):
             link.write(encode_request(row))
             reply = link.read(k + 3)
-            got_class, got_scores = decode_reply(reply, k)
+            try:
+                got_class, got_scores = decode_reply(reply, k)
+            except ValueError as exc:
+                error = f'image {i}: {exc}; raw {reply.hex()}'
+                break
             ok = got_class == int(classes[i]) and got_scores == [int(s) for s in scores[i]]
             rows.append(dict(index=i, reply=reply.hex(), match=ok))
             if not ok:
@@ -83,14 +94,19 @@ def run(port, model_run, inputs, n, out_root, baud=115200, timeout=2.0):
                                        expected_class=int(classes[i]),
                                        expected_scores=[int(s) for s in scores[i]]))
         elapsed = time.perf_counter() - start
-    result.update(status='passed' if not mismatches else 'failed',
-                  matched=len(x) - len(mismatches), mismatches=mismatches[:20],
-                  wall_seconds=elapsed, images_per_second=len(x)/elapsed,
-                  note='Wall clock includes host, USB and UART; not the core throughput.')
+        time.sleep(0.1)
+        leftover = link.in_waiting
+    ok = error is None and not mismatches and leftover == 0 and len(rows) == len(x)
+    result.update(status='passed' if ok else 'failed', error=error, leftover_bytes=leftover,
+                  replies_received=len(rows),
+                  matched=len(rows) - len(mismatches), mismatches=mismatches[:20],
+                  wall_seconds=elapsed, images_per_second=len(rows)/elapsed if elapsed else None,
+                  note='Wall clock includes host, USB (FTDI latency timer) and UART; not the core throughput.')
     (folder/'replies.json').write_text(json.dumps(rows) + '\n')
     (folder/'result.json').write_text(json.dumps(result, indent=2) + '\n')
     print(f"{result['matched']}/{len(x)} replies match NumPy (class + all {k} scores); "
-          f"{result['images_per_second']:.1f} images/s wall clock -> {folder/'result.json'}")
+          f"status {result['status']}; {result['images_per_second'] or 0:.1f} images/s wall clock"
+          f"{'; ' + error if error else ''} -> {folder/'result.json'}")
     return result
 
 
@@ -101,8 +117,9 @@ def main():
     ap.add_argument('--inputs', required=True, help='0/1 .npy array, one image per row')
     ap.add_argument('--n', type=int, default=0, help='first N images, 0 = all')
     ap.add_argument('--out', default=str(ROOT/'runs/board-demo'))
+    ap.add_argument('--bitstream', help='programmed .bin, recorded by hash')
     a = ap.parse_args()
-    r = run(a.port, a.model_run, a.inputs, a.n, a.out)
+    r = run(a.port, a.model_run, a.inputs, a.n, a.out, bitstream=a.bitstream)
     sys.exit(0 if r['status'] == 'passed' else 1)
 
 

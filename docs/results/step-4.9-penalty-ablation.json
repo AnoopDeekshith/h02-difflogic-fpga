@@ -11,7 +11,9 @@
   "metric": "settled logical changes per gate per adjacent validation-image pair (270 images, 269 pairs)",
   "limits": [
     "Logical switching only; no mapped, routed, power or energy result",
-    "One lambda; four seeds; digits 4x1000 only"
+    "One lambda; four seeds; digits 4x1000 only; per-sample was not swept, so a different lambda could change its trade-off",
+    "Provenance: control and batch-mean runs were trained on the Mac (Python 3.13, pre-4.15 sources); per-sample runs on Linux (Python 3.12, torch +cpu, post-4.15 model.py/train.py). A Linux retrain of seed-1 batch-mean reproduced the Mac discretized model.json, validation scores and classes byte for byte; checkpoint.pt differs slightly (max weight difference 7.7e-3). Per-sample mode was not run on the Mac.",
+    "Neither mode meets the all-four-seeds 1-point accuracy rule."
   ],
   "summary": {
     "batch": {

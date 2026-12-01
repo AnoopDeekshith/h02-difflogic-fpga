@@ -57,7 +57,7 @@ def accuracy_vs_switching():
         ax.scatter(xs, ys, s=46, color=color, edgecolor='white', linewidth=1.5, label=label, zorder=3)
     ax.set_xlabel('Logical switching (changes per gate per image pair)')
     ax.set_ylabel('Validation accuracy (%)')
-    ax.set_title('Lower switching costs accuracy', loc='left', color=INK)
+    ax.set_title('Accuracy vs logical switching across λ and seeds', loc='left', color=INK)
     ax.legend(loc='lower right', fontsize=9)
     save(fig, 'accuracy-vs-switching')
 
@@ -68,35 +68,39 @@ def survival():
     probe = load('step-4.13-screening-probe.json')['metrics']
     m1 = 100*(1 - probe['penalty']['M1']/probe['control']['M1'])
     m2 = 100*(1 - probe['penalty']['M2']/probe['control']['M2'])
-    core_share = load('step-4.11-board-activity-ranking.json')['summary']['core_share']
+    ranking = load('step-4.11-board-activity-ranking.json')
+    core_once = next(b for b in ranking['blocks'] if b['block'] == 'core')['timed']
+    core_share = core_once / ranking['total_with_clock_once']
     stages = [('Logical gates\n(NumPy)', seed1['relative_switching_reduction_percent']),
-              ('Mapped core\ntoggles (M1)', m1), ('Mapped core,\nfanout-weighted (M2)', m2),
+              ('Mapped core\ntoggles (M1)', m1), ('Mapped core,\nfanout-weighted (M2)†', m2),
               ('Board total\n(estimate*)', m1*core_share)]
     fig, ax = plt.subplots(figsize=(6.4, 4.0))
     xs = range(len(stages))
     bars = ax.bar(xs, [v for _, v in stages], color=BLUE, width=0.6)
+    bars[-1].set_color('white'); bars[-1].set_edgecolor(BLUE); bars[-1].set_hatch('///')
     for b, (_, v) in zip(bars, stages):
         ax.annotate(f'{v:.2f}%' if v < 1 else f'{v:.1f}%', (b.get_x() + b.get_width()/2, v),
                     textcoords='offset points', xytext=(0, 4), ha='center', fontsize=10, color=INK)
     ax.set_xticks(list(xs), [s for s, _ in stages], fontsize=9)
     ax.set_ylabel('Switching reduction, λ=0.3 vs control (%)')
-    ax.set_title('How much of the saving survives (seed 1)', loc='left', color=INK)
-    ax.text(0, -0.30, f'*Mapped M1 × core share of routed-board transitions ({100*core_share:.2f}%); '
-            'not measured. Routed timed core (step 4.14) pending.', transform=ax.transAxes,
-            fontsize=8, color=MUTED)
+    ax.set_title('How much of the saving survives (seed 1, λ=0.3 diagnostic)', loc='left', color=INK)
+    ax.text(0, -0.36, f'*Not measured: mapped M1 × core share of routed-board transitions, clock counted once '
+            f'({100*core_share:.2f}%; historical model, 8 UART requests).\n'
+            '†2.37% excluding an input-register load difference. λ=0.3 seed 1 fails the 1-point accuracy rule. '
+            'Routed timed core (step 4.14) pending.', transform=ax.transAxes, fontsize=7.5, color=MUTED)
     save(fig, 'switching-survival')
 
 
 def board_breakdown():
     blocks = load('step-4.11-board-activity-ranking.json')['blocks']
     groups = {'UART counters: next-state logic + carry': 0, 'UART counters: registers': 0,
-              'Clock (pad + global net)': 0, 'Other interface / I/O': 0, 'DLGN core (network)': 0}
+              'Clock (counted once)': 0, 'Other interface / I/O': 0, 'DLGN core (network)': 0}
     for b in blocks:
         name, t = b['block'], b['timed']
         if name == 'core':
             groups['DLGN core (network)'] += t
         elif name == 'clock':
-            groups['Clock (pad + global net)'] += t
+            groups['Clock (counted once)'] += t/2   # pad net and global net carry the same signal
         elif name.endswith('.register'):
             groups['UART counters: registers'] += t
         elif name.split('.')[0] in ('idle_count', 'rx_timer', 'tx_timer'):
@@ -120,7 +124,7 @@ def board_breakdown():
 
 def gray_counters():
     s = load('step-4.11-gray-counters.json')['summary']
-    metrics = [('Counter\nflip-flops', 'interface_ff_timed'), ('Interface\nLUT outputs', 'interface_lut_timed'),
+    metrics = [('Interface flip-flops\n(mostly counters)', 'interface_ff_timed'), ('Interface\nLUT outputs', 'interface_lut_timed'),
                ('Interface\ncarry', 'interface_carry_timed'), ('Board total\n(clock once)', 'board_timed_clock_once')]
     fig, ax = plt.subplots(figsize=(6.4, 3.8))
     w = 0.36
@@ -129,7 +133,7 @@ def gray_counters():
         ax.bar(i - w/2 - 0.01, b, w, color=BLUE, label='binary counters' if i == 0 else None)
         ax.bar(i + w/2 + 0.01, g, w, color=ORANGE, label='Gray counters' if i == 0 else None)
         rel = 100*s[key]['relative_change']
-        ax.annotate(f'{rel:+.0f}%', (i + w/2, g), textcoords='offset points', xytext=(0, 4),
+        ax.annotate(f'{rel:+.1f}%' if abs(rel) < 10 else f'{rel:+.0f}%', (i + w/2, g), textcoords='offset points', xytext=(0, 4),
                     ha='center', fontsize=10, color=INK)
     ax.set_xticks(range(len(metrics)), [m for m, _ in metrics], fontsize=9)
     ax.set_ylabel('Timed transitions (millions, mean of 3 seeds)')

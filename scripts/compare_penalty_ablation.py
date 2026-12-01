@@ -44,6 +44,10 @@ def compare():
         for name, r in runs.items():
             if any(r['args'][k] != runs['control']['args'][k] for k in SAME):
                 raise ValueError(f'seed {s} {name}: settings differ from control')
+            if r['policy_sha256'] != runs['control']['policy_sha256']:
+                raise ValueError(f'seed {s} {name}: different selection policy')
+            if r['args'].get('act_layer_weights') not in (None, ''):
+                raise ValueError(f'seed {s} {name}: layer weights set')
             if r['split'] != runs['control']['split'] or r['opportunities'] != runs['control']['opportunities']:
                 raise ValueError(f'seed {s} {name}: different validation split')
         expect = dict(control=(0.0, 'batch'), batch=(0.3, 'batch'), sample=(0.3, 'sample'))
@@ -70,7 +74,14 @@ def compare():
     return dict(step='4.9', scope=__doc__.strip().splitlines()[0], lambda_=0.3, seeds=list(SEEDS),
                 metric='settled logical changes per gate per adjacent validation-image pair (270 images, 269 pairs)',
                 limits=['Logical switching only; no mapped, routed, power or energy result',
-                        'One lambda; four seeds; digits 4x1000 only'],
+                        'One lambda; four seeds; digits 4x1000 only; per-sample was not swept, so a '
+                        'different lambda could change its trade-off',
+                        'Provenance: control and batch-mean runs were trained on the Mac (Python 3.13, '
+                        'pre-4.15 sources); per-sample runs on Linux (Python 3.12, torch +cpu, post-4.15 '
+                        'model.py/train.py). A Linux retrain of seed-1 batch-mean reproduced the Mac '
+                        'discretized model.json, validation scores and classes byte for byte; checkpoint.pt '
+                        'differs slightly (max weight difference 7.7e-3). Per-sample mode was not run on the Mac.',
+                        'Neither mode meets the all-four-seeds 1-point accuracy rule.'],
                 summary=summary, rows=rows)
 
 
