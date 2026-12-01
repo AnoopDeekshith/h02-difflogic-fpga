@@ -33,7 +33,7 @@ def load(name):
 def save(fig, name):
     OUT.mkdir(exist_ok=True)
     for ext in ('png', 'pdf'):
-        fig.savefig(OUT/f'{name}.{ext}')
+        fig.savefig(OUT/f'{name}.{ext}', metadata={'CreationDate': None} if ext == 'pdf' else None)
     plt.close(fig)
 
 
@@ -151,7 +151,7 @@ def lambda_tradeoff():
     w = 0.36
     for i, (lam, correct, logical, mapped, ok) in enumerate(pts):
         ax.bar(i - w/2 - 0.01, logical, w, color=NEUTRAL, label='logical gates (NumPy)' if i == 0 else None)
-        ax.bar(i + w/2 + 0.01, mapped, w, color=BLUE, label='mapped core toggles (on chip)' if i == 0 else None)
+        ax.bar(i + w/2 + 0.01, mapped, w, color=BLUE, label='mapped core toggles (zero-delay sim)' if i == 0 else None)
         ax.annotate(f'{logical:.1f}%', (i - w/2, logical), textcoords='offset points', xytext=(0, 3),
                     ha='center', fontsize=9, color=INK)
         ax.annotate(f'{mapped:.1f}%', (i + w/2, mapped), textcoords='offset points', xytext=(0, 3),
@@ -160,7 +160,7 @@ def lambda_tradeoff():
               f'{"within 1 pt" if ok else "fails 1-pt rule"}' for lam, correct, _, _, ok in pts]
     ax.set_xticks(range(len(pts)), labels, fontsize=9)
     ax.set_ylabel('Switching reduction vs control (%)')
-    ax.set_title('λ trade-off, seed 1: logical vs on-chip switching saving', loc='left', color=INK, fontsize=11)
+    ax.set_title('λ trade-off, seed 1: logical vs mapped-core switching', loc='left', color=INK, fontsize=11)
     ax.legend(loc='upper left', fontsize=9)
     ax.grid(axis='x', visible=False)
     save(fig, 'lambda-tradeoff-seed1')
