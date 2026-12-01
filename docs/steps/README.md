@@ -53,7 +53,8 @@ A completed learning note does not imply hardware deployment or energy reduction
 | 4.12 | [Freeze the hardware-switching stop rule](4.12-freeze-the-hardware-stop-rule.md) — 2% core-level PAUSE/CONTINUE and STOP/PROCEED/INCONCLUSIVE rule, frozen and twice amended before any measurement; independently verified |
 | 4.13 | [Run the screening probe](4.13-run-the-screening-probe.md) — seed-1 mapped core toggles fall 3.2% (logical 16.0%); CONTINUE with thin margin; independently verified |
 | 4.15 | [Test a layer-targeted penalty](4.15-test-a-layer-targeted-penalty.md) — targeting layers does not reliably beat uniform; chip-level reduction ≤ ~3.6% within accuracy rule; independently verified |
-| 5.3 | [Estimate baseline power with Radiant](5.3-estimate-baseline-power-with-radiant.md) — vendor per-domain estimate: ≈2.9 µJ per UART prediction, 127–204 pJ streaming; verified after a blocking fix |
+| 5.3 | [Estimate baseline power with Radiant](5.3-estimate-baseline-power-with-radiant.md) — redone from the routed database: UART board 4.70 mW, ≈15.9 µJ per prediction (clock tree 62%); streaming ≈5.4–12.3 nJ; verified |
+| 5.4 | [Compare model energy with Radiant](5.4-compare-model-energy-with-radiant.md) — seed-1 λ 0.3: −2.45% logic dynamic energy (≈125 pJ per streamed inference) at 1.1 pt; total not established; verified + proposal check |
 | 6.5 | [Run on the iCEBreaker](6.5-run-on-the-icebreaker.md) — 450/450 replies bit-exact on the real board (class + all scores); independently verified |
 | 7.1 | [Maintain project and learning notes](7.1-maintain-project-notes.md) |
 

@@ -1,5 +1,7 @@
 # Independent review: iCEBreaker run (6.1–6.5) and Radiant power estimate (5.x partial)
 
+> **Radiant numbers below are SUPERSEDED (Dec 1).** `base.pcf` was built from a pre-placement database; the redo from the routed database gives 4.697 mW, ≈ 15.9 µJ per UART prediction. See [energy-pair review](energy-pair-independent-review.md) and [step 5.3](../steps/5.3-estimate-baseline-power-with-radiant.md). The iCEBreaker findings are unaffected.
+
 Date: December 1, 2026. Verifier: independent sub-agent, separate context.
 Scratch evidence: `runs/verifier-dec1b/`.
 

@@ -641,14 +641,20 @@ switch, and train the network itself to switch less while staying accurate.
   network 0.79%. **6.1–6.5** iCEBreaker V1.1b programmed with the step 2.8
   validated route (VERIFY OK): **450/450 replies bit-exact on hardware**,
   class and all 10 scores incl. 6 ties; 62.5 images/s host-limited. **5.3
-  (partial)** Radiant vendor estimate: 0.858 mW, ≈2.9 µJ per UART prediction
-  (clock pad dominant, network logic ≈0.5%, 16% static); streaming 127–204 pJ.
-  A first version wrongly gave the clock pad the data activity (0.52 µJ, 92%
-  static); the verifier caught it. 6-minute deck (private claude.ai link,
-  6 slides with notes); its latest corrections are saved under
-  `runs/presentation-deck/` but publishing was blocked by a permission check.
-  Checklist: **66 tasks, 45 complete, 8 partial, 13 pending.** Checklist: **66 tasks, 38
-  complete, 9 partial, 19 pending.** See
+  (partial, redone from the routed database)** Radiant vendor estimate: UART
+  board 4.70 mW (clock tree 62%, static 15%, I/O 15%, all logic 7%), ≈15.9 µJ
+  per prediction; streaming ≈5.4–12.3 nJ per inference. Three earlier versions
+  were wrong and are superseded (clock pad at data AF → 0.52 µJ; pre-placement
+  database → 2.9 µJ; clock-enable net counted as a clock → 18.5 µJ); each was
+  caught by an independent verifier. **5.4 (partial)** energy pair, plan frozen
+  first: seed-1 λ 0.3 cuts estimated logic dynamic energy 2.45% (≈125 pJ per
+  streamed inference) at 1.1 pt validation cost; total energy not established
+  (one placement); the saving mostly reflects fewer routing elements and LUTs.
+  New working rule: each step gets a verifier and a proposal-alignment check
+  before the next. 6-minute deck (private claude.ai link, 6 slides); its
+  corrections are saved under `runs/presentation-deck/` but publishing was
+  blocked by a permission check. (The Nov 26 4.11 checklist count was 66 tasks,
+  38 complete, 9 partial, 19 pending.) See
   [walkthrough](steps/4.11-assess-gray-coding.md),
   [results](results/step-4.11-gray-counters.json),
   [review](reviews/step-4.11-gray-independent-review.md).
