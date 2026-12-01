@@ -142,11 +142,36 @@ def gray_counters():
     save(fig, 'gray-counters')
 
 
+def lambda_tradeoff():
+    """Proposal Sec. VI trade-off across lambda for seed 1, in switching units (no energy)."""
+    d = load('step-4.15-layer-targeting.json')['discovery']
+    pts = sorted((float(c['label'][2:].replace('p', '.')), c['correct'], c['R_logical_pct'], c['R_M1_pct'],
+                  c['eligible']) for c in d['candidates'] if c['label'].startswith('U_'))
+    fig, ax = plt.subplots(figsize=(6.4, 4.0))
+    w = 0.36
+    for i, (lam, correct, logical, mapped, ok) in enumerate(pts):
+        ax.bar(i - w/2 - 0.01, logical, w, color=NEUTRAL, label='logical gates (NumPy)' if i == 0 else None)
+        ax.bar(i + w/2 + 0.01, mapped, w, color=BLUE, label='mapped core toggles (on chip)' if i == 0 else None)
+        ax.annotate(f'{logical:.1f}%', (i - w/2, logical), textcoords='offset points', xytext=(0, 3),
+                    ha='center', fontsize=9, color=INK)
+        ax.annotate(f'{mapped:.1f}%', (i + w/2, mapped), textcoords='offset points', xytext=(0, 3),
+                    ha='center', fontsize=9, color=INK)
+    labels = [f'λ = {lam:g}\n{correct}/270 vs {d["control_correct"]}\n'
+              f'{"within 1 pt" if ok else "fails 1-pt rule"}' for lam, correct, _, _, ok in pts]
+    ax.set_xticks(range(len(pts)), labels, fontsize=9)
+    ax.set_ylabel('Switching reduction vs control (%)')
+    ax.set_title('λ trade-off, seed 1: logical vs on-chip switching saving', loc='left', color=INK, fontsize=11)
+    ax.legend(loc='upper left', fontsize=9)
+    ax.grid(axis='x', visible=False)
+    save(fig, 'lambda-tradeoff-seed1')
+
+
 def main():
     accuracy_vs_switching()
     survival()
     board_breakdown()
     gray_counters()
+    lambda_tradeoff()
     print('wrote', sorted(p.name for p in OUT.iterdir()))
 
 
