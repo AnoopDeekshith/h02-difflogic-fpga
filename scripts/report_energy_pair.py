@@ -178,7 +178,11 @@ def main():
                     'columns and clock rows, unlike the step 5.3 project, so the frozen plan limit "Radiant omits '
                     'routing and internal clock-tree power" does not apply here; absolute power is not comparable '
                     'with step 5.3. The clock pad is the clk_c input row (bank 0); data pads at 0%.'],
-        limits=plan['limits'] + ['CSV values rounded to 1 microwatt',
+        limits=[l for l in plan['limits'] if not l.startswith('Radiant omits routing')] + [
+                                 'Plan limit "Radiant omits routing and internal clock-tree power" superseded: see deviations',
+                                 'Energy per inference is for a streamed core (one image per clock, 12 M/s calculated), not the UART board',
+                                 'Energy at lambda 0.3 only; the sweep exists in switching units only; 2.45% does not clear the stop-rule 2% bar (needs 3 placements and a noise margin)',
+                                 'CSV values rounded to 1 microwatt',
                                  'The saving mostly reflects fewer mapped nets / LUTs (per-net activity 42.08% vs 41.71%); '
                                  'it restates the step 4.13 mapped reduction through Radiant resource counts and is not independent evidence',
                                  'Absolute power is uncertain: the step 5.3 project without routing columns gave about 90x lower logic '
