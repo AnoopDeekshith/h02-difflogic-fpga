@@ -43,13 +43,17 @@ def explicit_project(base, logic_af):
                 f[0], f[1] = '12', f'{logic_af:.4f}'
             else:
                 af = 0
-                if f[4] == '1' and name == 'COMBINATORIAL' and not clock_done:
-                    af, clock_done = 100, True      # one of the identical unregistered input rows (step 5.3 check)
+                if name == 'clk_c' and f[4] == '1' and f[5] == '0':
+                    if clock_done:
+                        raise ValueError('More than one clk_c input row')
+                    # The clock pad: the only bank-0 pad (pin 35); the button and UART RX share the
+                    # COMBINATORIAL input row (bank 1); the TX pad is the output row. Verified per project.
+                    af, clock_done = 100, True
                 f[2], f[3] = '12', str(af)
             line = f'{name} = ' + ', '.join(f)
         out.append(line)
     if not clock_done:
-        raise ValueError('No unregistered input row for the clock pad')
+        raise ValueError('No clk_c input row for the clock pad')
     return '\n'.join(out)
 
 
@@ -123,6 +127,10 @@ def main():
                                                         p['logic_dynamic_energy_per_inference_j'])/UART_ENERGY_J,
             accuracy_cost_points=100*(c['validation_correct'] - p['validation_correct'])/270,
             mapped_core_toggle_reduction_percent=100*(1 - p['mapped_core']['M1']/c['mapped_core']['M1'])),
+        deviations=['2026-12-01, after the step 2 review: these GUI-saved projects include routing-resource '
+                    'columns and clock rows, unlike the step 5.3 project, so the frozen plan limit "Radiant omits '
+                    'routing and internal clock-tree power" does not apply here; absolute power is not comparable '
+                    'with step 5.3. The clock pad is the clk_c input row (bank 0); data pads at 0%.'],
         limits=plan['limits'] + ['CSV values rounded to 1 microwatt',
                                  'The saving mostly reflects fewer mapped nets / LUTs (per-net activity 42.08% vs 41.71%); '
                                  'it restates the step 4.13 mapped reduction through Radiant resource counts and is not independent evidence',
