@@ -1,0 +1,33 @@
+{
+  "step": "6.1-6.5",
+  "date": "2026-11-30",
+  "status": "passed",
+  "board": "iCEBreaker V1.1b (iCE40UP5K-SG48), FTDI 0403:6010, serial interface 1",
+  "design": "step 2.8 validated head-only UART board, historical digits_w1000 model",
+  "routed_asc": "runs/digits_w1000/uart_comb_head/implementation.UVAx2g/routed_uart.asc",
+  "routed_asc_sha256": "dcbc3c66009e795bfe90f46ae97d31fa9f2c3448f12b66d52cce54f87ea9ca13",
+  "bitstream_sha256": "476acc496faf6da1a891156ae8b070cb4c2b0ea87d77defa1566d9dcd0d3b57c",
+  "programming": {
+    "tool": "iceprog (IceStorm 1.1, built from source)",
+    "verify_ok": true,
+    "cdone_high": true
+  },
+  "host": "scripts/board_client.py, pyserial 3.5, 115200 baud 8N1",
+  "images": 450,
+  "replies": 450,
+  "exact_matches": 450,
+  "check": "predicted class and all 10 integer scores equal fresh NumPy dlgn/hard.py (ties to lowest index)",
+  "tied_images": 6,
+  "leftover_bytes": 0,
+  "board_accuracy_vs_labels": 0.9355555555555556,
+  "wall_seconds": 7.194752927054651,
+  "wall_images_per_second": 62.54558072562174,
+  "earlier_smoke_run": "first 8 images, 8/8 exact",
+  "limits": [
+    "Historical exploratory model on its saved test images (test results were already seen during development)",
+    "Wall-clock rate includes host, USB/FTDI latency and UART; not the core throughput (12 M images/s at 12 MHz)",
+    "No electrical power measurement",
+    "Run evidence (replies.json, result.json, iceprog.log) is under runs/board-demo/ (gitignored)"
+  ],
+  "evidence_folder": "runs/board-demo/board-run.pkf42clc"
+}
