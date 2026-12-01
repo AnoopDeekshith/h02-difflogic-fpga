@@ -24,7 +24,6 @@ PROBE = ROOT/'runs/step4.13-probe.nakln11l/result.json'
 RADIANTC = Path.home()/'lscc/radiant/2026.1.1/bin/lin64/radiantc'
 PERIOD_PS = 83334
 STREAM_RATE = 12e6
-UART_ENERGY_J = 2.898e-6    # step 5.3 UART energy per prediction of the HISTORICAL-model board (4,792 LUT4), as the frozen plan specifies; not this control
 
 
 def digest(path):
@@ -182,11 +181,12 @@ def main():
             timing_note='The two sensitivity runs (11:30) were computed before the commit that designated the primary (31a1b80, 11:31).'),
         deviations=['2026-12-01: the primary leaves the extracted Clocks rows at 0 MHz (code written for step-5.3-style '
                     'projects with no clock rows); the plan asks for explicit 12 MHz per row, which arguably points to the '
-                    'clock-tree variant (total saving 2.04%). The primary total (2.40%) therefore EXCLUDES clock-tree power.',
+                    'clock-tree variant (total saving 2.15% after the clock-enable fix). The primary total (2.40%) therefore EXCLUDES clock-tree power.',
                     '2026-12-01, after the step 2 review: these GUI-saved projects include routing-resource '
-                    'columns and clock rows, unlike the step 5.3 project, so the frozen plan limit "Radiant omits '
-                    'routing and internal clock-tree power" does not apply here; absolute power is not comparable '
-                    'with step 5.3. The clock pad is the clk_c input row (bank 0); data pads at 0%.'],
+                    'columns and clock rows, so the frozen plan limit "Radiant omits routing and internal clock-tree '
+                    'power" does not apply here. Step 5.3 has since been redone from its routed database the same way '
+                    '(its streaming logic 60.5 mW vs this control 61.4 mW; different model). The clock pad is the clk_c '
+                    'input row (bank 0); data pads at 0%.'],
         limits=[l for l in plan['limits'] if not l.startswith('Radiant omits routing')] + [
                                  'Plan limit "Radiant omits routing and internal clock-tree power" superseded: see deviations',
                                  'Energy per inference is for a streamed core (one image per clock, 12 M/s calculated), not the UART board',
@@ -194,9 +194,9 @@ def main():
                                  'CSV values rounded to 1 microwatt',
                                  'The saving mostly reflects fewer Radiant routing elements and LUTs (see decomposition); with the per-net '
                                  'activity it restates the step 4.13 mapped reduction and is not independent evidence',
-                                 'Absolute power is uncertain: routing elements are about 99% of logic power here; the step 5.3 project '
-                                 '(probably built from a pre-placement database) had none and gave about 90x lower logic power; the 42% '
-                                 'core activity is also applied to idle UART logic; Radiant model Preliminary',
+                                 'Absolute power is uncertain: routing elements are about 99% of logic power in this model and are '
+                                 'not calibrated (a superseded pre-placement step 5.3 project without them gave about 90x lower logic '
+                                 'power); the 42% core activity is also applied to idle UART logic; Radiant model Preliminary',
                                  'One Radiant placement per model (stop-rule v3 asks for three for routed decisions); Radiant LSE netlist not simulated',
                                  'Accuracy is validation (270 images); test evaluation remains deferred',
                                  'Lambda 0.3 seed 1 fails the 1-point accuracy rule; diagnostic only'])

@@ -9,7 +9,7 @@ where meaningful, by a separate proposal-alignment checker, before the next step
 | λ trade-off figure | PASS on data; wording fixed ("zero-delay mapped core", not "on chip") | — |
 | 2: GUI power projects | PASS after a mis-save was caught (both files held the λ 0.3 design; renamed `MISSAVED_…`, control re-saved); flagged the script's clock-pad row selection (blocking, fixed: clock pad = bank-0 `clk_c` input row) | n/a (file save) |
 | 3: energy calculation | Numbers PASS (own parser, radiantc reruns); wording BLOCKING (single placement, decomposition, clock tree excluded) → fixed and rechecked PASS | PARTIALLY ALIGNED; asked to remove a contradictory limit (done) |
-| Step 5.3 redo (routed) | Confirmed the old `base.pcf` was pre-placement-like; BLOCKING: a clock-enable global counted as a clock at 100% (+0.78 mW) → fixed; corrected UART 4.697 mW, 15.86 µJ | Sec. IV-D mostly met for the baseline; Risk (i) realised through the clock tree, not static power |
+| Step 5.3 redo (routed) | Confirmed the old `base.pcf` was pre-placement-like; BLOCKING: a clock-enable global counted as a clock at 100% (+0.77 mW) → fixed; corrected UART 4.697 mW, 15.86 µJ | Sec. IV-D mostly met for the baseline; Risk (i) realised through the clock tree, not static power |
 
 ## Final numbers
 
