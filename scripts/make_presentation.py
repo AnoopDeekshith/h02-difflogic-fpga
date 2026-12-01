@@ -162,13 +162,13 @@ def build():
     # 2 What the paper is about ---------------------------------------------
     s = prs.slides.add_slide(blank)
     background(s, WHITE)
-    title(s, 'What the paper is about', 'A neural network that is already a circuit')
+    title(s, 'The base paper, and what we add', 'A neural network that is already a circuit')
     text(s, 0.6, 1.65, 12.1, 0.8,
          'A differentiable logic gate network learns which two-input logic gate each neuron should be. '
          'After training it is pure Boolean logic: no multiplications and no weight memory.', size=18, color=INK)
     cards = [('1', 'Build it', 'Train, discretize and export to Verilog; run it on an iCE40 FPGA and check it bit for bit.'),
              ('2', 'Train it to switch less', 'Add a penalty on how often gates toggle, since toggling is dynamic power.'),
-             ('3', 'Measure what survives', 'Follow the saving from software gates to mapped LUTs, the routed board and estimated energy.')]
+             ('3', 'Measure what survives', 'Follow the saving to mapped LUTs and a vendor energy estimate; see where the routed board switches.')]
     for i, (n, head, body) in enumerate(cards):
         x = 0.6 + i*4.1
         rect(s, x, 2.85, 3.85, 3.3, CARD)
@@ -205,7 +205,7 @@ def build():
         badge(s, 6.45, y + 0.05, str(i + 1), fill=AMBER, d=0.5, size=16)
         text(s, 7.15, y, 5.6, 0.45, head, size=17, bold=True, color=NAVY)
         text(s, 7.15, y + 0.45, 5.6, 0.9, body, size=14, color=MUTED)
-    footer(s, 'Prior work: Wormald et al. 2026 (DLGNs on an Alveo FPGA, accuracy-only training); Fieldhouse 2026 (area-aware training)', 3)
+    footer(s, 'Prior work: Wormald et al. 2026 (DLGNs on an Alveo FPGA, accuracy-only); Fieldhouse 2026 (area-aware DLGN training, ASIC); DiffPower 2026 (differentiable switching power, not DLGNs)', 3)
     s.notes_slide.notes_text_frame.text = (
         'About 40 seconds. Dynamic power is the sum over wires of how often each toggles, alpha, times its '
         'capacitance, voltage squared and clock. Designers usually attack voltage, capacitance or frequency. '
@@ -236,7 +236,7 @@ def build():
         text(s, x, 5.45, 3.9, 0.7, small, size=15, color=MUTED)
     footer(s, 'Petersen et al., NeurIPS 2022: Table 1 (16 gates), Sec. 4 (relaxation), Table 4 (MNIST)', 4)
     s.notes_slide.notes_text_frame.text = (
-        'About 40 seconds. The trick in the base paper: replace each gate by a probabilistic version, so AND '
+        'About 35 seconds. The trick in the base paper: replace each gate by a probabilistic version, so AND '
         'becomes a times b, and let each neuron be a softmax mixture of all 16. That is differentiable, so it '
         'trains with ordinary gradient descent. Afterwards each neuron keeps its most likely gate, and inference '
         'is just logic, popcounts and an argmax. Their small MNIST model reaches 97.7 percent with almost no '
@@ -258,11 +258,11 @@ def build():
          'Digits 8×8 (192 input bits) · 4 layers × 1,000 gates · iCE40UP5K at 12 MHz · Yosys + nextpnr · NumPy golden model',
          size=13, color=MUTED)
     rect(s, 0.6, 3.6, 5.95, 2.95, CARD)
-    text(s, 0.9, 3.8, 5.4, 0.45, 'Our addition: a switching penalty', size=19, bold=True, font=HEAD, color=NAVY)
+    text(s, 0.9, 3.8, 5.4, 0.45, 'Our addition: a DLGN switching penalty', size=18, bold=True, font=HEAD, color=NAVY)
     text(s, 0.9, 4.35, 5.4, 0.6, 'L = L_CE + λ · mean 2p(1 − p)', size=22, bold=True, color=TEAL)
     text(s, 0.9, 5.05, 5.4, 1.4,
-         'p = how often a gate outputs 1 across a batch. 2p(1 − p) is its chance of toggling between two '
-         'independent inputs (checked: within 1% of measured).', size=14, color=INK)
+         'p = how often a gate outputs 1 across a batch. 2p(1 − p) is the classic zero-delay toggle estimate '
+         'for independent inputs (checked: within 1% of measured).', size=14, color=INK)
     rect(s, 6.75, 3.6, 5.95, 2.95, CARD)
     text(s, 7.05, 3.8, 5.4, 0.45, 'Measured at every stage', size=19, bold=True, font=HEAD, color=NAVY)
     chain = ['Software gates (NumPy)', 'Mapped LUTs (zero-delay simulation)', 'Routed board with real delays (glitches)',
@@ -271,7 +271,7 @@ def build():
          size=15, spacing=6)
     footer(s, 'Settings chosen on validation data only · plans frozen before each experiment · every step independently re-checked', 5)
     s.notes_slide.notes_text_frame.text = (
-        'About 50 seconds. Every stage is scripted. No hardware number counts until the Verilog matches the '
+        'About 45 seconds. Every stage is scripted. No hardware number counts until the Verilog matches the '
         'NumPy golden model bit for bit, every class score and the predicted class. Our addition is one loss '
         'term: two p times one minus p, with p the batch-average output of each gate, which is the toggle '
         'probability if consecutive inputs are independent. We then measured switching at every stage, from '
@@ -289,7 +289,7 @@ def build():
     rows = [('Board design (UART + network)', 'Value'), ('LUT4 / flip-flops / carry', '3,449 / 911 / 167'),
             ('Logic cells used', '4,160 of 5,280'), ('Estimated Fmax (12 MHz target)', '19.4 MHz'),
             ('Latency to result', '2 clocks (167 ns)'), ('Core throughput (calculated)', '12 M images/s'),
-            ('On the board, host-limited', f"≈ {board['wall_images_per_second']:.0f} images/s"),
+            ('On the board, host-limited', f"≈ {board['wall_images_per_second']:.1f} images/s"),
             ('Fully pipelined variant', 'does not fit (6,575 cells)')]
     tbl = s.shapes.add_table(len(rows), 2, Inches(6.3), Inches(1.8), Inches(6.4), Inches(4.4)).table
     tbl.columns[0].width, tbl.columns[1].width = Inches(3.9), Inches(2.5)
@@ -307,7 +307,7 @@ def build():
                     run.font.color.rgb = WHITE if r == 0 else INK
     footer(s, 'Historical exploratory model (its test set was seen during development) · Fmax is a nextpnr estimate', 6)
     s.notes_slide.notes_text_frame.text = (
-        'About 50 seconds. This is the instructor\'s baseline: soft, hard and hardware versions agree. '
+        'About 45 seconds. This is the instructor\'s baseline: soft, hard and hardware versions agree. '
         'Discretizing costs only 0.22 points. More importantly, the hardware is bit-exact, not just equally '
         'accurate: six images have tied top scores, and only an exact check catches a wrong tie rule. We '
         'programmed the iCEBreaker and sent all 450 images over USB: every reply matched, all ten scores and '
@@ -351,7 +351,7 @@ def build():
               f"gate switching over 4 seeds, but only {ablation['batch']['seeds_within_one_point']} of 4 stay "
               'within 1 point of accuracy'),
              (f"−{ablation['sample']['mean_switching_reduction_percent']:.1f}%",
-              'with a per-sample penalty instead: the batch-mean choice is right'),
+              'with a per-sample penalty instead, at the same λ = 0.3 (one λ tried)'),
              ('0.8%', 'of the routed board\'s switching is the network; UART counters ≈ 79%'),
              (f"+{100*gray['board_timed_clock_once']['relative_change']:.0f}%",
               'board switching with textbook Gray-coded counters')]
@@ -359,15 +359,16 @@ def build():
         y = 1.75 + i*1.25
         text(s, 8.0, y, 1.85, 0.7, big, size=28, bold=True, font=HEAD, color=AMBER if i == 3 else TEAL)
         text(s, 9.85, y + 0.05, 2.85, 1.15, small, size=14, color=INK)
-    footer(s, 'Validation only (270 images) · mapped and energy numbers are one predeclared seed; λ = 0.3 fails the 1-point accuracy rule · transitions are not energy', 7)
+    footer(s, 'Validation only (270 images) · chart: one predeclared seed, λ = 0.3 fails the 1-point rule; the 2.5% comes mostly from fewer LUTs/routing · 0.8% and 79%: historical model, 8 requests, one routed timed placement', 7)
     s.notes_slide.notes_text_frame.text = (
-        'About 60 seconds, the key slide. Training with the penalty cuts gate switching about 17 percent on all '
+        'About 55 seconds, the key slide. Training with the penalty cuts gate switching about 17 percent on all '
         'four seeds, but only one seed stays within our one-point accuracy budget, so it is a trade-off. The '
-        'per-sample version of the penalty, our ablation, cuts only 7 percent, so the batch-mean design in the '
-        'proposal was right. Then the chain: 16 percent fewer gate changes in software becomes about 3 percent '
+        'per-sample version of the penalty, our ablation, cuts only 7 percent at the same lambda; we tried only one '
+        'lambda for it. Then the chain: 16 percent fewer gate changes in software becomes about 3 percent '
         'once synthesis packs the gates into LUTs, and about 2.5 percent of estimated logic energy. On the '
         'routed board the network is under 1 percent of all switching; the serial interface dominates. A '
-        'textbook fix there, Gray-coded counters, made the board switch 53 percent more.')
+        'textbook fix there, Gray-coded counters, made the board switch 53 percent more. With routed delays the core '
+        'also makes about 1.7 extra transitions per settled change (8 images), so zero-delay counts understate activity.')
 
     # 8 Energy --------------------------------------------------------------
     s = prs.slides.add_slide(blank)
@@ -407,15 +408,15 @@ def build():
         text(s, 5.9, y + 0.15, 6.5, 0.4, head, size=16, bold=True, color=NAVY)
         text(s, 5.9, y + 0.55, 2.4, 0.8, big, size=32, bold=True, font=HEAD, color=TEAL)
         text(s, 8.35, y + 0.6, 4.2, 1.5, body, size=14, color=INK)
-    footer(s, 'Lattice Radiant 2026.1.1 estimate (own build, 4,792 LUT4), "Preliminary", 12 MHz, one placement, simulated activity · not measured · Radiant replaced the proposed Vivado/SAIF', 8)
+    footer(s, 'Lattice Radiant 2026.1.1 estimate, "Preliminary", 12 MHz, one placement, simulated activity, not measured · 16 µJ / 5.4 nJ: historical-model build; 2.5%: seed-1 pair builds · replaces the proposed Vivado/SAIF', 8)
     s.notes_slide.notes_text_frame.text = (
-        'About 50 seconds. The proposal promised static versus dynamic power and energy per inference. We used '
+        'About 45 seconds. The proposal promised static versus dynamic power and energy per inference. We used '
         'Lattice Radiant, the iCE40\'s own power tool, with our simulated activity; it takes one activity factor '
         'per clock domain, unlike the per-net Vivado flow we proposed. Over the serial link the chip mostly '
         'waits: about 4.7 milliwatts, about 16 microjoules per prediction, dominated by the clock tree, with all '
         'logic at 7 percent. Streaming one image per clock, logic dominates, about 5.4 nanojoules per inference, '
-        'and there the penalty saves about 2.5 percent of logic energy, partly because the penalized design needs '
-        'fewer LUTs and wires. This is a vendor estimate, not a measurement.')
+        'and there the penalty saves about 2.5 percent of logic energy, mostly because the penalized design has about '
+        '2 percent fewer LUTs and routing elements; lower per-net activity is only about 0.9 points of it. This is a vendor estimate, not a measurement.')
 
     # 9 Conclusion -----------------------------------------------------------
     s = prs.slides.add_slide(blank)
@@ -433,7 +434,7 @@ def build():
         text(s, 1.4, y + 0.45, 11.2, 0.6, body, size=15, color=ICE)
     rect(s, 0.7, 5.6, 5.8, 1.15, RGBColor(0x22, 0x33, 0x55))
     text(s, 0.9, 5.68, 5.4, 1.0, [[('Not delivered: ', {'bold': True, 'color': WHITE}),
-                                   ('MNIST, Vivado/SAIF, energy across the λ sweep, test accuracy for trained models, glitch power.',
+                                   ('MNIST and 2–3 model sizes, Vivado/SAIF, energy across the λ sweep, test accuracy for trained models, glitch power (glitch activity measured only).',
                                     {'color': ICE})]], size=13)
     rect(s, 6.8, 5.6, 5.85, 1.15, RGBColor(0x22, 0x33, 0x55))
     text(s, 7.0, 5.68, 5.45, 1.0, [[('Next: ', {'bold': True, 'color': WHITE}),
@@ -441,9 +442,9 @@ def build():
                                      {'color': ICE})]], size=13)
     footer(s, 'Code and every result: github.com/AnoopDeekshith/h02-difflogic-fpga', 9, dark=True)
     s.notes_slide.notes_text_frame.text = (
-        'About 40 seconds. Three takeaways. The flow is verified end to end, including on real hardware. '
+        'About 35 seconds. Three takeaways. The flow is verified end to end, including on real hardware. '
         'Training does reduce gate switching, at an accuracy cost. But most of the saving disappears on a real '
-        'FPGA: what matters for energy there is the system around the network, the clock tree and interface. We '
+        'FPGA, after mapping and in the vendor estimate: what matters for energy there is the system around the network, the clock tree and interface. We '
         'say plainly what we did not deliver from the proposal. Next is a routed pilot across seeds and '
         'placements and a characterization paper for MCSoC 2027. Thank you.')
 
