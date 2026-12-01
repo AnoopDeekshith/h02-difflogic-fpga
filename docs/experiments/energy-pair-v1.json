@@ -1,0 +1,33 @@
+{
+  "schema": "energy_pair_v1",
+  "frozen_on": "2026-12-01",
+  "frozen_before": "Any Radiant build or power calculation of the seed-1 control or lambda-0.3 model",
+  "purpose": "Proposal Aim 3 / Sec. VI: estimate, from simulated switching activity and the FPGA vendor power tool, the dynamic energy per inference saved by the switching penalty and its accuracy cost.",
+  "models": {
+    "control": {"run": "runs/step4.5-seeds.vyq2h2nf/seed_1_control", "model_sha256": "f4cf5d74c9cb2505418093d7e6d6b74b4ed05367295d94e259f155af9a4fe105"},
+    "penalty": {"run": "runs/step4.5-seeds.vyq2h2nf/seed_1_penalty", "model_sha256": "bff429b74610a81085d49aec239ef7fcf0967fe31a20dd681baf27068a97abfa"},
+    "why_seed_1": "The pair predeclared for the step 4.13 probe (hardware-switching-stop-rule-v3). Lambda 0.3 seed 1 fails the 1-point accuracy rule (248 -> 245 of 270); it is reported as a diagnostic, not a selected model. No other seed is examined in this experiment."
+  },
+  "design": "Feasible head-only UART board (step 2.8 architecture), exported per model with its own saved validation images; built with Radiant 2026.1.1 LSE, iCE40UP5K-SG48I, step 2.7 pins, 12 MHz, the same build script as runs/radiant-power/board_head.",
+  "power_project": "Each routed .udb loaded in the standalone Power Calculator (Calculation mode) and saved; copies with explicit per-row frequency 12 MHz and activity factors; calculated with pwc_open_project + pwc_calculate only.",
+  "activity": {
+    "definition": "AF% = state changes per clock x 100 (Radiant convention).",
+    "streaming_logic_af": "Each model's own step 4.13 zero-delay mapped core activity: M1 / (core_nets x window clocks), window clocks = (end_inclusive_ps - start_exclusive_ps) / 83334, 270 validation images streamed one per clock.",
+    "clock_pad_af": 100,
+    "data_pads_af": 0
+  },
+  "outputs": [
+    "Per model: Radiant LUT4/registers/Fmax, static, logic dynamic, I/O dynamic, total power",
+    "Streaming energy per inference = total power / 12e6 (static + logic + clock pad)",
+    "Dynamic logic energy per inference = logic dynamic power / 12e6",
+    "Relative reductions penalty vs control for logic dynamic energy and total energy",
+    "UART-link view: absolute logic-energy-per-inference difference divided by the step 5.3 UART energy per prediction (2.898 uJ)",
+    "Accuracy cost: validation 248 vs 245 of 270"
+  ],
+  "limits": [
+    "Vendor per-clock-domain estimate (power model Preliminary); not a measurement",
+    "Activity from the Yosys/nextpnr mapped core, applied to Radiant's LSE netlist counts, which include idle UART logic",
+    "Zero-delay activity (no glitches); one seed; one lambda",
+    "Radiant omits routing and internal clock-tree power for this design"
+  ]
+}
