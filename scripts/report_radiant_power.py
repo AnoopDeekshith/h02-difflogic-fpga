@@ -106,7 +106,9 @@ def main():
             'One AF per logic clock-domain row; Radiant extracted zero routing-resource counts and no '
             'clock-tree rows for this design, so interconnect and internal clock-tree power appear to be '
             'omitted (dynamic power likely underestimated)',
-            'Clock input pad at 100% (Radiant convention for clocks); Radiant rejects AF above 100%',
+            'Clock input pad at 100% (Radiant convention for clocks); a clock changes twice per cycle, so '
+            'by the changes-per-clock definition it would be 200%, which Radiant rejects: the clock-pad '
+            'figure is a lower end',
             'UART AF includes glitches (timed); streaming 42.3% is settled (zero-delay); 100% is the '
             'upper end tested, not a bound (settled x 2.68 glitch ratio would exceed 100%)',
             'Streaming applies the core AF to the whole board netlist, including idle UART logic, and is '

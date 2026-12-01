@@ -628,7 +628,26 @@ switch, and train the network itself to switch less while staying accurate.
   **+52.8%**; +85 LUT4, +88 packed cells, Fmax unchanged. Negative result for
   this decode/±1/encode implementation; transitions, not energy. Untested
   next lever: count less (pause the timeout counter when not needed), which
-  changes behaviour and needs Anoop's approval. Checklist: **66 tasks, 38
+  changes behaviour and needs Anoop's approval.
+- **Course wrap-up, Nov 30 – Dec 1 (each item independently verified):**
+  plans in `docs/plans/` (course wrap-up; MCSoC 2027 paper parked, full
+  paper due **Dec 31, 2026**, extended). Proposal PDF committed at
+  `docs/H02_proposal_preview.pdf` (co-author Lakshmi Prasad Seetharamu).
+  **4.9** per-sample ablation: −6.76% logical switching vs batch-mean
+  −16.71% at λ 0.3 (Linux retrain reproduces the Mac discretized model byte
+  for byte). **4.8** four figures in `docs/figures/`. **Correction:** the 4.11
+  ranking's "clock 27.2%" counts one signal twice; counted once: counter
+  logic + carry 54.3%, counter registers 25.1%, clock 15.7%, other 4.1%,
+  network 0.79%. **6.1–6.5** iCEBreaker V1.1b programmed with the step 2.8
+  validated route (VERIFY OK): **450/450 replies bit-exact on hardware**,
+  class and all 10 scores incl. 6 ties; 62.5 images/s host-limited. **5.3
+  (partial)** Radiant vendor estimate: 0.858 mW, ≈2.9 µJ per UART prediction
+  (clock pad dominant, network logic ≈0.5%, 16% static); streaming 127–204 pJ.
+  A first version wrongly gave the clock pad the data activity (0.52 µJ, 92%
+  static); the verifier caught it. 6-minute deck (private claude.ai link,
+  6 slides with notes); its latest corrections are saved under
+  `runs/presentation-deck/` but publishing was blocked by a permission check.
+  Checklist: **66 tasks, 45 complete, 8 partial, 13 pending.** Checklist: **66 tasks, 38
   complete, 9 partial, 19 pending.** See
   [walkthrough](steps/4.11-assess-gray-coding.md),
   [results](results/step-4.11-gray-counters.json),
