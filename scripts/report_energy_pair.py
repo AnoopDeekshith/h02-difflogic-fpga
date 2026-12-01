@@ -79,7 +79,9 @@ def post_hoc_variant(text, clock_tree_12mhz, zero_routing):
             name, vals = line.split(' = ', 1)
             f = [v.strip() for v in vals.split(',')]
             if sec == '[[Clocks]]' and clock_tree_12mhz:
-                f[0], f[1] = '12', '100'
+                # clk_c is the clock tree; the COMBINATORIAL global is a clock-enable net (interface, idle when
+                # streaming): 0%. Fixed after the step 5.3 redo review.
+                f[0], f[1] = '12', ('100' if name == 'clk_c' else '0')
                 line = f'{name} = ' + ', '.join(f)
             elif sec == '[[Logic]]' and zero_routing:
                 f = f[:5] + ['0']*(len(f) - 5)
@@ -160,8 +162,8 @@ def main():
             total_streaming_energy_saving_percent_excluding_clock_tree=100*(1 - p['total_w']/c['total_w']),
             logic_energy_saved_per_inference_j=c['logic_dynamic_energy_per_inference_j'] - p['logic_dynamic_energy_per_inference_j'],
             uart_view_percent_of_prediction_energy=None,
-            uart_view_note='Withdrawn: the step 5.3 denominator comes from a project without routing columns, '
-                           'so it mixes extraction modes; recompute after step 5.3 is redone.',
+            uart_view_note='Withdrawn: step 5.3 is now redone from a routed project, but its board uses the historical '
+                           'model, so a matched UART-link comparison needs per-model board activity (step 4.14).',
             accuracy_cost_points=100*(c['validation_correct'] - p['validation_correct'])/270,
             mapped_core_toggle_reduction_percent=100*(1 - p['mapped_core']['M1']/c['mapped_core']['M1'])),
         sensitivity_post_hoc=dict(
@@ -174,7 +176,7 @@ def main():
                for key in ('clock_tree_12mhz', 'clock_tree_12mhz_no_routing')},
             reading='Two calculations on ONE placement per model, not a stability result. Logic dynamic saving 2.45% '
                     '(2.66% with routing zeroed); total energy saving not established: it changes sign between variants, '
-                    'driven by the clock tree (penalty 3.77 vs control 3.61 mW) and by single-placement routing counts.',
+                    'driven by the clock tree (penalty 2.92 vs control 2.82 mW, clk_c only) and by single-placement routing counts.',
             decomposition_of_logic_saving='About 0.88 points from lower per-net activity (AF 42.08% vs 41.71%) and about '
                     '1.58 points from Radiant resource counts (routing elements 49,217 vs 48,288, -1.89%; LUT4 4,810 vs 4,703, -2.22%).',
             timing_note='The two sensitivity runs (11:30) were computed before the commit that designated the primary (31a1b80, 11:31).'),

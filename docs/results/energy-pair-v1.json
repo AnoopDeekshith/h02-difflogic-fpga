@@ -29,18 +29,18 @@
       "sensitivity": {
         "clock_tree_12mhz": {
           "static_w": 0.000739,
-          "dynamic_w": 0.065744,
-          "total_w": 0.066483,
+          "dynamic_w": 0.064956,
+          "total_w": 0.065695,
           "logic_dynamic_w": 0.061427,
-          "clocks_dynamic_w": 0.003611,
+          "clocks_dynamic_w": 0.002823,
           "io_dynamic_w": 0.000706
         },
         "clock_tree_12mhz_no_routing": {
           "static_w": 0.00021,
-          "dynamic_w": 0.004993,
-          "total_w": 0.005203,
+          "dynamic_w": 0.004205,
+          "total_w": 0.004415,
           "logic_dynamic_w": 0.000676,
-          "clocks_dynamic_w": 0.003611,
+          "clocks_dynamic_w": 0.002823,
           "io_dynamic_w": 0.000706
         }
       }
@@ -72,18 +72,18 @@
       "sensitivity": {
         "clock_tree_12mhz": {
           "static_w": 0.000735,
-          "dynamic_w": 0.064395,
-          "total_w": 0.06513,
+          "dynamic_w": 0.063546,
+          "total_w": 0.064281,
           "logic_dynamic_w": 0.05992,
-          "clocks_dynamic_w": 0.003769,
+          "clocks_dynamic_w": 0.00292,
           "io_dynamic_w": 0.000706
         },
         "clock_tree_12mhz_no_routing": {
           "static_w": 0.000213,
-          "dynamic_w": 0.005133,
-          "total_w": 0.005346,
+          "dynamic_w": 0.004284,
+          "total_w": 0.004497,
           "logic_dynamic_w": 0.000658,
-          "clocks_dynamic_w": 0.003769,
+          "clocks_dynamic_w": 0.00292,
           "io_dynamic_w": 0.000706
         }
       }
@@ -94,7 +94,7 @@
     "total_streaming_energy_saving_percent_excluding_clock_tree": 2.403333810500863,
     "logic_energy_saved_per_inference_j": 1.25583333333334e-10,
     "uart_view_percent_of_prediction_energy": null,
-    "uart_view_note": "Withdrawn: the step 5.3 denominator comes from a project without routing columns, so it mixes extraction modes; recompute after step 5.3 is redone.",
+    "uart_view_note": "Withdrawn: step 5.3 is now redone from a routed project, but its board uses the historical model, so a matched UART-link comparison needs per-model board activity (step 4.14).",
     "accuracy_cost_points": 1.1111111111111112,
     "mapped_core_toggle_reduction_percent": 3.206383675080915
   },
@@ -103,17 +103,17 @@
     "note": "Not part of the frozen plan; first computed before the primary was designated. Clock-tree rows are at 0 MHz in the primary (as extracted), so clock-tree power is excluded there.",
     "clock_tree_12mhz": {
       "logic_saving_percent": 2.453318573265828,
-      "total_saving_percent": 2.035106719010882,
-      "control_clock_tree_w": 0.003611,
-      "penalty_clock_tree_w": 0.003769
+      "total_saving_percent": 2.152370804475223,
+      "control_clock_tree_w": 0.002823,
+      "penalty_clock_tree_w": 0.00292
     },
     "clock_tree_12mhz_no_routing": {
       "logic_saving_percent": 2.6627218934911268,
-      "total_saving_percent": -2.748414376321362,
-      "control_clock_tree_w": 0.003611,
-      "penalty_clock_tree_w": 0.003769
+      "total_saving_percent": -1.8573046432616147,
+      "control_clock_tree_w": 0.002823,
+      "penalty_clock_tree_w": 0.00292
     },
-    "reading": "Two calculations on ONE placement per model, not a stability result. Logic dynamic saving 2.45% (2.66% with routing zeroed); total energy saving not established: it changes sign between variants, driven by the clock tree (penalty 3.77 vs control 3.61 mW) and by single-placement routing counts.",
+    "reading": "Two calculations on ONE placement per model, not a stability result. Logic dynamic saving 2.45% (2.66% with routing zeroed); total energy saving not established: it changes sign between variants, driven by the clock tree (penalty 2.92 vs control 2.82 mW, clk_c only) and by single-placement routing counts.",
     "decomposition_of_logic_saving": "About 0.88 points from lower per-net activity (AF 42.08% vs 41.71%) and about 1.58 points from Radiant resource counts (routing elements 49,217 vs 48,288, -1.89%; LUT4 4,810 vs 4,703, -2.22%).",
     "timing_note": "The two sensitivity runs (11:30) were computed before the commit that designated the primary (31a1b80, 11:31)."
   },

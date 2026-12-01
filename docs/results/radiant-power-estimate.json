@@ -8,18 +8,19 @@
     "synthesis": "Radiant 2026.1.1 LSE: 4,792 LUT4, 903 registers, 16.516 MHz estimate",
     "routed_pcf": "board_power_routed.pcf",
     "routed_pcf_sha256": "190047e1406f45626f8dc5feb378293c2c1efea9e73e3bddf1dafc9547937e29",
+    "routed_udb_sha256": "6aeeff38eb755a25a46671689dbb4468681967e72bd78a6d069874c948204f6a",
     "power_model_status": "Preliminary"
   },
   "reports": {
     "uart_as_used": {
       "pcf": "routed_uart_as_used.pcf",
-      "pcf_sha256": "595e75e4eb84ef65b2cf391f277f22382558d54cb9a0c69f1233441998ade268",
+      "pcf_sha256": "c532230c1e92744c9413980e333ea3e3c0aa1dea5276caf67711e836ce9e586a",
       "static_w": 0.000717,
-      "dynamic_w": 0.004754,
-      "total_w": 0.005471,
+      "dynamic_w": 0.00398,
+      "total_w": 0.004697,
       "logic_dynamic_w": 0.000343,
       "io_dynamic_w": 0.000714,
-      "clocks_dynamic_w": 0.003696,
+      "clocks_dynamic_w": 0.002922,
       "logic_rows": [
         {
           "clock": "clk_c",
@@ -101,13 +102,13 @@
     },
     "streaming_logic_42": {
       "pcf": "routed_streaming_logic_42.pcf",
-      "pcf_sha256": "f0b7e1befb424c58b7a0e27c84b670aaf135bf81a743720de8359294b999e771",
+      "pcf_sha256": "794cf263a59eaadcecd0024dfece250fa19b7ede57619c0fcc0743a4b9c737cd",
       "static_w": 0.000728,
-      "dynamic_w": 0.064915,
-      "total_w": 0.065643,
+      "dynamic_w": 0.064139,
+      "total_w": 0.064867,
       "logic_dynamic_w": 0.060513,
       "io_dynamic_w": 0.000706,
-      "clocks_dynamic_w": 0.003696,
+      "clocks_dynamic_w": 0.00292,
       "logic_rows": [
         {
           "clock": "clk_c",
@@ -145,13 +146,13 @@
     },
     "streaming_logic_100": {
       "pcf": "routed_streaming_logic_100.pcf",
-      "pcf_sha256": "a82270d820ec8bafd49afabe5d84d015db1ba2fde71a5d8d61be548331cf4f6a",
+      "pcf_sha256": "d0f0c58a83c94d81ea174007d12e347644d42408c72dedfe1cad0751dfab595a",
       "static_w": 0.000743,
-      "dynamic_w": 0.14746,
-      "total_w": 0.148203,
+      "dynamic_w": 0.146684,
+      "total_w": 0.147426,
       "logic_dynamic_w": 0.143058,
       "io_dynamic_w": 0.000706,
-      "clocks_dynamic_w": 0.003696,
+      "clocks_dynamic_w": 0.00292,
       "logic_rows": [
         {
           "clock": "clk_c",
@@ -190,30 +191,31 @@
   },
   "uart_workload": {
     "seconds_per_prediction": 0.003377375,
-    "energy_per_prediction_j": 1.8477618625e-05,
-    "dynamic_energy_per_prediction_j": 1.6056040750000003e-05,
-    "static_fraction": 0.1310546518004021,
-    "io_dynamic_fraction_of_total_mostly_clock_pad": 0.13050630597696947,
-    "clock_tree_fraction_of_total": 0.6755620544690184,
+    "energy_per_prediction_j": 1.5863530375e-05,
+    "dynamic_energy_per_prediction_j": 1.3441952500000001e-05,
+    "static_fraction": 0.15265062806046412,
+    "io_dynamic_fraction_of_total_mostly_clock_pad": 0.1520119225037258,
+    "clock_tree_fraction_of_total": 0.6220992122631468,
     "energy_per_prediction_excluding_clock_tree_j": 5.9914632500000005e-06,
-    "logic_dynamic_fraction_of_total": 0.06269420581246572
+    "logic_dynamic_fraction_of_total": 0.07302533532041729
   },
   "streaming": {
     "predictions_per_second": 12000000.0,
-    "energy_per_prediction_j": 5.470250000000001e-09,
-    "energy_per_prediction_at_logic_af_100_j": 1.235025e-08,
-    "static_fraction": 0.011090291424828237
+    "energy_per_prediction_j": 5.405583333333333e-09,
+    "energy_per_prediction_at_logic_af_100_j": 1.22855e-08,
+    "static_fraction": 0.011222963910771272
   },
   "limits": [
     "Vendor per-clock-domain estimate, power model status Preliminary; not a measurement",
     "One AF per logic clock-domain row, applied to all logic and routing elements of that row",
     "Routing elements dominate logic power in this model; one placement; values not calibrated",
-    "Clock input pad at 100% (Radiant convention for clocks); a clock changes twice per cycle, so by the changes-per-clock definition it would be 200%, which Radiant rejects: the clock-pad figure is a lower end",
+    "Clock pad and clk_c clock tree at 100%, Radiant's own convention for clocks (its help: clock signals change once per cycle, default 100%)",
+    "Radiant's clk_c clock row also carries the fabric-driven reset_pipe[1] global at 100% (a small overestimate not sized); the COMBINATORIAL global is a clock-enable net, set to the interface data AF",
     "UART AF includes glitches (timed); streaming 42.3% is settled (zero-delay); 100% is the upper end tested, not a bound (settled x 2.68 glitch ratio would exceed 100%)",
     "Streaming applies the core AF to the whole board netlist, including idle UART logic, and is a calculated rate (one image per clock), not demonstrated on the board",
     "Streaming keeps the I/O supply static power but sets data pads to 0% activity",
     "Activity comes from the Yosys/nextpnr netlist (historical model, 8 UART requests; step 3.8 standalone core), not from Radiant's LSE netlist; the LSE netlist was not simulated",
     "CSV values are rounded to 1 microwatt",
-    "No per-model comparison: Radiant scales dynamic power with the average AF only"
+    "This file has no per-model comparison (see docs/results/energy-pair-v1.json for the seed-1 pair); Radiant scales dynamic power with one average AF per domain"
   ]
 }

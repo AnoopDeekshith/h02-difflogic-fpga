@@ -58,7 +58,10 @@ def write_variant(name, logic_af, data_af, clock_tree):
             if sec == '[[Logic]]':
                 f[0], f[1] = '12', str(logic_af)
             elif sec == '[[Clocks]]':
-                f[0], f[1] = ('12', '100') if clock_tree else ('0', '10')
+                # Only clk_c is the clock tree (100%). The COMBINATORIAL global is a LUT-driven clock-enable
+                # net (board.adapter.n27480, 96 CE loads; .par report), so it gets the interface data AF.
+                af = '100' if n == 'clk_c' else str(data_af)
+                f[0], f[1] = ('12', af) if clock_tree else ('0', '10')
             else:
                 is_clock_pad = n == 'clk_c' and f[4] == '1' and f[5] == '0' and f[7] == '0'
                 clock_pad += is_clock_pad
@@ -121,7 +124,8 @@ def main():
         status='redone from the routed database (Dec 1); earlier base.pcf versions were pre-placement and are superseded',
         design=dict(folder=str(DESIGN.relative_to(ROOT)), device='iCE40UP5K-SG48I', clock_mhz=12,
                     synthesis='Radiant 2026.1.1 LSE: 4,792 LUT4, 903 registers, 16.516 MHz estimate',
-                    routed_pcf=ROUTED_PCF, routed_pcf_sha256=digest(DESIGN/ROUTED_PCF), power_model_status='Preliminary'),
+                    routed_pcf=ROUTED_PCF, routed_pcf_sha256=digest(DESIGN/ROUTED_PCF),
+                    routed_udb_sha256=digest(DESIGN/'impl_1/board_impl_1.udb'), power_model_status='Preliminary'),
         reports=reports,
         uart_workload=dict(
             seconds_per_prediction=UART_SECONDS_PER_PREDICTION,
@@ -141,9 +145,10 @@ def main():
             'Vendor per-clock-domain estimate, power model status Preliminary; not a measurement',
             'One AF per logic clock-domain row, applied to all logic and routing elements of that row',
             'Routing elements dominate logic power in this model; one placement; values not calibrated',
-            'Clock input pad at 100% (Radiant convention for clocks); a clock changes twice per cycle, so '
-            'by the changes-per-clock definition it would be 200%, which Radiant rejects: the clock-pad '
-            'figure is a lower end',
+            'Clock pad and clk_c clock tree at 100%, Radiant\'s own convention for clocks (its help: clock '
+            'signals change once per cycle, default 100%)',
+            'Radiant\'s clk_c clock row also carries the fabric-driven reset_pipe[1] global at 100% (a small '
+            'overestimate not sized); the COMBINATORIAL global is a clock-enable net, set to the interface data AF',
             'UART AF includes glitches (timed); streaming 42.3% is settled (zero-delay); 100% is the '
             'upper end tested, not a bound (settled x 2.68 glitch ratio would exceed 100%)',
             'Streaming applies the core AF to the whole board netlist, including idle UART logic, and is '
@@ -152,7 +157,8 @@ def main():
             'Activity comes from the Yosys/nextpnr netlist (historical model, 8 UART requests; step 3.8 '
             'standalone core), not from Radiant\'s LSE netlist; the LSE netlist was not simulated',
             'CSV values are rounded to 1 microwatt',
-            'No per-model comparison: Radiant scales dynamic power with the average AF only'])
+            'This file has no per-model comparison (see docs/results/energy-pair-v1.json for the seed-1 pair); '
+            'Radiant scales dynamic power with one average AF per domain'])
     Path(a.out).write_text(json.dumps(result, indent=2) + '\n')
     s = result['streaming']
     print(f"UART: {u['total_w']*1e3:.3f} mW, {1e6*result['uart_workload']['energy_per_prediction_j']:.2f} uJ/prediction, "
