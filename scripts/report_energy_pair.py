@@ -69,6 +69,39 @@ def sections(path):
     return secs
 
 
+def post_hoc_variant(text, clock_tree_12mhz, zero_routing):
+    """Sensitivity copies (dated post-hoc, not the frozen primary)."""
+    out, sec = [], None
+    for line in text.split('\n'):
+        if line.startswith('[['):
+            sec = line
+        if ' = ' in line and not line.startswith('Clock Name'):
+            name, vals = line.split(' = ', 1)
+            f = [v.strip() for v in vals.split(',')]
+            if sec == '[[Clocks]]' and clock_tree_12mhz:
+                f[0], f[1] = '12', '100'
+                line = f'{name} = ' + ', '.join(f)
+            elif sec == '[[Logic]]' and zero_routing:
+                f = f[:5] + ['0']*(len(f) - 5)
+                line = f'{name} = ' + ', '.join(f)
+        out.append(line)
+    return '\n'.join(out)
+
+
+def calculate(folder, stem, text):
+    (folder/f'{stem}.pcf').write_text(text)
+    tcl = folder/f'{stem}.tcl'
+    tcl.write_text(f'pwc_open_project {stem}.pcf\npwc_calculate\npwc_gen_csvreport {stem}.csv\npwc_close_project\n')
+    log = subprocess.run([str(RADIANTC), tcl.name], cwd=folder, capture_output=True, text=True, timeout=900)
+    (folder/f'{stem}.log').write_text(log.stdout + log.stderr)
+    sec = sections(folder/f'{stem}.csv')
+    total = next(r for r in sec['Power by Power Supply'] if r[0] == 'Total Power')
+    return dict(static_w=float(total[1]), dynamic_w=float(total[2]), total_w=float(total[3]),
+                logic_dynamic_w=float(sec['Total Logic Block'][-1][0]),
+                clocks_dynamic_w=float(sec['Total Clocks'][-1][0]),
+                io_dynamic_w=float(sec['Total I/O'][-1][0]))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out', required=True)
@@ -106,6 +139,8 @@ def main():
         regs = int(mrp.split('Number of slice registers:')[1].split()[0])
         fmax = float(twr.split('Actual (all paths)')[1].split('|')[2].split()[0])
         metrics = json.loads((run/'metrics.json').read_text())
+        sens = {key: calculate(folder, f'sens_{key}_{name}', post_hoc_variant(variant.read_text(), clk, route))
+                for key, clk, route in (('clock_tree_12mhz', True, False), ('clock_tree_12mhz_no_routing', True, True))}
         models[name] = dict(
             run=plan['models'][name]['run'], validation_correct=round(metrics['validation_hard_acc']*270),
             mapped_core=dict(nets=m['metrics']['core_nets'], M1=m['metrics']['M1'], window_clocks=clocks),
@@ -115,7 +150,8 @@ def main():
             logic_dynamic_w=float(sec['Total Logic Block'][-1][0]),
             io_dynamic_w=float(sec['Total I/O'][-1][0]),
             energy_per_inference_j=float(total[3])/STREAM_RATE,
-            logic_dynamic_energy_per_inference_j=float(sec['Total Logic Block'][-1][0])/STREAM_RATE)
+            logic_dynamic_energy_per_inference_j=float(sec['Total Logic Block'][-1][0])/STREAM_RATE,
+            clocks_dynamic_w=float(sec['Total Clocks'][-1][0]), sensitivity=sens)
     c, p = models['control'], models['penalty']
     result = dict(
         plan=str(PLAN.relative_to(ROOT)), plan_sha256=digest(PLAN), models=models,
@@ -123,10 +159,21 @@ def main():
             logic_dynamic_energy_saving_percent=100*(1 - p['logic_dynamic_w']/c['logic_dynamic_w']),
             total_streaming_energy_saving_percent=100*(1 - p['total_w']/c['total_w']),
             logic_energy_saved_per_inference_j=c['logic_dynamic_energy_per_inference_j'] - p['logic_dynamic_energy_per_inference_j'],
-            uart_view_percent_of_prediction_energy=100*(c['logic_dynamic_energy_per_inference_j'] -
-                                                        p['logic_dynamic_energy_per_inference_j'])/UART_ENERGY_J,
+            uart_view_percent_of_prediction_energy=None,
+            uart_view_note='Withdrawn: the step 5.3 denominator comes from a project without routing columns, '
+                           'so it mixes extraction modes; recompute after step 5.3 is redone.',
             accuracy_cost_points=100*(c['validation_correct'] - p['validation_correct'])/270,
             mapped_core_toggle_reduction_percent=100*(1 - p['mapped_core']['M1']/c['mapped_core']['M1'])),
+        sensitivity_post_hoc=dict(
+            date='2026-12-01', note='Added after the primary run; not part of the frozen plan. Clock-tree rows '
+            'are at 0 MHz in the primary (as extracted), so clock-tree power is excluded there.',
+            **{key: dict(logic_saving_percent=100*(1 - p['sensitivity'][key]['logic_dynamic_w']/c['sensitivity'][key]['logic_dynamic_w']),
+                         total_saving_percent=100*(1 - p['sensitivity'][key]['total_w']/c['sensitivity'][key]['total_w']),
+                         control_clock_tree_w=c['sensitivity'][key]['clocks_dynamic_w'],
+                         penalty_clock_tree_w=p['sensitivity'][key]['clocks_dynamic_w'])
+               for key in ('clock_tree_12mhz', 'clock_tree_12mhz_no_routing')},
+            reading='Logic dynamic saving is stable (about 2.5-2.7%); total energy saving is not established: its sign '
+                    'depends on the placement-dependent clock tree (penalty 3.77 vs control 3.61 mW) with one placement per model.'),
         deviations=['2026-12-01, after the step 2 review: these GUI-saved projects include routing-resource '
                     'columns and clock rows, unlike the step 5.3 project, so the frozen plan limit "Radiant omits '
                     'routing and internal clock-tree power" does not apply here; absolute power is not comparable '
@@ -134,7 +181,8 @@ def main():
         limits=plan['limits'] + ['CSV values rounded to 1 microwatt',
                                  'The saving mostly reflects fewer mapped nets / LUTs (per-net activity 42.08% vs 41.71%); '
                                  'it restates the step 4.13 mapped reduction through Radiant resource counts and is not independent evidence',
-                                 'UART view divides by the historical-model board energy (step 5.3), not this control',
+                                 'Absolute power is uncertain: the step 5.3 project without routing columns gave about 90x lower logic '
+                                 'power for the same tool and settings; the 42% core activity is also applied to idle UART logic',
                                  'One Radiant placement per model (stop-rule v3 asks for three for routed decisions); Radiant LSE netlist not simulated',
                                  'Accuracy is validation (270 images); test evaluation remains deferred',
                                  'Lambda 0.3 seed 1 fails the 1-point accuracy rule; diagnostic only'])
@@ -142,7 +190,7 @@ def main():
     k = result['comparison']
     print(f"logic dynamic energy saving {k['logic_dynamic_energy_saving_percent']:.2f}%, total streaming "
           f"{k['total_streaming_energy_saving_percent']:.2f}%, {1e12*k['logic_energy_saved_per_inference_j']:.2f} pJ "
-          f"per inference = {k['uart_view_percent_of_prediction_energy']:.4f}% of a UART prediction; "
+          f"per inference; "
           f"accuracy cost {k['accuracy_cost_points']:.2f} pt")
 
 

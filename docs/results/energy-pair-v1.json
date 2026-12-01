@@ -1,0 +1,133 @@
+{
+  "plan": "docs/experiments/energy-pair-v1.json",
+  "plan_sha256": "21a0b64072d3c36261ba67b35297f59948ca777403c7120c02f955bc8f7d5e84",
+  "models": {
+    "control": {
+      "run": "runs/step4.5-seeds.vyq2h2nf/seed_1_control",
+      "validation_correct": 248,
+      "mapped_core": {
+        "nets": 3370,
+        "M1": 384982,
+        "window_clocks": 271.500023999808
+      },
+      "logic_af_percent": 42.07660114089953,
+      "radiant": {
+        "lut4": 4810,
+        "registers": 903,
+        "fmax_mhz": 16.933,
+        "pcf_sha256": "2f1fa7ae785770b25c221b6b43d9c73cd9fd889c106098d67ca482b530217cec",
+        "variant_sha256": "d58bb7eaf30c7b418e2efa0de118f9c8a754ca8ea0c659b46c5d575a78f55dd3"
+      },
+      "static_w": 0.000738,
+      "dynamic_w": 0.062133,
+      "total_w": 0.062871,
+      "logic_dynamic_w": 0.061427,
+      "io_dynamic_w": 0.000706,
+      "energy_per_inference_j": 5.23925e-09,
+      "logic_dynamic_energy_per_inference_j": 5.118916666666667e-09,
+      "clocks_dynamic_w": 0.0,
+      "sensitivity": {
+        "clock_tree_12mhz": {
+          "static_w": 0.000739,
+          "dynamic_w": 0.065744,
+          "total_w": 0.066483,
+          "logic_dynamic_w": 0.061427,
+          "clocks_dynamic_w": 0.003611,
+          "io_dynamic_w": 0.000706
+        },
+        "clock_tree_12mhz_no_routing": {
+          "static_w": 0.00021,
+          "dynamic_w": 0.004993,
+          "total_w": 0.005203,
+          "logic_dynamic_w": 0.000676,
+          "clocks_dynamic_w": 0.003611,
+          "io_dynamic_w": 0.000706
+        }
+      }
+    },
+    "penalty": {
+      "run": "runs/step4.5-seeds.vyq2h2nf/seed_1_penalty",
+      "validation_correct": 245,
+      "mapped_core": {
+        "nets": 3291,
+        "M1": 372638,
+        "window_clocks": 271.500023999808
+      },
+      "logic_af_percent": 41.7051210102994,
+      "radiant": {
+        "lut4": 4703,
+        "registers": 903,
+        "fmax_mhz": 15.098,
+        "pcf_sha256": "afdf9cd91bcb72d90e61cc34baddb7018c867bfc3e474892d1f23e7d91a68c09",
+        "variant_sha256": "b27f031c6c15907c77511dcbef37b412350e9e9c0114478d753580465539f64c"
+      },
+      "static_w": 0.000734,
+      "dynamic_w": 0.060626,
+      "total_w": 0.06136,
+      "logic_dynamic_w": 0.05992,
+      "io_dynamic_w": 0.000706,
+      "energy_per_inference_j": 5.1133333333333335e-09,
+      "logic_dynamic_energy_per_inference_j": 4.993333333333333e-09,
+      "clocks_dynamic_w": 0.0,
+      "sensitivity": {
+        "clock_tree_12mhz": {
+          "static_w": 0.000735,
+          "dynamic_w": 0.064395,
+          "total_w": 0.06513,
+          "logic_dynamic_w": 0.05992,
+          "clocks_dynamic_w": 0.003769,
+          "io_dynamic_w": 0.000706
+        },
+        "clock_tree_12mhz_no_routing": {
+          "static_w": 0.000213,
+          "dynamic_w": 0.005133,
+          "total_w": 0.005346,
+          "logic_dynamic_w": 0.000658,
+          "clocks_dynamic_w": 0.003769,
+          "io_dynamic_w": 0.000706
+        }
+      }
+    }
+  },
+  "comparison": {
+    "logic_dynamic_energy_saving_percent": 2.453318573265828,
+    "total_streaming_energy_saving_percent": 2.403333810500863,
+    "logic_energy_saved_per_inference_j": 1.25583333333334e-10,
+    "uart_view_percent_of_prediction_energy": null,
+    "uart_view_note": "Withdrawn: the step 5.3 denominator comes from a project without routing columns, so it mixes extraction modes; recompute after step 5.3 is redone.",
+    "accuracy_cost_points": 1.1111111111111112,
+    "mapped_core_toggle_reduction_percent": 3.206383675080915
+  },
+  "sensitivity_post_hoc": {
+    "date": "2026-12-01",
+    "note": "Added after the primary run; not part of the frozen plan. Clock-tree rows are at 0 MHz in the primary (as extracted), so clock-tree power is excluded there.",
+    "clock_tree_12mhz": {
+      "logic_saving_percent": 2.453318573265828,
+      "total_saving_percent": 2.035106719010882,
+      "control_clock_tree_w": 0.003611,
+      "penalty_clock_tree_w": 0.003769
+    },
+    "clock_tree_12mhz_no_routing": {
+      "logic_saving_percent": 2.6627218934911268,
+      "total_saving_percent": -2.748414376321362,
+      "control_clock_tree_w": 0.003611,
+      "penalty_clock_tree_w": 0.003769
+    },
+    "reading": "Logic dynamic saving is stable (about 2.5-2.7%); total energy saving is not established: its sign depends on the placement-dependent clock tree (penalty 3.77 vs control 3.61 mW) with one placement per model."
+  },
+  "deviations": [
+    "2026-12-01, after the step 2 review: these GUI-saved projects include routing-resource columns and clock rows, unlike the step 5.3 project, so the frozen plan limit \"Radiant omits routing and internal clock-tree power\" does not apply here; absolute power is not comparable with step 5.3. The clock pad is the clk_c input row (bank 0); data pads at 0%."
+  ],
+  "limits": [
+    "Vendor per-clock-domain estimate (power model Preliminary); not a measurement",
+    "Activity from the Yosys/nextpnr mapped core, applied to Radiant's LSE netlist counts, which include idle UART logic",
+    "Zero-delay activity (no glitches); one seed; one lambda",
+    "Radiant omits routing and internal clock-tree power for this design",
+    "CSV values rounded to 1 microwatt",
+    "The saving mostly reflects fewer mapped nets / LUTs (per-net activity 42.08% vs 41.71%); it restates the step 4.13 mapped reduction through Radiant resource counts and is not independent evidence",
+    "Absolute power is uncertain: the step 5.3 project without routing columns gave about 90x lower logic power for the same tool and settings; the 42% core activity is also applied to idle UART logic",
+    "One Radiant placement per model (stop-rule v3 asks for three for routed decisions); Radiant LSE netlist not simulated",
+    "Accuracy is validation (270 images); test evaluation remains deferred",
+    "Lambda 0.3 seed 1 fails the 1-point accuracy rule; diagnostic only"
+  ]
+}
