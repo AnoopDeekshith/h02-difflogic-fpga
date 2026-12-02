@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>H02 Talking Points</title>
+<style>
+  @page { size: Letter; margin: 0.6in 0.65in; }
+  :root { --navy:#1b2a4a; --teal:#0f7c7c; --amber:#b86e00; --ink:#1d1d1f; --muted:#5b6270; --line:#d9dde4; --card:#f5f7fa; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background:#fff; font-size: 11.5pt; line-height: 1.45; margin: 0; }
+  h1 { color: var(--navy); font-size: 22pt; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  table.plan { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 10.5pt; }
+  table.plan th, table.plan td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
+  table.plan th { background: var(--card); }
+  .part { page-break-before: always; }
+  .part h2 { font-size: 16pt; margin: 0 0 2px; }
+  .lp h2 { color: var(--teal); } .ad h2 { color: var(--amber); }
+  .slide { border: 1px solid var(--line); border-left: 6px solid var(--teal); border-radius: 6px; padding: 10px 14px; margin: 12px 0; page-break-inside: avoid; }
+  .ad .slide { border-left-color: var(--amber); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .head b { font-size: 13pt; color: var(--navy); }
+  .time { font-size: 10pt; color: var(--muted); white-space: nowrap; }
+  .say { background: var(--card); border-radius: 4px; padding: 8px 10px; margin: 8px 0 6px; font-size: 12pt; }
+  .say::before { content: "SAY"; display: block; font-size: 8pt; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+  ul { margin: 4px 0 4px 18px; padding: 0; } li { margin: 2px 0; }
+  .label { font-size: 8pt; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-top: 6px; }
+  .hand { margin-top: 6px; font-style: italic; color: var(--navy); }
+  .tip { font-size: 10pt; color: var(--muted); }
+  .qa dt { font-weight: 700; margin-top: 8px; color: var(--navy); }
+  .qa dd { margin: 2px 0 0 0; }
+  .who { font-size: 9pt; font-weight: 700; padding: 1px 6px; border-radius: 3px; color: #fff; }
+  .who.l { background: var(--teal); } .who.a { background: var(--amber); }
+</style>
+</head>
+<body>
+
+<h1>Talking points: H02 final presentation</h1>
+<p class="sub">Power-Aware Learned Logic · ECE 210 · December 4, 2026 · 10 slides, about 6 minutes</p>
+
+<table class="plan">
+  <tr><th>Speaker</th><th>Slides</th><th>Part</th><th>Time</th></tr>
+  <tr><td><span class="who l">Lakshmi Prasad</span></td><td>1–4</td><td>Intro, the problem, what the base paper offers</td><td>≈ 2:00</td></tr>
+  <tr><td><span class="who a">Anoop</span></td><td>5–10</td><td>How we did it, results, conclusion, energy and switching</td><td>≈ 4:00</td></tr>
+</table>
+
+<p class="label">THE ONE-SENTENCE STORY (both of you should be able to say this)</p>
+<div class="say">The base paper's logic-gate network really does become a small, exact circuit on an FPGA. Our training penalty cuts gate switching about 17%, but on the real chip most of that saving disappears, because the energy goes to the clock and the interface, not the network.</div>
+
+<p class="label">GROUND RULES</p>
+<ul>
+  <li>Say "estimate" for energy numbers: they come from Lattice Radiant, not from measuring the board.</li>
+  <li>Say "switching" or "toggles" when you mean switching. Fewer toggles is not automatically less energy.</li>
+  <li>Hand over cleanly at the end of slide 4. Anoop starts the video on slide 7 with a click.</li>
+</ul>
+
+<!-- ============ LAKSHMI ============ -->
+<div class="part lp" style="page-break-before:auto;margin-top:18px">
+<h2>Part 1 · Lakshmi Prasad (slides 1–4, about 2 minutes)</h2>
+<p class="tip">Goal: the audience should understand the problem and what the base paper already gives us, before Anoop shows what we built.</p>
+
+<div class="slide">
+  <div class="head"><b>Slide 1 · Title</b><span class="time">≈ 15 s</span></div>
+  <div class="say">Good afternoon. I'm Lakshmi Prasad, and with Anoop we'll present "Power-Aware Learned Logic": training a neural network made of logic gates to switch less on an FPGA.</div>
+  <ul><li>Introduce both names; the repo link is on the slide, no need to read it.</li></ul>
+</div>
+
+<div class="slide">
+  <div class="head"><b>Slide 2 · The base paper, and what we add</b><span class="time">≈ 40 s</span></div>
+  <div class="say">Our starting point is Petersen et al., NeurIPS 2022. In a differentiable logic gate network, each neuron reads two bits and learns which of the 16 possible two-input logic gates it should be. After training, the network is pure Boolean logic: no multiplications and no weight memory.<br><br>
+  We did three things. First, build it: train, discretize, export to Verilog and run it on an FPGA, checked bit for bit. Second, train it to switch less. Third, measure how much of that saving survives on the chip.</div>
+  <div class="label">KEY POINTS</div>
+  <ul>
+    <li>Simple example: one neuron might learn AND, another XOR. That gate choice is what gets trained.</li>
+    <li>Point to the three numbered boxes as you say "build, train, measure".</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="head"><b>Slide 3 · The current problem: edge inference is limited by energy</b><span class="time">≈ 35 s</span></div>
+  <div class="say">Why does this matter? Always-on devices like wake-word detectors, wearables and sensors run on tiny power budgets, so energy per decision matters as much as accuracy. Normal neural networks spend their energy in multiply-accumulate units and weight memory.<br><br>
+  Dynamic power in a chip is roughly the sum, over all wires, of alpha times C times V squared times f. Alpha is how often a wire toggles. A logic-gate network removes the multipliers, but its gates still toggle. Since the network is learned, training might be able to lower alpha. Prior hardware work on these networks optimized accuracy or area, not toggling, as far as we know.</div>
+  <div class="label">KEY POINTS</div>
+  <ul>
+    <li>Point at the formula and at α in particular: "this is the term we try to change".</li>
+    <li>Example: a gate whose output flips every clock costs more than one that stays at 1.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="head"><b>Slide 4 · The current solution, per the base paper</b><span class="time">≈ 30 s</span></div>
+  <div class="say">The paper's trick: logic gates aren't differentiable, so during training each neuron is a soft mix of all 16 gates, weighted by a softmax, and that trains with ordinary gradient descent. After training, each neuron keeps its most likely gate. Inference is then just logic, a popcount per class, and an argmax.<br><br>
+  Their small MNIST model has 6 layers of 8,000 gates, reaches 97.69% accuracy, and loses less than 0.1 points when the gates are locked.</div>
+  <div class="label">KEY POINTS</div>
+  <ul>
+    <li>Follow the flow boxes left to right: two inputs → soft neuron → train → discretize.</li>
+    <li>"Discretize" = lock each neuron to its single best gate.</li>
+  </ul>
+  <div class="hand">Handoff: "So the paper shows this works in software. Anoop will now show how we built it on real hardware, and what our extension found."</div>
+</div>
+</div>
+
+<!-- ============ ANOOP ============ -->
+<div class="part ad">
+<h2>Part 2 · Anoop (slides 5–10, about 4 minutes)</h2>
+<p class="tip">Goal: show the verified flow, the live result, the conclusion for the paper's method, and then the honest energy story.</p>
+
+<div class="slide">
+  <div class="head"><b>Slide 5 · How we did it</b><span class="time">≈ 45 s</span></div>
+  <div class="say">Thanks, Lakshmi. Here is our flow: train, discretize, export Verilog, simulate, place and route, and run on the iCEBreaker. We used 8×8 digits, 4 layers of 1,000 gates, on an iCE40 UltraPlus at 12 MHz, with open-source Yosys and nextpnr.<br><br>
+  The rule: no hardware number counts until the Verilog matches our NumPy golden model bit for bit, every class score and the predicted class.<br><br>
+  Our addition is one loss term: lambda times the mean of 2p(1 − p), where p is how often a gate outputs 1 across a batch. That's the toggle probability if consecutive inputs are independent, and we checked it: within 1% of measured. Then we measured switching at four stages: software gates, mapped LUTs, the routed board with real delays, and a Lattice Radiant power estimate.</div>
+  <div class="label">KEY POINTS</div>
+  <ul>
+    <li>Example for 2p(1 − p): a gate that is 1 half the time gives 0.5, the maximum; a gate that is always 1 gives 0.</li>
+    <li>Settings chosen on validation data only; plans frozen before each experiment.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="head"><b>Slide 6 · Results: bit for bit on the real board</b><span class="time">≈ 35 s</span></div>
+  <div class="say">First, the instructor's baseline. Soft, hard and hardware versions agree. Discretizing costs only 0.22 points: 93.78% soft to 93.56% hard.<br><br>
+  More importantly, the hardware is bit-exact, not just equally accurate. Six images have tied top scores, and only an exact check catches a wrong tie rule. The design uses about 79% of the chip and meets 12 MHz with margin.</div>
+  <div class="label">KEY POINTS</div>
+  <ul>
+    <li>"Bit-exact" means all 10 scores match, not just the final answer.</li>
+    <li>Ties go to the lowest class index, the same in Python and in hardware.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="head"><b>Slide 7 · Results: running live on the iCEBreaker</b><span class="time">≈ 30 s</span></div>
+  <div class="say">Here it is on the real board. <i>[Click the video.]</i> The laptop sends each digit over USB, the board answers, and the script checks all ten scores against Python. All 450 replies matched exactly, including the six ties. It handles about 60 images per second, limited by the serial link, not by the network.</div>
+  <div class="label">KEY POINTS</div>
+  <ul>
+    <li>Click the video as soon as the slide appears; it is about 20 seconds long.</li>
+    <li>Point at the board photo: iCEBreaker V1.1b, iCE40UP5K, 12 MHz.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="head"><b>Slide 8 · Conclusion: the base paper's method works on a real FPGA</b><span class="time">≈ 30 s</span></div>
+  <div class="say">So, the conclusion for the paper's method: it works. Learned gates discretize cleanly, losing about a fifth of a point. The trained network really is a circuit: logic gates, a popcount and an argmax. It runs exactly on hardware, all 450 images. And it fits a small FPGA: 4,160 of 5,280 logic cells, an estimated 19.4 MHz against a 12 MHz target, and the answer is ready 2 clocks after the input.<br><br>
+  Now our addition: can training make this circuit switch less, and does that save energy?</div>
+  <div class="label">KEY POINTS</div>
+  <ul><li>This closes the paper's part. Pause briefly before the energy slides.</li></ul>
+</div>
+
+<div class="slide">
+  <div class="head"><b>Slide 9 · Energy and switching: what training saves</b><span class="time">≈ 50 s · key slide</span></div>
+  <div class="say">Training with the penalty cuts gate switching about 17% on all four seeds. But only one of the four stays within our one-point accuracy budget, so it's a trade-off. The per-sample version, our ablation, cuts only about 7% at the same lambda.<br><br>
+  Then we followed the saving down: 16% fewer gate changes in software becomes about 3% once synthesis packs the gates into LUTs, and about 2.5% of estimated logic energy. On the routed board, the network is under 1% of all switching; the serial interface counters are about 79%. A textbook fix there, Gray-coded counters, made the board switch 53% more.</div>
+  <div class="label">KEY POINTS</div>
+  <ul>
+    <li>The chain to remember: 17% in software → about 3% after mapping → about 2.5% of logic energy.</li>
+    <li>Why it shrinks: synthesis merges gates into 4-input LUTs, so only about 870 of 4,000 gates remain as separate wires, and the popcount adders (about 60% of mapped toggles) barely change.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="head"><b>Slide 10 · Energy and switching: what the chip spends</b><span class="time">≈ 45 s</span></div>
+  <div class="say">For energy we used Lattice Radiant, the iCE40's own power tool, with our simulated activity.<br><br>
+  Over the serial link, the chip mostly waits: about 4.7 milliwatts for 3.4 milliseconds, about 16 microjoules per prediction, mostly the clock tree. All logic is only 7%, so a penalty can't move it much.<br><br>
+  Streaming one image per clock, logic dominates: about 5.4 nanojoules per inference, and there the penalty saves about 2.5% of logic energy, mostly because the penalized design is a bit smaller. This is a vendor estimate, not a measurement.<br><br>
+  Our takeaway: the training method works, gates switch 17% less, but on a real FPGA the energy is set by the clock and the interface, not the network. Knowing where the energy goes tells us what to optimize next. Thank you.</div>
+  <div class="label">KEY POINTS</div>
+  <ul>
+    <li>Same chip, two ways of using it: waiting on USB (clock dominates) vs streaming (logic dominates).</li>
+    <li>End on the takeaway, then "Thank you" and invite questions.</li>
+  </ul>
+</div>
+</div>
+
+<!-- ============ Q&A ============ -->
+<div class="part">
+<h2 style="color:var(--navy)">Likely questions and who answers</h2>
+<dl class="qa">
+  <dt><span class="who l">Lakshmi</span> What is a differentiable logic gate network, in one line?</dt>
+  <dd>A network whose neurons are two-input logic gates; training picks each neuron's gate through a softmax over all 16, then each gate is locked to its best choice.</dd>
+
+  <dt><span class="who l">Lakshmi</span> Why do FPGAs or low power matter here?</dt>
+  <dd>Edge devices care about energy per decision. Logic gates need no multipliers or weight memory, so they suit small, low-power chips.</dd>
+
+  <dt><span class="who a">Anoop</span> Why 8×8 digits instead of MNIST?</dt>
+  <dd>The paper's small MNIST model has 48,000 gates. Our chip has 5,280 logic cells, and our 4,000-gate model already uses about 79% of it.</dd>
+
+  <dt><span class="who a">Anoop</span> Is the 16 µJ measured on the board?</dt>
+  <dd>No. It's a Lattice Radiant estimate (status "Preliminary") from simulated activity, at one placement. A USB power meter sees the whole board and can't resolve network-level differences.</dd>
+
+  <dt><span class="who a">Anoop</span> So did the idea fail?</dt>
+  <dd>The training part worked: about 17% fewer gate switches on every seed. What we learned is that on this FPGA most of that saving disappears after mapping, and the clock and interface dominate energy. Knowing that is the result.</dd>
+
+  <dt><span class="who a">Anoop</span> What is a glitch, and does it matter?</dt>
+  <dd>A brief extra toggle caused by signals arriving at different times. In the routed core we saw about 1.7 extra transitions per real change, so real switching is higher than the zero-delay estimate.</dd>
+
+  <dt><span class="who a">Anoop</span> Why is the accuracy limit 1 point?</dt>
+  <dd>We fixed it before the experiments as our working budget, so we couldn't tune it after seeing results. Lambda 0.3 meets it on 1 of 4 seeds.</dd>
+
+  <dt><span class="who a">Anoop</span> What would you try next?</dt>
+  <dd>Changes on the hardware side: reduce idle clocking and interface counting, and reduce glitches. Those targets are larger than what the training penalty can reach.</dd>
+</dl>
+</div>
+
+</body>
+</html>
