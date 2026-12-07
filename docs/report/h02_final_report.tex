@@ -1,0 +1,373 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\graphicspath{{figures/}}
+\newcommand{\Lact}{\mathcal{L}_{\mathrm{act}}}
+\newcommand{\LCE}{\mathcal{L}_{\mathrm{CE}}}
+
+\begin{document}
+
+\title{Power-Aware Learned Logic: Training Differentiable Logic Gate Networks to Switch Less on FPGAs}
+
+\author{\IEEEauthorblockN{Anoop Deekshith Ravikumar \qquad Lakshmi Prasad Seetharamu}
+\IEEEauthorblockA{Department of Electrical and Computer Engineering, University of California, Santa Cruz\\
+ECE 210: Brain-Inspired Machine Learning, Final Project H02 (Fall 2026)}}
+
+\maketitle
+
+\begin{abstract}
+Differentiable logic gate networks (DLGNs) learn which two-input Boolean gate each neuron computes, so a trained model is already a digital circuit with no multipliers and no weight memory. We take a DLGN from training to a working FPGA and ask whether training can also reduce the circuit's switching activity, the term that drives dynamic power. A 4-layer, 4{,}000-gate network on the $8\times8$ digits task loses 0.22 points of accuracy when its gates are discretized (93.78\% to 93.56\%). Its generated Verilog matches the NumPy golden model bit for bit, every class score and the predicted class, on all 450 test images in simulation and on a physical iCE40UP5K board. The delivered design uses 4{,}160 of 5{,}280 logic cells and has an estimated 19.4\,MHz maximum clock against a 12\,MHz target. We add a differentiable switching penalty, $\lambda$ times the mean of $2p(1-p)$ over gates, where $p$ is each gate's batch-mean output. At $\lambda=0.3$ it cuts logical gate switching by 16.7\% on average over four seeds, 2.5$\times$ more than a per-sample variant, at a mean cost of 1.48 validation points; only one of the four seeds stays within our predeclared 1-point accuracy budget. Following one model through the hardware flow, a 16.0\% logical reduction shrinks to 3.2\% fewer mapped-netlist toggles and a 2.45\% lower logic dynamic energy in a vendor power estimate. On the routed board the network causes under 1\% of all transitions. The penalty works as specified, but on this FPGA the clock tree and interface, not the learned gates, dominate the estimated energy per prediction.
+\end{abstract}
+
+\begin{IEEEkeywords}
+logic gate networks, FPGA, switching activity, low-power inference, hardware verification
+\end{IEEEkeywords}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+Always-on edge inference, such as wake-word detection, wearable monitors and smart sensors, runs on a small power budget, so the energy per decision matters as much as accuracy. In CMOS logic the dynamic power is
+\begin{equation}
+P_{\mathrm{dyn}} = \sum_{n} \alpha_n\, C_n\, V_{DD}^2\, f_{\mathrm{clk}},
+\label{eq:pdyn}
+\end{equation}
+where $\alpha_n$ is the switching activity of net $n$ (transitions per clock), $C_n$ its switched capacitance, $V_{DD}$ the supply voltage and $f_{\mathrm{clk}}$ the clock frequency. Circuit designers usually lower $V_{DD}$, $C_n$ or $f_{\mathrm{clk}}$; the activity $\alpha_n$ is set by the function the circuit computes and by its inputs.
+
+Differentiable logic gate networks (DLGNs)~\cite{petersen2022} are neural networks that \emph{are} circuits. Each neuron reads two bits and learns which of the 16 two-input Boolean functions to compute. After training, inference is Boolean logic, a population count per class and an argmax: no multiply--accumulate units and no weight memory. Because the circuit is learned, training can in principle also act on the remaining term of~\eqref{eq:pdyn}, the activity $\alpha_n$. This parallels spike-rate regularization in spiking neural networks, where firing is penalized because activity costs energy~\cite{eshraghian2023}. Here the penalized event is a gate toggle.
+
+This project, H02 of the course, had a required baseline and a proposed extension. The baseline: train a small DLGN, discretize it, export it to an FPGA flow, and show that the soft model, the hard (discretized) model and the RTL simulation agree, with the hard model and RTL agreeing bit for bit. The extension: add a differentiable switching penalty and measure how much of its effect survives on hardware. Our contributions are:
+\begin{itemize}
+\item an automated, bit-exact flow from training to a working iCE40 FPGA, with accuracy, resources, timing and latency, run on the physical board (Sec.~\ref{sec:res-base});
+\item a batch-mean switching penalty $\lambda\cdot\mathrm{mean}_g\,2p_g(1-p_g)$, evaluated with validation-only selection, a predeclared accuracy budget, repeated seeds and a per-sample ablation (Sec.~\ref{sec:res-train});
+\item a measurement chain that follows a logical switching saving through a mapped netlist, a routed timing-annotated netlist and a vendor power estimate, showing how much survives at each stage (Sec.~\ref{sec:res-chip}).
+\end{itemize}
+Every number in this report comes from a scripted run whose code, inputs and outputs are archived. We keep three quantities separate: logical switching (a property of the learned gates), hardware transitions (a property of the mapped and routed circuit) and estimated energy (a vendor tool's model). Fewer transitions do not by themselves demonstrate lower energy.
+
+%======================================================================
+\section{Background and Related Work}
+\label{sec:background}
+%======================================================================
+\subsection{Differentiable logic gate networks}
+Petersen \emph{et al.}~\cite{petersen2022} relax each Boolean function $f_i$ to its expectation under independent Bernoulli inputs $a,b\in[0,1]$. For example $f_{\mathrm{AND}}=ab$, $f_{\mathrm{OR}}=a+b-ab$ and $f_{\mathrm{XOR}}=a+b-2ab$. A neuron $g$ reads two fixed, randomly chosen outputs $u_g,v_g\in[0,1]$ of the previous layer and outputs a learned mixture
+\begin{equation}
+y_g=\sum_{i=0}^{15}\pi_{g,i}\,f_i(u_g,v_g),\qquad \pi_{g,i}=\frac{e^{w_{g,i}}}{\sum_{j}e^{w_{g,j}}},
+\label{eq:mix}
+\end{equation}
+with trainable logits $w_g\in\mathbb{R}^{16}$ and mixture weights $\pi_{g,i}$. The last layer is split into $K$ equal groups $G_k$, one per class, and the class score is $s_k=\tau^{-1}\sum_{g\in G_k}y_g$ (GroupSum) with temperature $\tau$. Training minimizes cross-entropy $\LCE$ over $\mathrm{softmax}(s)$. Discretization keeps each neuron's most likely gate, $i^\star_g=\arg\max_i w_{g,i}$. The hard class score is then the integer popcount $S_k=\sum_{g\in G_k}b_g$ of the binary gate outputs $b_g\in\{0,1\}$. Dividing by $\tau$ does not change the argmax, so the hardware uses $S_k$ directly. The paper's small MNIST model (6 layers $\times$ 8{,}000 gates) reaches 97.69\% with a discretization gap below 0.1 points; convolutional variants scale the idea to CIFAR-10~\cite{petersen2024}.
+
+\subsection{Logic networks on FPGAs}
+FPGA-native networks such as LUTNet~\cite{wang2019lutnet}, LogicNets~\cite{umuroglu2020logicnets} and FINN~\cite{umuroglu2017finn} map binarized or LUT-based networks to logic for throughput and area. Wormald \emph{et al.}~\cite{wormald2026} deployed DLGNs on an AMD Alveo U200 and reported LUTs, flip-flops, latency and Vivado power estimates across network depths and widths; they did not add a power term to the training loss. Fieldhouse and Tang~\cite{fieldhouse2026} add a standard-cell \emph{area} term to the DLGN loss; power improves only indirectly.
+
+\subsection{Switching activity and power-aware training}
+Under the zero-delay model with temporally independent inputs, a signal that is 1 with probability $p$ toggles between consecutive inputs with probability $2p(1-p)$~\cite{najm1994}. Real circuits add glitches, short extra transitions caused by unequal path delays. DiffPower~\cite{jacobson2026diffpower} makes switching-power analysis of gate-level netlists differentiable and uses it for optimization. Spingarn Eliezer \emph{et al.}~\cite{eliezer2022} model bit flips in multiply--accumulate hardware to design low-power quantized networks. To our knowledge, a differentiable switching term in a DLGN loss, evaluated against the mapped and routed FPGA circuit, has not been reported. We did not complete a full literature search, so we do not claim novelty.
+
+%======================================================================
+\section{Methods}
+\label{sec:methods}
+%======================================================================
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=9.5mm, text width=22mm, fill=gray!6},
+  hw/.style={box, fill=blue!7},
+  arr/.style={-{Stealth[length=2mm]}, semithick},
+  node distance=3.5mm]
+\node[box] (train) {\textbf{Train (soft)}\\softmax over 16 gates\\$\LCE+\lambda\Lact$};
+\node[box, right=of train] (disc) {\textbf{Discretize}\\$\arg\max$ gate;\\NumPy golden model};
+\node[box, right=of disc] (exp) {\textbf{Export RTL}\\gates, popcount,\\argmax (SystemVerilog)};
+\node[hw, right=of exp] (sim) {\textbf{Simulate}\\bit-exact check;\\VCD activity};
+\node[hw, right=of sim] (pnr) {\textbf{Synthesize, P\&R}\\Yosys, nextpnr;\\LUT, FF, $F_{\max}$};
+\node[hw, right=of pnr] (pow) {\textbf{Timed sim, power}\\SDF glitches;\\Radiant estimate};
+\node[hw, below=3mm of pnr, minimum height=7mm, text width=26mm] (board) {\textbf{iCEBreaker board}: 450\\images, UART, bit-exact};
+\foreach \a/\b in {train/disc,disc/exp,exp/sim,sim/pnr,pnr/pow} \draw[arr] (\a) -- (\b);
+\draw[arr] (pnr) -- (board);
+\coordinate (lo) at ([yshift=-3mm]board.south);
+\draw[dashed, semithick] (pow.south) -- (pow.south |- lo) -- node[below, font=\scriptsize]{sweep $\lambda$; compare switching and energy at each stage} (train.south |- lo);
+\draw[arr, dashed] (train.south |- lo) -- (train.south);
+\end{tikzpicture}
+\caption{The flow. Every stage is scripted. No hardware number is reported until the RTL matches the NumPy golden model bit for bit on every class score and the predicted class. Blue stages run on hardware tools or the board.}
+\label{fig:flow}
+\end{figure*}
+
+Fig.~\ref{fig:flow} shows the flow. All code is open source (see Code Availability).
+
+\subsection{Dataset and input encoding}
+We use the scikit-learn $8\times8$ handwritten digits~\cite{pedregosa2011sklearn}: 1{,}797 grayscale images of the digits 0--9, with intensities 0--16. The test set is a fixed, stratified 25\% split (450 images). The remaining 1{,}347 images form a training pool. We chose this task instead of MNIST because the target FPGA has 5{,}280 logic cells, while the paper's small MNIST model has 48{,}000 gates; a small task lets the whole flow, including the physical board, be exercised end to end. A DLGN needs binary inputs, so each pixel $x\in[0,1]$ (intensity/16) is thermometer-encoded at thresholds $\{0.25,0.5,0.75\}$ into the bits $[x>0.25,\,x>0.5,\,x>0.75]$, giving $64\times3=192$ input bits. A thermometer code keeps the order of intensities: a brighter pixel never has fewer 1s. For example, a pixel of intensity 10 ($x=0.625$) becomes $110$.
+
+\subsection{Network and training}
+The network has 4 layers of 1{,}000 gates (4{,}000 gates in total), with random fixed connections as in difflogic~\cite{petersen2022}, GroupSum with $K=10$ groups of 100 gates and $\tau=10$, the value the paper uses for MNIST. The size was chosen so that the core plus the board interface fits on the target chip. The hard score $S_k$ therefore lies in $0..100$. We train with Adam (learning rate 0.01, batch size 100) for 60 epochs on CPU. One 60-epoch run takes 13--18\,s. Our PyTorch implementation mirrors difflogic's gate order and connection scheme, so it runs without its CUDA extension.
+
+\subsection{Switching-activity regularizer}
+\label{sec:reg}
+For gate $g$ and a mini-batch of $B$ inputs, let $p_g=\frac1B\sum_{j=1}^{B}y_g^{(j)}$ be the gate's mean soft output, an estimate of the probability that it outputs 1 across the input distribution. If consecutive inputs are independent, the gate toggles between them with probability $\alpha_g=2p_g(1-p_g)$. We add the mean over all $N$ gates to the loss:
+\begin{equation}
+\mathcal{L}=\LCE+\lambda\,\Lact,\qquad \Lact=\frac1N\sum_{g=1}^{N}2p_g(1-p_g).
+\label{eq:loss}
+\end{equation}
+Here $\lambda\ge0$ sets the strength of the penalty; $\lambda=0$ is the unpenalized control. Intuitively, a gate that is 1 on half of the inputs ($p_g=0.5$) has the maximal toggle probability 0.5. A gate that is nearly constant ($p_g\to0$ or 1) almost never toggles.
+
+Using the \emph{batch mean} matters. The per-sample alternative $\frac{1}{NB}\sum_{g,j}2y_g^{(j)}(1-y_g^{(j)})$ penalizes undecided soft outputs. Consider a gate whose output is 0.99 on half of the images and 0.01 on the rest. Its per-sample term is near zero, because each output is confident. Its batch mean is $p_g=0.5$, so its toggle probability is maximal. The per-sample term thus measures indecision, not switching; we run it only as an ablation.
+
+\subsection{Golden model, RTL export and verification}
+The discretized network is written to JSON and evaluated by an independent NumPy model, the \emph{golden model}. A Python exporter writes one SystemVerilog assignment per gate. Gate IDs follow Table~1 of~\cite{petersen2022}: the truth table $f(0,0)f(0,1)f(1,0)f(1,1)$, read most-significant bit first, equals the ID. The exporter also writes a balanced adder-tree popcount per class and an argmax that breaks ties toward the lowest class index, as NumPy's \texttt{argmax} does. Inputs and outputs are registered, so timing is register to register. A self-checking testbench streams one image per clock and compares all ten integer scores and the predicted class with the golden model. This checks the supplied images, not formal equivalence over all $2^{192}$ inputs.
+
+Matching accuracy is not enough. Six of the 450 test images have tied top scores. An argmax written with $\geq$ instead of $>$ would change those six predictions while barely changing accuracy, and only a bit-exact check catches it.
+
+\subsection{Hardware target and interface}
+The target is the iCEBreaker board's Lattice iCE40UP5K (5{,}280 four-input LUT logic cells) at 12\,MHz, using the open-source flow Yosys~0.63, nextpnr-ice40~0.11.1 and IceStorm. For the board, the core is wrapped in an 8N1 UART at 115{,}200\,baud. Each request carries a 2-byte header and 24 bytes holding the 192 input bits; each reply carries a 2-byte header, the class and all ten scores. A variant with a register after every layer was also built (\emph{pipelined}). We count register stages as LAT: an input captured at a clock edge is available at the output port LAT$-1$ clocks later.
+
+\subsection{Measuring switching at four levels}
+\label{sec:measure}
+\emph{Logical switching.} For hard gate outputs $b_g(t)$ over an ordered sequence of $M$ images, the measured rate is
+\begin{equation}
+r=\frac{1}{N(M-1)}\sum_{g=1}^{N}\sum_{t=1}^{M-1}\mathbf{1}\left[b_g(t)\neq b_g(t+1)\right],
+\label{eq:rate}
+\end{equation}
+in changes per gate per image pair. It is computed in NumPy and, independently, from the RTL simulation's VCD waveform. On the 450-image baseline capture the two agree exactly for every gate and every image pair.
+
+\emph{Mapped netlist.} The synthesized LUT/flip-flop/carry netlist is simulated with zero delay on the same inputs. Metric M1 counts the toggles of the core's nets. M2 weights each net's toggles by its fanout (the number of cell inputs it drives), a rough proxy for $C_n$ in~\eqref{eq:pdyn}. Both count only the DLGN core, including its input register, popcount and argmax.
+
+\emph{Routed, timed board.} The placed and routed board is simulated with SDF delays from nextpnr, through the real UART, so glitches appear as extra transitions.
+
+\emph{Vendor power estimate.} Lattice Radiant 2026.1.1 estimates static and dynamic power from the routed design. For the iCE40UP its model takes one activity factor (AF, changes per clock in percent) per clock domain, not per net, so it weights activity by resource and routing counts. We supply AFs measured in our simulations. For total estimated power $P$, energy per inference is $P/f_{\mathrm{clk}}$ when streaming one image per clock, and $P\cdot T_{\mathrm{req}}$ per UART request, where $T_{\mathrm{req}}$ is the duration of one request--reply exchange. These are model estimates, not measurements.
+
+\subsection{Experimental protocol}
+The historical baseline (Sec.~\ref{sec:res-base}) trained on all 1{,}347 pool images, and its test accuracy was viewed during development, so we treat it as exploratory. All penalty experiments use a fixed split of the pool into 1{,}077 training and 270 validation images, with the validation order held fixed. Test evaluation is deferred and has not been run. A selection rule was frozen before training: among penalized models, choose the one with the least validation switching whose validation accuracy is within 1 point of its matched $\lambda=0$ control. Each model seed changes the connections, the initialization and the batch order; the data split is fixed. $\lambda$ was swept on seed 0 and then fixed before seeds 1--4 were trained. We report seeds 1--4 as the primary result. Settings that failed the accuracy rule were not re-tuned or dropped.
+
+%======================================================================
+\section{Results}
+%======================================================================
+\subsection{Baseline: accuracy, bit-exactness and hardware}
+\label{sec:res-base}
+Table~\ref{tab:base} gives the baseline. Discretization costs 0.22 points, and the PyTorch hard model, the NumPy golden model, every RTL variant and the physical board agree. On the board, a host script sent all 450 test images over USB-serial. Every reply matched NumPy exactly in class and all ten scores, including the six ties. These test images were seen during development, so the 93.56\% is an exploratory figure.
+
+\begin{table}[t]
+\centering
+\caption{Baseline accuracy and agreement with the NumPy golden model (historical exploratory model, 450 test images; ties go to the lowest class index)}
+\label{tab:base}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Soft model accuracy & 93.78\% \\
+Hard (discretized) accuracy & 93.56\% \\
+Discretization gap & 0.22 points \\
+\midrule
+RTL core, comb.\ and pipelined & 450/450 bit-exact \\
+UART board RTL & 450/450 bit-exact \\
+Physical iCEBreaker board & 450/450 bit-exact \\
+Images with tied top scores & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Resources and timing on the iCE40UP5K (Yosys 0.63, nextpnr 0.11.1). Cells: packed logic cells out of 5{,}280. $F_{\max}$ is the post-route estimate.}
+\label{tab:hw}
+\setlength{\tabcolsep}{2.2pt}\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Design & LUT4 & FF & Carry & Cells & $F_{\max}$ (MHz) & LAT \\
+\midrule
+Core, combinational & 2{,}929 & 268 & 123 & -- & -- & 2 \\
+Core, pipelined & 4{,}528 & 3{,}523 & 123 & -- & -- & 6 \\
+UART, original & 3{,}440 & 648 & 167 & 3{,}795 & 7.26$^\dagger$ & 2 \\
+UART, head-pipelined & 3{,}449 & 911 & 167 & 4{,}160 & 19.39 & 3 \\
+UART, fully pipelined & -- & -- & -- & 6{,}575 & no fit & 7 \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\footnotesize $^\dagger$Fails the 12\,MHz target.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:hw} lists resources and timing. Synthesis packs the 4{,}000 gates and the popcount into 2{,}929 LUTs, since it merges gates into 4-input LUTs and removes logic that cannot reach an output. The pipelined core needs 3{,}523 flip-flops, about one per gate. With the UART it needs 6{,}575 cells, more than the chip has. The first UART board routed but met only 7.26\,MHz. Adding a register bank after the class scores and a balanced argmax tree (``head-pipelined'') fixed this without changing any constraint. The delivered design meets 12\,MHz with an estimated 19.39\,MHz. Its critical path is 51.6\,ns, of which 33.9\,ns is routing and 15.5\,ns logic. The result is available 2 clocks after input capture (166.7\,ns at 12\,MHz), and a new image can enter every clock. Streaming, the core could in principle classify 12 million images per second (calculated, not demonstrated). Over UART, one request--reply takes 40{,}528.5 clocks (3.38\,ms, about 296 images/s), and the measured host loop reached 62.5 images/s, limited by the host and USB latency. The core already accepts one image per clock, so full pipelining could help only by allowing a faster clock; at the fixed 12\,MHz it would add latency, and on this device it needs more cells than are available.
+
+\subsection{Does $2p(1-p)$ predict measured switching?}
+\label{sec:res-proxy}
+On the baseline model over the saved test order, the surrogate $\mathrm{mean}_g\,2p_g(1-p_g)$ (with $p_g$ measured on the hard outputs) is 0.3466. The finite-sample expectation for a random order is 0.3473, and the measured rate~\eqref{eq:rate} is 0.3498, so the surrogate is within 1\% overall and in every layer. The test order behaves like a random order: the measured rate lies within one standard deviation of 200 random permutations. Activity rises with depth, from 0.28 in layer 1 to 0.42 in layer 4. 499 of the 4{,}000 gates never change over these 450 images. The zero-delay count, however, misses glitches. In the routed, SDF-timed core, each settled change came with 1.68 extra transitions on average (8 images, one delay corner).
+
+\subsection{Switching-aware training}
+\label{sec:res-train}
+Fig.~\ref{fig:train} shows training. The penalty slightly raises the final cross-entropy (0.41--0.42 vs.\ 0.33--0.35) and drives $\Lact$ from 0.49 to about 0.30. Validation accuracy converges in both cases.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{training-curves}
+\caption{Training of the matched control ($\lambda=0$, gray) and batch-mean $\lambda=0.3$ (blue) models, seeds 1--4, logged every 10 epochs. (a) Training cross-entropy. (b) Hard (discretized) accuracy on the 270 validation images. (c) The switching term $\Lact$ of~\eqref{eq:loss}, averaged over training batches.}
+\label{fig:train}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{$\lambda$ sweep, seed 0: validation correct (of 270) and logical switching $r$ (Eq.~\ref{eq:rate}, 269 image pairs)}
+\label{tab:sweep}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$\lambda$ & 0 & 0.001 & 0.003 & 0.01 & 0.03 & 0.1 & 0.3 & 1 \\
+\midrule
+Correct & 249 & 248 & 247 & 248 & 247 & 245 & 247 & 236 \\
+$r$ & .348 & .348 & .347 & .347 & .340 & .322 & .288 & .200 \\
+Within 1 pt & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & & \checkmark & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sweep} gives the sweep on seed 0. One validation image is 0.37 points, so the 1-point budget allows at most two extra errors; accuracy is therefore noisy across $\lambda$ ($\lambda=0.1$ fails while $\lambda=0.3$ passes). The selection rule picks $\lambda=0.3$: 17.2\% fewer logical changes at a cost of 0.74 points. With $\lambda=1$ switching falls 42\%, but the model loses 4.8 points. Table~\ref{tab:seeds} repeats $\lambda=0.3$ on four new seeds. Switching falls on every seed, by 16.0--17.8\% (mean 16.71\%, SD 0.81 points). The accuracy cost varies more: 0 to 2.59 points (mean 1.48). Only seed 3 stays within the 1-point budget, so the predeclared all-seeds rule fails and $\lambda=0.3$ is not an accepted default. On this data the penalty reliably trades accuracy for switching; it is not a free saving.
+
+\begin{table}[t]
+\centering
+\caption{$\lambda=0.3$ on seeds 1--4: validation correct / logical switching $r$. Batch-mean is Eq.~\ref{eq:loss}; per-sample is the ablation.}
+\label{tab:seeds}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Seed & Control ($\lambda=0$) & Batch-mean & Per-sample \\
+\midrule
+1 & 248 / .3528 & 245 / .2962 & 250 / .3311 \\
+2 & 253 / .3506 & 247 / .2920 & 242 / .3265 \\
+3 & 248 / .3500 & 248 / .2931 & 248 / .3252 \\
+4 & 249 / .3530 & 242 / .2900 & 243 / .3285 \\
+\midrule
+Switching change & -- & $-16.7\%$ & $-6.8\%$ \\
+Accuracy change & -- & $-1.48$ pts & $-1.39$ pts \\
+Seeds within 1 pt & -- & 1/4 & 2/4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{accuracy-vs-switching}
+\caption{Validation accuracy vs.\ logical switching. Green: $\lambda$ sweep on seed 0. Gray, blue, orange: control, batch-mean and per-sample $\lambda=0.3$ on seeds 1--4. Batch-mean moves the models far to the left; per-sample moves them much less at a similar accuracy cost.}
+\label{fig:accsw}
+\end{figure}
+
+\emph{Ablation.} At the same $\lambda$, the per-sample variant reduces switching by only 6.8\%, against 16.7\% for the batch mean (Table~\ref{tab:seeds}, Fig.~\ref{fig:accsw}). During training its term collapses to about 0.05 while the batch-mean term stays near 0.30. This matches the argument of Sec.~\ref{sec:reg}: the per-sample term is satisfied by confident outputs, which need not be stable ones.
+
+\emph{What the penalty learns.} Fig.~\ref{fig:gates} compares the learned gate types. With the penalty, the number of constant gates (FALSE and TRUE) roughly doubles, from about 80 to 160--170 of each per model, and constant gates never toggle. Pass-through and NOT gates ($a$, $b$, $\neg a$, $\neg b$) become less common, and XOR, XNOR and NAND more common. The saving falls mostly in early layers: on seed 1, logical changes drop 27.6\%, 24.8\%, 13.3\% and 3.6\% in layers 1--4.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{gate-histogram}
+\caption{Learned gate types per model (mean over seeds 1--4), in the order of Table~1 of~\cite{petersen2022}. The penalty doubles the constant gates (0 and 1) and replaces some pass-through and NOT gates.}
+\label{fig:gates}
+\end{figure}
+
+\subsection{How much of the saving survives on the chip}
+\label{sec:res-chip}
+We followed the predeclared seed-1 pair (control and $\lambda=0.3$) through the hardware flow on its 270 validation images. The penalized model loses 1.1 points and fails the accuracy rule, so it serves as a hardware diagnostic, not a selected model. Both models pass 270/270 bit-exact in RTL and mapped simulation. Fig.~\ref{fig:survive} shows the result. A 16.0\% logical reduction becomes 3.2\% fewer mapped core toggles (M1) and 3.9\% fanout-weighted (M2; 2.4\% if an input-register fanout difference between the two netlists is excluded). Weaker penalties lose even more: $\lambda=0.1$ keeps 0.7\% of its 6.0\%. Across 28 models with uniform or layer-weighted penalties, no model within the 1-point budget reduced mapped core toggles by more than about 3.6\%. About one fifth of the logical saving survives mapping. Penalizing the last layer harder did not help; why layer 4 resists the penalty is not established.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{switching-survival}
+\caption{Seed-1 reductions against the matched control: logical gate changes (gray), zero-delay mapped core toggles M1 (blue) and, for $\lambda=0.3$, Radiant-estimated logic dynamic energy per streamed inference (orange). Labels give validation correct for each model vs.\ the control. Only $\lambda=0.2$ is within the 1-point budget.}
+\label{fig:survive}
+\end{figure}
+
+A heuristic breakdown of the mapped nets points to two effects. First, synthesis packs several learned gates into each 4-input LUT. Only about 870 of the 4{,}000 gates remain as their own nets (those fell 12.4\%); the rest disappear inside LUTs whose outputs follow the combined function. Second, the popcount adders and merged gate chains carry about 60\% of mapped toggles and changed by only 0.3\%, likely because they are driven by layer 4, where the penalty saves least.
+
+\emph{Energy estimate.} We built both seed-1 models as complete boards in Radiant (control: 4{,}810 LUT4 and 16.9\,MHz; $\lambda=0.3$: 4{,}703 LUT4 and 15.1\,MHz; both meet 12\,MHz) and applied each model's own zero-delay core activity as the logic AF. Streaming one image per clock, the estimated logic dynamic energy is 5.12\,nJ (control) and 4.99\,nJ ($\lambda=0.3$) per inference. That is a 2.45\% saving (about 125\,pJ) at a cost of 1.1 validation points. About 0.9 points of the saving come from lower activity per net and about 1.6 points from the penalized design being smaller (1.9\% fewer routing elements, 2.2\% fewer LUTs). Whether total energy falls is not established: with the clock tree included, total estimated energy falls 2.15\%, but with routing power also removed it rises 1.86\%. Each model was placed only once, so placement noise is unknown.
+
+\subsection{Where the board's switching and energy go}
+\label{sec:res-board}
+Fig.~\ref{fig:board} ranks the transitions of the routed, timed UART board over 8 requests. The UART's bit timers and idle-timeout counter account for 79\% (54.3\% next-state logic and carry, 25.1\% registers), the clock for 15.7\% and the DLGN core for 0.8\%. The core finishes in 2 clocks and then idles for most of the 40{,}528 clocks a request takes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{board-switching-breakdown}
+\caption{Share of timed transitions on the routed UART board (historical model, 8 requests, 12\,MHz, clock counted once). The learned network (orange) is under 1\%.}
+\label{fig:board}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Radiant power estimate for the delivered board (iCE40UP5K, 12\,MHz; vendor model status ``Preliminary'')}
+\label{tab:power}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scenario (logic AF) & Total & Largest share & Energy \\
+\midrule
+UART, as used (0.24\%) & 4.70\,mW & clock tree 62\% & 15.9\,\textmu J/pred. \\
+Streaming (42.3\%) & 64.9\,mW & logic 93\% & 5.4\,nJ/inf. \\
+Streaming (100\%) & 147.4\,mW & -- & 12.3\,nJ/inf. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:power} gives Radiant's estimate for the delivered board, in which static power is 15\%, I/O 15\% and all logic 7\% of the UART total. Over UART, the clock tree dominates: even a design whose logic never switched could lower the estimate by at most 7\%, and the network is one small part of that logic. Streaming, logic dominates, and a logic saving such as the penalty's 2.45\% carries almost fully into the total. Using the same chip in two ways gives two different conclusions about where the energy goes.
+
+\emph{Gray-coded counters.} Since the counters dominate, we replaced the UART's binary bit timers and timeout counter with Gray-coded ones, which flip one register bit per count, and checked them against the binary version clock by clock. Interface flip-flop toggles fell 48.2\%, all of it in the counter bits, but interface LUT outputs, which now include Gray-to-binary converters, switched 11.5$\times$ as often, and total board transitions \emph{rose} 52.8\% (3 placement seeds, +85 LUT4). On this device the counter's cost is in its next-state logic, not its registers.
+
+%======================================================================
+\section{Discussion}
+%======================================================================
+\emph{The method works; the hardware dilutes it.} Training does what~\eqref{eq:loss} asks. On the baseline model the surrogate tracks measured switching within 1\%, and the penalty cuts logical switching by 16--18\% on every seed. The flaw lies in what the surrogate counts. It treats each learned gate as a wire with equal cost, but synthesis merges most gates into LUTs, and the shared popcount, interface and clock tree do not see the penalty. Over UART, the largest levers on this board are idle time and the clock tree (3.4\,ms per request vs.\ 167\,ns of compute). Glitches add 1.68 transitions per settled change in the core, which the zero-delay surrogate cannot see. Within the logic estimate, design size mattered more than activity (1.6 vs.\ 0.9 of the 2.45 points). A penalty defined on mapped nets, or weighted by fanout or popcount influence, might target the cost better; we have not tested it.
+
+\emph{Bit-exactness was worth its cost.} Under a $\geq$ argmax the six tied images would have silently disagreed with the golden model while accuracy barely moved. Likewise, taking hardware numbers only from routed, timed designs exposed a real timing failure (7.26\,MHz) that functional simulation alone would have hidden.
+
+\emph{Measurement needs independent checks.} Our first three Radiant estimates were wrong, one by a factor of about 30 in energy per prediction. In one, the clock pad was given a data activity factor. In another, the database was loaded before placement. In the third, a clock-enable net was treated as a clock. Each error was caught by an independent review or cross-check, and the corrected estimate is the one reported. Results are also machine dependent: the same Yosys version built from source on two computers gave 3{,}444 vs.\ 3{,}449 LUT4 for the board, and placement diverged. We therefore compare designs only within one machine.
+
+%======================================================================
+\section{Limitations and Future Work}
+%======================================================================
+The task is small (8$\times$8 digits, one 4{,}000-gate architecture, one chip). The penalty results are validation-only: $\lambda$ was swept on one seed and repeated on four seeds at one value, and the deferred test evaluation has not been run. The baseline's test images were seen during development. Glitch counts come from 8 images and one delay corner. Power numbers are a vendor estimate with one activity factor per clock domain and one placement per model; no electrical measurement was made, and a whole-board USB meter would not resolve network-level differences. MNIST at 2--3 model sizes, per-net SAIF power in Vivado on an AMD device, and a comparison with a small quantized network remain future work. The most promising next steps are on the hardware side: stop counting when the interface is idle, gate the clock between requests, and reduce glitches. On the training side, a penalty that targets the mapped circuit is the next idea to test.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+A differentiable logic gate network becomes a small, exact circuit: on a 5{,}280-cell iCE40 it classifies digits at 93.56\% (exploratory test accuracy) with a 0.22-point discretization gap and matches its software model bit for bit on the physical board. A batch-mean switching penalty reliably reduces logical gate switching by about 17\%, 2.5$\times$ more than a per-sample variant, at a mean cost of 1.5 validation points, which exceeds our 1-point budget on three of four seeds. Followed through the hardware flow, about one fifth of the logical saving survives mapping, and the vendor tool estimates 2.45\% lower logic dynamic energy. Over the UART interface, the network is under 1\% of board switching. To lower energy per prediction on this FPGA, the estimate says the clock tree, the interface and idle time matter more than the learned gates.
+
+\section*{Code Availability}
+\label{sec:code}
+Code, step-by-step notes, frozen experiment plans, result files and independent reviews are at \url{https://github.com/AnoopDeekshith/h02-difflogic-fpga}. Report figures are generated by \texttt{scripts/make\_report\_figures.py} from tracked result files.
+
+\begin{thebibliography}{99}
+\bibitem{petersen2022}
+F.~Petersen, C.~Borgelt, H.~Kuehne, and O.~Deussen, ``Deep differentiable logic gate networks,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, 2022.
+
+\bibitem{eshraghian2023}
+J.~K. Eshraghian, M.~Ward, E.~Neftci, X.~Wang, G.~Lenz, G.~Dwivedi, M.~Bennamoun, D.~S. Jeong, and W.~D. Lu, ``Training spiking neural networks using lessons from deep learning,'' \emph{Proc. IEEE}, vol.~111, no.~9, pp.~1016--1054, 2023.
+
+\bibitem{petersen2024}
+F.~Petersen, H.~Kuehne, C.~Borgelt, J.~Welzel, and S.~Ermon, ``Convolutional differentiable logic gate networks,'' in \emph{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem{wang2019lutnet}
+E.~Wang, J.~J. Davis, P.~Y.~K. Cheung, and G.~A. Constantinides, ``LUTNet: Rethinking inference in FPGA soft logic,'' in \emph{Proc. IEEE Int. Symp. Field-Programmable Custom Computing Machines (FCCM)}, 2019.
+
+\bibitem{umuroglu2020logicnets}
+Y.~Umuroglu, Y.~Akhauri, N.~J. Fraser, and M.~Blott, ``LogicNets: Co-designed neural networks and circuits for extreme-throughput applications,'' in \emph{Proc. Int. Conf. Field-Programmable Logic and Applications (FPL)}, 2020.
+
+\bibitem{umuroglu2017finn}
+Y.~Umuroglu, N.~J. Fraser, G.~Gambardella, M.~Blott, P.~Leong, M.~Jahre, and K.~Vissers, ``FINN: A framework for fast, scalable binarized neural network inference,'' in \emph{Proc. ACM/SIGDA Int. Symp. Field-Programmable Gate Arrays (FPGA)}, 2017.
+
+\bibitem{wormald2026}
+S.~Wormald, G.~Kravatsky, D.~Woodard, and D.~Forte, ``Resource utilization of differentiable logic gate networks deployed on FPGAs,'' arXiv:2605.04109, 2026.
+
+\bibitem{fieldhouse2026}
+S.~Fieldhouse and K.-T. Tang, ``Silicon aware neural networks,'' arXiv:2604.19334, 2026.
+
+\bibitem{najm1994}
+F.~N. Najm, ``A survey of power estimation techniques in VLSI circuits,'' \emph{IEEE Trans. VLSI Syst.}, vol.~2, no.~4, pp.~446--455, 1994.
+
+\bibitem{jacobson2026diffpower}
+I.~Jacobson, Z.~Zhao, R.~Mehrotra, G.~Zhou, V.~Rashingkar, and Y.~Chen, ``DiffPower: GPU-accelerated differentiable switching power analysis and optimization,'' arXiv:2608.03778, 2026.
+
+\bibitem{eliezer2022}
+N.~Spingarn Eliezer, R.~Banner, E.~Hoffer, H.~Ben-Yaakov, and T.~Michaeli, ``Energy awareness in low precision neural networks,'' arXiv:2202.02783, 2022.
+
+\bibitem{pedregosa2011sklearn}
+F.~Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol.~12, pp.~2825--2830, 2011.
+\end{thebibliography}
+
+\end{document}

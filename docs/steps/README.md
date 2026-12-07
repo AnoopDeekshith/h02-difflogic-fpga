@@ -57,6 +57,7 @@ A completed learning note does not imply hardware deployment or energy reduction
 | 5.4 | [Compare model energy with Radiant](5.4-compare-model-energy-with-radiant.md) — seed-1 λ 0.3: −2.45% logic dynamic energy (≈125 pJ per streamed inference) at 1.1 pt; total not established; verified + proposal check |
 | 6.5 | [Run on the iCEBreaker](6.5-run-on-the-icebreaker.md) — 450/450 replies bit-exact on the real board (class + all scores); independently verified |
 | 7.1 | [Maintain project and learning notes](7.1-maintain-project-notes.md) |
+| 7.5 | [Prepare the final report](7.5-prepare-the-final-report.md) — 7-page IEEE paper, 6 figures, 5 tables; independently proofread and fact-checked |
 
 ## Older documents
 

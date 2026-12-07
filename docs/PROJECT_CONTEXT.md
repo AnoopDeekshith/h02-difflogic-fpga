@@ -696,6 +696,15 @@ switch, and train the network itself to switch less while staying accurate.
   Vivado (per-net SAIF activity, Artix-7, separate device experiment) is the
   leading option; Radiant remains usable only as a labelled per-domain vendor
   estimate. Icarus (EPEL `iverilog` 13.0) is not yet installed. 4.14 stays on hold.
+- **Final report (Dec 7, step 7.5, independently fact-checked):** 7-page
+  IEEE two-column paper `docs/report/h02_final_report.pdf` (LaTeX source
+  alongside; compile with `tectonic`). Figures from
+  `scripts/make_report_figures.py`; step 4.5 training histories and gate
+  histograms copied to `docs/results/report-training-history.json`. New
+  observation: λ 0.3 roughly doubles constant gates (≈80 → 158/168 per model).
+  Finished Dec 7, after the Dec 4 deadline (late work accepted through Dec 8,
+  10% per day).
+  See [walkthrough](steps/7.5-prepare-the-final-report.md).
 - **Next research decision:** assess the proposed energy pilot before more
   weaker-lambda tuning. Do not promote lambda 0.3 as a robust default,
   cherry-pick seed 3 or relabel failed accuracy decisions. Step 4.6's own
