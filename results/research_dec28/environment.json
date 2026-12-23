@@ -1,0 +1,184 @@
+{
+  "mnist-s0-download-attempt01": {
+    "timestamp": "2026-12-23T08:16:21.886725+00:00",
+    "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "logical_cpus": 10,
+    "torch": "2.15.0",
+    "cuda_available": false,
+    "cuda_devices": 0,
+    "mps_available": false,
+    "gpu_memory_bytes": null,
+    "memory_note": "CPU run; GPU memory N/A. Host RAM query may be unavailable.",
+    "packages": {
+      "torch": "2.15.0",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "pytest": "9.2.0"
+    },
+    "deterministic_algorithms": true,
+    "threads": 1,
+    "tools": [
+      {
+        "command": [
+          "yosys",
+          "-V"
+        ],
+        "returncode": 0,
+        "stdout": "Yosys 0.63 (git sha1 70a11c6bf0e8dd669f56c7da3587f78b405138e2, clang++ 17.0.0 -fPIC -O3)",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "nextpnr-ice40",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version )"
+      },
+      {
+        "command": [
+          "iverilog",
+          "-V"
+        ],
+        "returncode": 0,
+        "stdout": "Icarus Verilog version 13.0 (stable) (v13_0)\n\nCopyright (c) 2000-2026 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Preprocessor version 13.0 (stable) (v13_0)\n\nCopyright (c) 1999-2026 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Parser/Elaborator version 13.0 (stable) (v13_0)\n\nCopyright (c) 1998-2026 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\n FLAGS DLL vvp.tgt\nvvp.tgt: Icarus Verilog VVP Code Generator 13.0 (stable) (v13_0)\n\nCopyright (c) 2001-2026 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "icepack",
+          "-h"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Usage: icepack [options] [input-file [output-file]]\n\n    -u\n        unpack mode (implied when called as 'iceunpack')\n\n    -v\n        verbose (repeat to increase verbosity)\n\n    -s\n        disable final deep-sleep SPI flash command after bitstream is loaded\n\n    -b\n        write cram bitmap as netpbm file\n\n    -f\n        write cram bitmap (fill tiles) as netpbm file\n\n    -c\n        write cram bitmap (checkerboard) as netpbm file\n        repeat to flip the selection of tiles\n\n    -r\n        write bram data, not cram, to the netpbm file\n\n    -B0, -B1, -B2, -B3\n        only include the specified bank in the netpbm file\n\n    -n\n        skip initializing BRAM"
+      }
+    ],
+    "host_memory": {
+      "command": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "sysctl: sysctl fmt -1 1024 1: Operation not permitted"
+    },
+    "git_commit": "9b23d070af1350b57a9a13eacaf1adc668b50e30",
+    "git_status": {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "returncode": 0,
+      "stdout": "M docs/presentation/H02_final_presentation.pptx\n?? configs/\n?? dlgn/mnist_baseline.py\n?? docs/DLGN_Research_Execution_Plan_Dec28.md\n?? \"docs/Final Project Rubric.pdf\"\n?? \"docs/ece183_293_project_template (1).ipynb\"\n?? docs/plans/independent-study-plan.pdf\n?? docs/plans/independent-study-plan.tex\n?? results/\n?? scripts/run_mnist_baseline.py\n?? tests/test_mnist_baseline.py",
+      "stderr": ""
+    },
+    "pip_freeze": {
+      "command": [
+        "/Users/anoopdeekshithr/h02-difflogic-fpga/.venv/bin/python",
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "returncode": 0,
+      "stdout": "click==8.5.0\ncloudpickle==3.1.2\nfilelock==4.2.4\nfsspec==2026.9.0\niniconfig==2.3.1\nJinja2==3.1.6\njoblib==1.6.0\nlxml==6.2.1\nMarkupSafe==3.0.4\nmpmath==1.3.0\nnarwhals==2.28.0\nnetworkx==3.7\nnumpy==2.5.4\npackaging==26.3\npillow==13.0.0\nplatformdirs==4.14.0\npluggy==1.7.0\nPygments==2.21.0\npytest==9.2.0\npython-pptx==1.0.2\nscikit-learn==1.9.1\nscipy==1.18.1\nsetuptools==84.2.1\nsympy==1.14.0\nsystemc==3.0.2.1\nthreadpoolctl==3.7.0\ntorch==2.15.0\ntyping_extensions==4.16.0\nverilator==5.48.0\nwasmtime==47.0.1\nxlsxwriter==3.3.5\nyowasp-runtime==1.96\nyowasp-yosys==0.70.0.0.post1259",
+      "stderr": "WARNING: The directory '/Users/anoopdeekshithr/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag."
+    }
+  },
+  "mnist-s0-download-attempt02": {
+    "timestamp": "2026-12-23T18:31:58.640044+00:00",
+    "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "logical_cpus": 10,
+    "torch": "2.15.0",
+    "cuda_available": false,
+    "cuda_devices": 0,
+    "mps_available": true,
+    "gpu_memory_bytes": null,
+    "memory_note": "CPU run; GPU memory N/A. Host RAM query may be unavailable.",
+    "packages": {
+      "torch": "2.15.0",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "pytest": "9.2.0"
+    },
+    "deterministic_algorithms": true,
+    "threads": 1,
+    "tools": [
+      {
+        "command": [
+          "yosys",
+          "-V"
+        ],
+        "returncode": 0,
+        "stdout": "Yosys 0.63 (git sha1 70a11c6bf0e8dd669f56c7da3587f78b405138e2, clang++ 17.0.0 -fPIC -O3)",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "nextpnr-ice40",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version )"
+      },
+      {
+        "command": [
+          "iverilog",
+          "-V"
+        ],
+        "returncode": 0,
+        "stdout": "Icarus Verilog version 13.0 (stable) (v13_0)\n\nCopyright (c) 2000-2026 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Preprocessor version 13.0 (stable) (v13_0)\n\nCopyright (c) 1999-2026 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Parser/Elaborator version 13.0 (stable) (v13_0)\n\nCopyright (c) 1998-2026 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\n FLAGS DLL vvp.tgt\nvvp.tgt: Icarus Verilog VVP Code Generator 13.0 (stable) (v13_0)\n\nCopyright (c) 2001-2026 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "icepack",
+          "-h"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Usage: icepack [options] [input-file [output-file]]\n\n    -u\n        unpack mode (implied when called as 'iceunpack')\n\n    -v\n        verbose (repeat to increase verbosity)\n\n    -s\n        disable final deep-sleep SPI flash command after bitstream is loaded\n\n    -b\n        write cram bitmap as netpbm file\n\n    -f\n        write cram bitmap (fill tiles) as netpbm file\n\n    -c\n        write cram bitmap (checkerboard) as netpbm file\n        repeat to flip the selection of tiles\n\n    -r\n        write bram data, not cram, to the netpbm file\n\n    -B0, -B1, -B2, -B3\n        only include the specified bank in the netpbm file\n\n    -n\n        skip initializing BRAM"
+      }
+    ],
+    "host_memory": {
+      "command": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "returncode": 0,
+      "stdout": "17179869184",
+      "stderr": ""
+    },
+    "git_commit": "9b23d070af1350b57a9a13eacaf1adc668b50e30",
+    "git_status": {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "returncode": 0,
+      "stdout": "M docs/presentation/H02_final_presentation.pptx\n?? configs/\n?? dlgn/mnist_baseline.py\n?? docs/DLGN_Research_Execution_Plan_Dec28.md\n?? \"docs/Final Project Rubric.pdf\"\n?? \"docs/ece183_293_project_template (1).ipynb\"\n?? docs/plans/independent-study-plan.pdf\n?? docs/plans/independent-study-plan.tex\n?? results/\n?? scripts/run_mnist_baseline.py\n?? tests/test_mnist_baseline.py",
+      "stderr": ""
+    },
+    "pip_freeze": {
+      "command": [
+        "/Users/anoopdeekshithr/h02-difflogic-fpga/.venv/bin/python",
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "returncode": 0,
+      "stdout": "click==8.5.0\ncloudpickle==3.1.2\nfilelock==4.2.4\nfsspec==2026.9.0\niniconfig==2.3.1\nJinja2==3.1.6\njoblib==1.6.0\nlxml==6.2.1\nMarkupSafe==3.0.4\nmpmath==1.3.0\nnarwhals==2.28.0\nnetworkx==3.7\nnumpy==2.5.4\npackaging==26.3\npillow==13.0.0\nplatformdirs==4.14.0\npluggy==1.7.0\nPygments==2.21.0\npytest==9.2.0\npython-pptx==1.0.2\nscikit-learn==1.9.1\nscipy==1.18.1\nsetuptools==84.2.1\nsympy==1.14.0\nsystemc==3.0.2.1\nthreadpoolctl==3.7.0\ntorch==2.15.0\ntyping_extensions==4.16.0\nverilator==5.48.0\nwasmtime==47.0.1\nxlsxwriter==3.3.5\nyowasp-runtime==1.96\nyowasp-yosys==0.70.0.0.post1259",
+      "stderr": ""
+    }
+  }
+}

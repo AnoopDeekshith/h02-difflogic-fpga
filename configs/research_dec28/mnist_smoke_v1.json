@@ -1,0 +1,22 @@
+{
+  "protocol_id": "dec28-mnist-baseline-v1",
+  "run_role": "smoke",
+  "dataset": "MNIST-official-training-only",
+  "encoding": "uint8-ge128-row-major-784",
+  "validation_n": 10000,
+  "split_seed": 0,
+  "width": 8000,
+  "depth": 6,
+  "tau": 10.0,
+  "method": "unregularized",
+  "lambda": 0.0,
+  "epochs": 1,
+  "batch_size": 100,
+  "eval_batch_size": 256,
+  "learning_rate": 0.01,
+  "seed": 0,
+  "threads": 1,
+  "device": "cpu",
+  "checkpoint_rule": "final epoch; no early stopping or test selection",
+  "status": "one-epoch mechanism/runtime smoke only; not a baseline"
+}

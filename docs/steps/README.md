@@ -1,5 +1,11 @@
 # Project learning notes
 
+Current continuation: [Dec28 Step 1.1 — MNIST baseline](dec28-1.1-mnist-baseline.md).
+This belongs to the [December execution plan](../DLGN_Research_Execution_Plan_Dec28.md),
+whose numbering is separate from the historical Digits steps below. MNIST
+implementation is verified; actual baseline experiments remain blocked on data
+download. No new accuracy or energy result is implied.
+
 Start at step 1.1 and follow the previous/next links, or jump to a topic below.
 These notes explain completed work and the current partially completed implementation
 step; the [project checklist](../PROJECT_CHECKLIST.md) records exact status.

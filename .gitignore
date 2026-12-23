@@ -9,3 +9,7 @@ docs/papers/
 
 # Office lock files
 ~$*
+
+# Temporary writers for the tracked December research ledger
+results/research_dec28/*.lock
+results/research_dec28/*.tmp

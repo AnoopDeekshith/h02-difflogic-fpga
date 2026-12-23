@@ -1,5 +1,18 @@
 # H02 Project Checklist
 
+## December research continuation (separate numbering)
+
+The [Dec28 execution plan](DLGN_Research_Execution_Plan_Dec28.md) supersedes the
+historical execution order for new research. The old completed Digits 1.1 below
+is preserved; **Dec28 1.1** is the new MNIST baseline.
+
+| Step | Status | Evidence and next action |
+|---|---|---|
+| Dec28 1.1 | **BLOCKED / implementation verified** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): train-only loading, factored relaxation, deterministic runner, exact hard scores and boundary-aware activity tested. Downloads fail DNS inside and outside sandbox. No real MNIST baseline yet; official test locked. Resume at real-data smoke, configuration freeze and baseline. |
+| Dec28 1.2–5.5 | Not started | Outside this task; do not treat historical step IDs as new-plan completion. |
+
+Historical checklist follows unchanged except for this current-status preface.
+
 Saved from Anoop's supplied checklist on November 13, 2026. Initially a snapshot;
 items 2.5–2.7 were subsequently updated after tool, UART and constraint checks.
 Completed-step explanations start at [the learning index](steps/README.md).

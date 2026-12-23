@@ -1,7 +1,32 @@
 # H02 Project Context
 
 Background for anyone (or any AI assistant) working in this repo.
-Last updated: Nov 19, 2026.
+Last updated: Dec 23, 2026 (December research continuation below).
+
+## Current execution plan — December 28 freeze
+
+The [December execution plan](DLGN_Research_Execution_Plan_Dec28.md) now governs
+new research. Its numbering is separate from the historical checklist below.
+Only **Dec28 Step 1.1 (MNIST)** is authorized in the current task; software and
+hardware results target a December 28, 2026 Pacific freeze.
+
+**Dec 23 status: BLOCKED for real-data experiments; implementation verified.**
+The train-only MNIST loader and separate baseline runner pass synthetic
+correctness checks and independent review. Both recorded downloads failed DNS
+resolution, including the approved outside-sandbox retry. No genuine MNIST
+accuracy, switching, pilot, checkpoint, charts or baseline are available. The
+official test files have not been downloaded or opened. Proposed configuration:
+6×8,000 gates, tau 10, 784 binary inputs, Adam 0.01, batch 100, 60 epochs,
+fixed stratified 50k/10k training/validation, discovery seed 0. Real-data pilot
+and configuration freeze remain pending; this is not a published reproduction.
+
+The sandbox exposes CPU only; the approved host check reports 16 GiB RAM and
+MPS available, CUDA unavailable. MPS training is untested; the runner uses CPU.
+Historical runs, the course report, and unrelated uncommitted user files are
+preserved. Next: restore dataset access, run the real-data smoke test, freeze
+the feasible protocol, then train and independently verify the baseline. Do
+not advance to Dec28 Step 1.2 yet. See the [walkthrough](steps/dec28-1.1-mnist-baseline.md)
+and [step ledger](../results/research_dec28/step_log.md).
 
 ## Who and why
 

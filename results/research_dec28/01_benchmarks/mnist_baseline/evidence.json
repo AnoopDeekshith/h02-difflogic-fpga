@@ -1,0 +1,173 @@
+{
+  "step": "dec28:1.1",
+  "status": "BLOCKED",
+  "base_git_commit": "9b23d070af1350b57a9a13eacaf1adc668b50e30",
+  "current_source_hashes": {
+    "scripts/run_mnist_baseline.py": "fac20f97214d074f25ed86e49158d4719e3f0c8498d85a60d9c4a3d23d29973a",
+    "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+    "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+    "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+    "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+    "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+    "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+    "scripts/summarize_mnist_baseline.py": "c75702c07a9e859d74f62ebd5917ed6f7026f21605ca8fc3217dda8e289ca271",
+    "tests/test_mnist_baseline.py": "89790fa794e262942124dc2cf0900d2a4b173b94ea7a0e433e095799b4eada9e"
+  },
+  "recorded_attempts": {
+    "mnist-s0-download-attempt01": {
+      "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-download-attempt01",
+      "status": {
+        "status": "blocked",
+        "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+        "updated": "2026-12-23T08:16:23.759520+00:00"
+      },
+      "source_hashes": {
+        "scripts/run_mnist_baseline.py": "1a62794c00889fd41966f0548e6bb5ed0c367e80ec50143f5def455145a31c6d",
+        "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+      },
+      "artifacts_sha256": {
+        "registry_row.json": "164a4c0d062a9914ef2072c480ccf8b933beba3db6e4b0fd34d8a861b0ab60ed",
+        "provenance.json": "74990eaef5ef7e7327fbe3f52d8a79202bf09ed72bd796ce55fe0b96a6353a5b",
+        "config.json": "05d4b4e8d686f5b9bac670cb4e1e1d29c8ea71262005d2bb17b80539303fea6e",
+        "error.log": "ab54f8720b49b158dcc60ae7db4e6e82e58f5e3bc5b47ada7b863b455b185c72",
+        "status.json": "5830f7cd96f64b58e7cb398934cf38ea17a087fcb9abdc3a71326bd2296b395d",
+        "environment.json": "011eb43159bbd74f3da4c34bebafa0880eb0f9bd82a6a1cc8d18435957be9e58",
+        "sources/dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "sources/dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "sources/dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "sources/dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+        "sources/dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "sources/dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "sources/scripts/run_mnist_baseline.py": "1a62794c00889fd41966f0548e6bb5ed0c367e80ec50143f5def455145a31c6d"
+      }
+    },
+    "mnist-s0-download-attempt02": {
+      "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-download-attempt02",
+      "status": {
+        "status": "blocked",
+        "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+        "updated": "2026-12-23T18:31:59.342481+00:00"
+      },
+      "source_hashes": {
+        "scripts/run_mnist_baseline.py": "1a62794c00889fd41966f0548e6bb5ed0c367e80ec50143f5def455145a31c6d",
+        "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+      },
+      "artifacts_sha256": {
+        "registry_row.json": "1070410070bc604edb6740f6f8bb6c5b37dcf1899d0248b1a5380d0a2c0cd179",
+        "provenance.json": "cca2ed1df84003c4bcf80e8b00b2f8c68988e7a63b5f35ff472438b29a07e17b",
+        "config.json": "05d4b4e8d686f5b9bac670cb4e1e1d29c8ea71262005d2bb17b80539303fea6e",
+        "error.log": "ab54f8720b49b158dcc60ae7db4e6e82e58f5e3bc5b47ada7b863b455b185c72",
+        "status.json": "149093f6dd59050d8df4b20fa5463d55c30595d5cd9b2c735dd1114e83e50a81",
+        "environment.json": "e74e7b561dd3ac5dd8ea590b07be9cf0dca2b47d2ab24c1820b121a742ce60f1",
+        "sources/dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "sources/dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "sources/dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "sources/dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+        "sources/dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "sources/dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "sources/scripts/run_mnist_baseline.py": "1a62794c00889fd41966f0548e6bb5ed0c367e80ec50143f5def455145a31c6d"
+      }
+    }
+  },
+  "verification_logs": {
+    "prechange-pytest.log": {
+      "sha256": "04880a755d7e3656764164638d004113285c638b0b534a6906ac42f10568107f",
+      "output": "........................................................................ [ 21%]\n........................................................................ [ 42%]\n........................................................................ [ 63%]\n........................................................................ [ 84%]\n......................................................                   [100%]\n342 passed in 21.84s\n"
+    },
+    "mnist-tests-first.log": {
+      "sha256": "180b0db9421626ac9300bdd31e30d1c277cc0ba0f86d33f02bd276b508320785",
+      "output": "..........                                                               [100%]\n10 passed in 2.93s\n"
+    },
+    "postchange-pytest.log": {
+      "sha256": "2aa1fcf292d0b42ca7278ee51675dad37a7abd3ff0cbe8d0678681ce307463e9",
+      "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 61%]\n........................................................................ [ 81%]\n................................................................         [100%]\n352 passed in 16.41s\n"
+    },
+    "mnist-tests-final.log": {
+      "sha256": "316fbdb0692f8aae47fd7c99e300b34a932a9dbcaf1fa504df766a9418febcd0",
+      "output": "..........                                                               [100%]\n10 passed in 3.05s\n"
+    },
+    "final-pytest.log": {
+      "sha256": "6f101075dc957e00916aab094ac602b28344b016b66d56e2f1ed347b42c5f156",
+      "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 61%]\n........................................................................ [ 81%]\n................................................................         [100%]\n352 passed in 18.60s\n"
+    },
+    "mnist-tests-after-review.log": {
+      "sha256": "98cab658c922d67bedb1c345b2e2909f898c97a7bfd22ec3698155ad75a56442",
+      "output": "...........                                                              [100%]\n11 passed in 2.52s\n"
+    },
+    "postreview-pytest.log": {
+      "sha256": "b5fc85f730e2013204e90ed05ef463dea50150af8cdcb66d57f18f4080bbbf1c",
+      "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 61%]\n........................................................................ [ 81%]\n.................................................................        [100%]\n353 passed in 16.83s\n"
+    },
+    "mnist-tests-final-review.log": {
+      "sha256": "f23a4773912917a7bb5f8ca947a3557a9a8cea7a0d43304e3d9ac2d322b51fef",
+      "output": "...........                                                              [100%]\n11 passed in 1.74s\n"
+    },
+    "accepted-pytest.log": {
+      "sha256": "1e94f338b65a51414dedbf2458af9abe99e6f8e3baae65682ee2db6972c6c5d3",
+      "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 61%]\n........................................................................ [ 81%]\n.................................................................        [100%]\n353 passed in 15.74s\n"
+    },
+    "accepted-mnist-tests.log": {
+      "sha256": "d83a1cae73cabc700360fee84aa3f61936594f67573c486f5c8b30ac1e943571",
+      "output": "...........                                                              [100%]\n11 passed in 1.77s\n"
+    }
+  },
+  "historical_preservation": {
+    "model_sha256": "e41fff60d1d77688291053b507b874c7c98e18120089d8b9a0096f83c3f45c96",
+    "matches_tracked_step28": true,
+    "files_checked": 1064,
+    "changed_files": [],
+    "note": "Historical inventory captured during setup, rechecked after implementation; no historical experiment was rerun."
+  },
+  "synthetic_timing": {
+    "run_id": "synthetic-runtime-probe01",
+    "step_id": "dec28:1.1",
+    "status": "complete",
+    "dataset": "SYNTHETIC_NOT_MNIST",
+    "architecture_id": "d6-w8000-tau10",
+    "input_bits": 784,
+    "num_gates": 48000,
+    "method": "unregularized",
+    "seed": 0,
+    "batch_size": 100,
+    "learning_rate": 0.01,
+    "optimizer": "Adam",
+    "git_commit": "9b23d070af1350b57a9a13eacaf1adc668b50e30",
+    "device": "cpu",
+    "runtime_s": 0.4020454157143831,
+    "artifact_path": "results/research_dec28/01_benchmarks/mnist_baseline/evidence.json",
+    "error_or_notes": "12 synthetic updates; model seed0 but global random inputs unseeded; first CE2.3140594959259033 lastCE2.3039331436157227; not real-data timing, no evaluation. Source was uncommitted addition; timestamps not recorded.",
+    "command": ".venv/bin/python -c 'import time,torch; from dlgn.mnist_baseline import BaselineDLGN; torch.set_num_threads(1); m=BaselineDLGN(784,8000,6,10,10); o=torch.optim.Adam(m.parameters(),lr=0.01); x=torch.randint(2,(100,784)).float(); y=torch.arange(100)%10; t=time.perf_counter(); losses=[]; [(o.zero_grad(),(loss:=torch.nn.functional.cross_entropy(m(x),y)).backward(),o.step(),losses.append(loss.item())) for _ in range(12)]; print({\"steps\":12,\"seconds\":time.perf_counter()-t,\"first_loss\":losses[0],\"last_loss\":losses[-1]})'"
+  },
+  "network_diagnostics": {
+    "s3": "curl -I --connect-timeout 15 https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz",
+    "canonical_fallback": "curl -I --connect-timeout 15 http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz",
+    "result": "Both sandbox and approved outside retries: curl exit6 could not resolve host; no response obtained",
+    "root_cause": "Unresolved beyond observed DNS errors"
+  },
+  "real_mnist_metrics": null,
+  "official_test_accessed": false,
+  "usage_display": "Not accessible; no quota guessed",
+  "pre_reporting_fix_source_hashes": {
+    "scripts/run_mnist_baseline.py": "61819a9a9ab88f6ef405c327b040baa3812bbcc95d455e4eb9c6c7c0a7510868",
+    "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+    "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+    "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+    "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+    "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+    "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+  },
+  "independent_review": "docs/reviews/dec28-1.1-independent-review.md",
+  "corrected_blocking_findings": [
+    "Smoke-completed baseline misclassification; legacy header KeyError; static summary wording. Corrected and independently rechecked."
+  ]
+}
