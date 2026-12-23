@@ -210,8 +210,13 @@ def test_summary_never_promotes_smoke_or_legacy_runs_to_baseline(tmp_path):
         runner.registry_update(tmp_path/"run_registry.csv",dict(run_id=name,dataset="MNIST",status="complete",run_role=role,epochs=epochs))
     result=summary.generate(tmp_path)
     assert result["baseline_completed"] is False
+    assert result["status"] == "PARTIAL"
     assert result["completed_smoke_runs"]==["smoke"]
     assert "No completed MNIST baseline" in (tmp_path/"comparison_summary.md").read_text()
+    runner.registry_update(tmp_path/"run_registry.csv",dict(run_id="baseline",dataset="MNIST",status="running",run_role="baseline",epochs=60))
+    result=summary.generate(tmp_path)
+    assert result["status"] == "RUNNING" and result["baseline_completed"] is False
+    assert result["running_runs"] == ["baseline"]
     runner.registry_update(tmp_path/"run_registry.csv",dict(run_id="baseline",dataset="MNIST",status="complete",run_role="baseline",epochs=60))
     result=summary.generate(tmp_path)
     assert result["baseline_completed"] is True

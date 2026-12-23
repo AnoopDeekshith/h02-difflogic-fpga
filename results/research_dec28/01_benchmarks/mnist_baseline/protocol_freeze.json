@@ -1,0 +1,112 @@
+{
+  "frozen_at_utc": "2026-12-23T22:37:24.896937+00:00",
+  "protocol_id": "dec28-mnist-baseline-v1",
+  "config_path": "configs/research_dec28/mnist_baseline_v1.json",
+  "config_sha256": "3b526b42f0abed256444e2b70053b5bc2731261b0739a28dd18b4896b4592db4",
+  "config": {
+    "protocol_id": "dec28-mnist-baseline-v1",
+    "run_role": "baseline",
+    "dataset": "MNIST-official-training-only",
+    "encoding": "uint8-ge128-row-major-784",
+    "validation_n": 10000,
+    "split_seed": 0,
+    "width": 8000,
+    "depth": 6,
+    "tau": 10.0,
+    "method": "unregularized",
+    "lambda": 0.0,
+    "epochs": 60,
+    "batch_size": 100,
+    "eval_batch_size": 256,
+    "learning_rate": 0.01,
+    "seed": 0,
+    "threads": 1,
+    "device": "cpu",
+    "checkpoint_rule": "final epoch; no early stopping or test selection",
+    "status": "frozen after verified real-data one-epoch smoke; fixed 60-epoch discovery budget"
+  },
+  "pilot_run_id": "mnist-s0-realpilot01",
+  "pilot_manifest_sha256": "873673bd63f451b587fc47f576420cac141bdcf9245269e3ffa1798979e684ce",
+  "pilot_metrics": {
+    "eval_n": 10000,
+    "soft_correct": 8924,
+    "correct": 8852,
+    "soft_accuracy_pct": 89.24,
+    "hard_accuracy_pct": 88.52,
+    "validation_loss": 0.3674517689704895,
+    "num_gates": 48000,
+    "hard_total_toggles": 128532134,
+    "opportunities": 479952000,
+    "hard_toggle_rate": 0.26780205937260393,
+    "toggles_per_pair": 12854.498849884989,
+    "per_layer_toggles": [
+      15240035,
+      17163873,
+      19917237,
+      22936529,
+      25846576,
+      27427884
+    ],
+    "image_pairs": 9999,
+    "scores_match": true,
+    "classes_match": true,
+    "test_evaluated": false,
+    "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74"
+  },
+  "pilot_epoch_seconds": 33.95859325025231,
+  "predicted_60_epoch_seconds": 2037.5155950151384,
+  "dataset": {
+    "resources": {
+      "train-images-idx3-ubyte.gz": {
+        "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz",
+        "md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+        "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609"
+      },
+      "train-labels-idx1-ubyte.gz": {
+        "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-labels-idx1-ubyte.gz",
+        "md5": "d53e105ee54ea40749a09fcbcd1e9432",
+        "sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+      }
+    },
+    "official_test_accessed": false,
+    "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+    "train_n": 50000,
+    "validation_n": 10000,
+    "split_seed": 0,
+    "stratified": true,
+    "train_identity": "2a2a5881e599816880efb4c2ba8e7f2b20b8111e98af8888f706b3d1a0447ed1",
+    "validation_identity": "31ba4a6bb2a0545fb49cc5da5a2b8ebd553fb6695db2082cb11eef4731abb345",
+    "train_class_counts": [
+      4936,
+      5618,
+      4965,
+      5109,
+      4868,
+      4518,
+      4932,
+      5221,
+      4876,
+      4957
+    ],
+    "validation_class_counts": [
+      987,
+      1124,
+      993,
+      1022,
+      974,
+      903,
+      986,
+      1044,
+      975,
+      992
+    ],
+    "encoding": "uint8-ge128-row-major-784",
+    "encoded_inputs_identity": "4a9de953c8bfc0e9013ed000cbdad0a8835df6ea06576eb46a68b0779883a3a2",
+    "labels_identity": "8b2c9f50acbf9705ac3aec4735a477fa211bda62ccbb1f9df374ad1233be4870"
+  },
+  "git_commit": "c3d0f732b245b1c86af564ece5fdb3fc2c02da3f",
+  "decision": "Retain proposed architecture, encoding, split, optimizer and budget; CPU runtime feasible. Independent initial pilot review found no immediate blocker. This freeze precedes baseline training; no official-test selection.",
+  "planned_baseline_run_id": "mnist-s0-baseline01",
+  "checkpoint_rule": "final epoch; no early stopping or test selection",
+  "scope": "Step 1.1 discovery only; no penalty, hardware, energy, novelty or multi-seed robustness claim"
+}

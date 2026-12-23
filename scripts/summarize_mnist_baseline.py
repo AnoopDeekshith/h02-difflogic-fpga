@@ -14,9 +14,12 @@ def generate(folder):
     completed = [r for r in mnist if r["status"] == "complete"
                  and r.get("run_role") == "baseline" and r.get("epochs") == "60"]
     smokes = [r for r in mnist if r["status"] == "complete" and r.get("run_role") == "smoke"]
-    summary = dict(step="dec28:1.1", status="PARTIAL" if completed else "BLOCKED",
+    running = [r for r in mnist if r["status"] == "running"]
+    status = "RUNNING" if running else "PARTIAL" if completed or smokes else "BLOCKED"
+    summary = dict(step="dec28:1.1", status=status,
                    baseline_completed=bool(completed), official_test_evaluated=False,
                    completed_smoke_runs=[r["run_id"] for r in smokes],
+                   running_runs=[r["run_id"] for r in running],
                    mnist_runs=mnist, other_diagnostics=[r for r in rows if r not in mnist])
     target = folder / "01_benchmarks/mnist_baseline/summary.json"
     target.parent.mkdir(parents=True, exist_ok=True)

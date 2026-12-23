@@ -24,3 +24,14 @@
 - Decision and next step: Step remains blocked. Restore network access or obtain verified official training IDX gzip files, run a real-data smoke pilot under a fresh run ID, inspect runtime and validation behavior, then freeze config and train the discovery baseline. Do not advance to Step 1.2 before the Step 1.1 gate is met. Deadline for experimental freeze: Dec 28 Pacific.
 
 Initial direct acquisitions and the synthetic timing probe are also retained in the [generated registry summary](comparison_summary.md), with unrecorded timestamps left blank. Canonical-source connectivity (`yann.lecun.com`) failed DNS both inside and outside the sandbox too. No further acquisition retries were hidden. Training/validation charts are unavailable because no genuine epoch ran.
+
+## Step 1.1 continuation — real-data pilot and frozen baseline (Dec 23)
+
+- Status: **IN PROGRESS**. The earlier blocked record above remains intact as the history of the initial attempts. A genuine one-epoch smoke later completed under fresh run ID `mnist-s0-realpilot01`; independent review passed. Step 1.1 is not yet verified complete.
+- Data/provenance: official training IDX gzip files were later downloaded by the user after a terminal SSL issuer error; expected checksums match. The earlier DNS attempts' underlying cause remains uncertain. Only the official training pool was used; official test files remain untouched.
+- Pilot outcome: on the fixed 10,000-image validation order, soft accuracy 89.24%, hard accuracy 88.52%, and 33.9586 seconds per epoch. Independent streamed oracle matched all 10,000 hard score rows and classes, including 35 ties resolved to the lowest class index. Checkpoint, manifest, 14 artifact hashes and seven source hashes matched the review record.
+- Activity proxy: 128,532,134 hard logical toggles over 479,952,000 adjacent-pair opportunities = 0.2678020594 per gate per pair. This is zero-delay logical activity, not mapped switching, physical power or energy.
+- Frozen protocol: `dec28-mnist-baseline-v1`, 6×8,000, τ=10, binary uint8 ≥128 row-major inputs, stratified 50k/10k official-training split seed 0, model seed 0, Adam 0.01, batch 100, 60 epochs, one CPU thread, λ=0, final epoch selected without test access. Freeze is documented in `01_benchmarks/mnist_baseline/protocol_freeze.json`.
+- Current run: fresh `mnist-s0-baseline01` is running under the frozen config. No final baseline metrics are accepted yet. Do not use pilot values as the 60-epoch baseline or advance to Step 1.2.
+- Evidence/review: [pilot review](../../docs/reviews/dec28-1.1-realdata-review.md), [walkthrough](../../docs/steps/dec28-1.1-mnist-baseline.md), and [benchmark context](01_benchmarks/mnist_baseline/benchmark_context.md).
+- Bounded interpretation: pilot correctness is software score/class agreement, not RTL equivalence. Toggle count is an activity proxy only. No new power/energy evidence or novelty claim is established.

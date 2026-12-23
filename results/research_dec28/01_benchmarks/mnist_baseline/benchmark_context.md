@@ -1,5 +1,23 @@
 # Verified benchmark context — Step 1.1 only
 
+## Local pilot status (Dec 23, 2026)
+
+The protocol freeze followed the independently reviewed one-epoch real-data
+pilot [`mnist-s0-realpilot01`](../../../../runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-realpilot01/metrics.json).
+It scored 89.24% soft / 88.52% hard on 10,000 validation images; epoch time
+was 33.9586 s. An independent streamed NumPy oracle matched all integer scores
+and classes, including 35 ties. On the fixed validation order, hard logical
+activity was 128,532,134 toggles over 479,952,000 opportunities (0.2678020594
+per gate per adjacent pair). This count is a zero-delay proxy, not power or
+energy. Details and review scope: [independent pilot review](../../../../docs/reviews/dec28-1.1-realdata-review.md).
+
+The unchanged frozen protocol is in [`protocol_freeze.json`](protocol_freeze.json).
+The fresh 60-epoch run `mnist-s0-baseline01` is ongoing and has no accepted
+final metrics. Do not present pilot values as the baseline result or call Step
+1.1 complete. Historical acquisition failures remain documented in the
+[step log](../../step_log.md); the initial DNS cause is uncertain. Later user
+download/checksum events are described in the [walkthrough](../../../../docs/steps/dec28-1.1-mnist-baseline.md).
+
 Primary sources accessed December 23, 2026:
 
 - [Petersen et al., Deep Differentiable Logic Gate Networks (2022)](https://arxiv.org/html/2210.08277): Table 4 reports small-model MNIST accuracy 97.69%, averaged over ten runs; Table 6 gives six layers of 8,000 gates and tau 10; Appendix A describes Adam 0.01, batch 100 and up to 200 epochs. Table 8 reports 97.69% ± 0.11% for the small model.

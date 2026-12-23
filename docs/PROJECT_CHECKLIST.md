@@ -8,7 +8,7 @@ is preserved; **Dec28 1.1** is the new MNIST baseline.
 
 | Step | Status | Evidence and next action |
 |---|---|---|
-| Dec28 1.1 | **BLOCKED / implementation verified** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): train-only loading, factored relaxation, deterministic runner, exact hard scores and boundary-aware activity tested. Downloads fail DNS inside and outside sandbox. No real MNIST baseline yet; official test locked. Resume at real-data smoke, configuration freeze and baseline. |
+| Dec28 1.1 | **IN PROGRESS / pilot independently reviewed** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): genuine one-epoch pilot passed exact NumPy score/class review (89.24% soft, 88.52% hard); protocol frozen. Fresh 60-epoch baseline `mnist-s0-baseline01` is running. Final result and independent step acceptance remain pending; official test locked. |
 | Dec28 1.2–5.5 | Not started | Outside this task; do not treat historical step IDs as new-plan completion. |
 
 Historical checklist follows unchanged except for this current-status preface.

@@ -1,0 +1,289 @@
+{
+  "step": "dec28:1.1",
+  "recorded_at_utc": "2026-12-23T22:45:46.655116+00:00",
+  "status": "PILOT_VERIFIED_BASELINE_RUNNING",
+  "base_git_commit": "c3d0f732b245b1c86af564ece5fdb3fc2c02da3f",
+  "initial_setup_evidence": "evidence.json (dated blocked setup record; preserved)",
+  "current_source_hashes": {
+    "scripts/run_mnist_baseline.py": "fac20f97214d074f25ed86e49158d4719e3f0c8498d85a60d9c4a3d23d29973a",
+    "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+    "scripts/report_mnist_baseline.py": "5d6b53a99eea888293fe73fc6e85db2154c78154a797e42cc81784db9c09d86f",
+    "scripts/summarize_mnist_baseline.py": "48a26effff5fbb5b8f2c890e9733d5b132925e0b733a6c0089514b0f7c88ee9d",
+    "tests/test_mnist_baseline.py": "ac7831c4c042b06e4fe787b331b01a79eb03ae8970b0d1adc5952201cfb5edf6",
+    "configs/research_dec28/mnist_baseline_v1.json": "3b526b42f0abed256444e2b70053b5bc2731261b0739a28dd18b4896b4592db4"
+  },
+  "protocol_freeze_sha256": "46f87206f6ca8a7cddb4df228b1aaec2ec1733edbd87b8258ba28a435974679d",
+  "runs": {
+    "mnist-s0-realpilot01": {
+      "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-realpilot01",
+      "status": {
+        "status": "complete",
+        "updated": "2026-12-23T22:36:13.586103+00:00",
+        "manifest_sha256": "873673bd63f451b587fc47f576420cac141bdcf9245269e3ffa1798979e684ce"
+      },
+      "provenance": {
+        "sources": {
+          "scripts/run_mnist_baseline.py": "fac20f97214d074f25ed86e49158d4719e3f0c8498d85a60d9c4a3d23d29973a",
+          "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+          "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+          "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+          "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+          "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+          "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+        },
+        "command": [
+          "scripts/run_mnist_baseline.py",
+          "--config",
+          "configs/research_dec28/mnist_smoke_v1.json",
+          "--run-id",
+          "mnist-s0-realpilot01",
+          "--data-root",
+          "runs/research_dec28/data/mnist"
+        ],
+        "created": "2026-12-23T22:35:35.605426+00:00"
+      },
+      "registry_row": {
+        "run_id": "mnist-s0-realpilot01",
+        "step_id": "dec28:1.1",
+        "status": "complete",
+        "dataset": "MNIST",
+        "run_role": "smoke",
+        "architecture_id": "d6-w8000-tau10.0",
+        "input_bits": 784,
+        "num_gates": 48000,
+        "method": "unregularized",
+        "lambda": 0,
+        "seed": 0,
+        "epochs": 1,
+        "batch_size": 100,
+        "learning_rate": 0.01,
+        "optimizer": "Adam",
+        "config_path": "configs/research_dec28/mnist_smoke_v1.json",
+        "device": "cpu",
+        "start_time": "2026-12-23T22:35:35.600914+00:00",
+        "eval_partition": "validation",
+        "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-realpilot01",
+        "error_or_notes": "Final fixed-budget checkpoint; official test locked",
+        "git_commit": "c3d0f732b245b1c86af564ece5fdb3fc2c02da3f",
+        "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+        "init_hash": "106a29f58bca019cf6c716db1a8771702a283f344918c71891d836e6429dc073",
+        "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
+        "eval_n": 10000,
+        "correct": 8852,
+        "soft_accuracy_pct": 89.24,
+        "hard_accuracy_pct": 88.52,
+        "hard_total_toggles": 128532134,
+        "hard_toggle_rate": 0.26780205937260393,
+        "toggles_per_pair": 12854.498849884989,
+        "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+        "runtime_s": 37.915097624994814,
+        "end_time": "2026-12-23T22:36:13.586069+00:00"
+      },
+      "result_scope": "Completed pilot only",
+      "metrics": {
+        "eval_n": 10000,
+        "soft_correct": 8924,
+        "correct": 8852,
+        "soft_accuracy_pct": 89.24,
+        "hard_accuracy_pct": 88.52,
+        "validation_loss": 0.3674517689704895,
+        "num_gates": 48000,
+        "hard_total_toggles": 128532134,
+        "opportunities": 479952000,
+        "hard_toggle_rate": 0.26780205937260393,
+        "toggles_per_pair": 12854.498849884989,
+        "per_layer_toggles": [
+          15240035,
+          17163873,
+          19917237,
+          22936529,
+          25846576,
+          27427884
+        ],
+        "image_pairs": 9999,
+        "scores_match": true,
+        "classes_match": true,
+        "test_evaluated": false,
+        "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74"
+      },
+      "manifest_sha256": "873673bd63f451b587fc47f576420cac141bdcf9245269e3ffa1798979e684ce",
+      "manifest": {
+        "files": {
+          "metrics.json": "159d8e46ea31792df1ce15a3c9fb2fa8c78c91a92b054e90e7e6caacdd25cdcb",
+          "model.json": "6c89b1327bd956bcb1a5918040123bd630f73a41dfc642fa3db60ce201fbe71d",
+          "validation_scores.npy": "515dd1d2fe30e7cf415f68377e74ecedfb71387cef6ded686ccad939023f2802",
+          "provenance.json": "16dc2fe5751cbc4a9941ff064520032810586054d212091bb3722c6b3a46b436",
+          "split_indices.npz": "d58df69acdb21613db02fea3f74a4ba464808940e06e2573a68c0c3459f61d1e",
+          "validation_classes.npy": "034437b966dd802347888fcf9c820ac8ff981392de8d1d4c0310e438a3e2df49",
+          "config.json": "63dffacb2ab9631bac9531532b6234808497620ffab31ab4164b34f60e713ec2",
+          "history.json": "daa860a2424d46da55f755ec813ffcf2c9f74585c19fe6d3aa5827183a36e726",
+          "x_validation_bits.npy": "a366e56c0b49b99f9ce3a68ea38aadcd67d0191532f14d281de9f97cdd25326f",
+          "y_validation.npy": "91418382ccb5f29ddf6faf27a67b586466a6a08e83916d9906860519993e3879",
+          "checkpoint.pt": "dbafad405c267ea9685b7ecf8c2accec8cf0a74cbc9400a61a5fac1fc2e3a6c5",
+          "checkpoint_manifest.json": "ac733b029b1cccbe0ab1ad9fbe4ec0e79411921d37c3a41338c609c739dc98b8",
+          "environment.json": "6c142fb36e1d7cbbd57e6642fcf14230558761e035334f735dcb03ef73fb3be7",
+          "dataset.json": "b547891ce7ceaf970ab3115d15d80578b8a204bc5dbce531d206ad5a1b702a12"
+        },
+        "sources": {
+          "scripts/run_mnist_baseline.py": "fac20f97214d074f25ed86e49158d4719e3f0c8498d85a60d9c4a3d23d29973a",
+          "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+          "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+          "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+          "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+          "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+          "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+        }
+      }
+    },
+    "mnist-s0-baseline01": {
+      "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01",
+      "status": {
+        "status": "running",
+        "updated": "2026-12-23T22:37:26.271588+00:00"
+      },
+      "provenance": {
+        "sources": {
+          "scripts/run_mnist_baseline.py": "fac20f97214d074f25ed86e49158d4719e3f0c8498d85a60d9c4a3d23d29973a",
+          "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+          "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+          "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+          "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+          "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+          "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+        },
+        "command": [
+          "scripts/run_mnist_baseline.py",
+          "--config",
+          "configs/research_dec28/mnist_baseline_v1.json",
+          "--run-id",
+          "mnist-s0-baseline01",
+          "--data-root",
+          "runs/research_dec28/data/mnist"
+        ],
+        "created": "2026-12-23T22:37:26.270341+00:00"
+      },
+      "registry_row": {
+        "run_id": "mnist-s0-baseline01",
+        "step_id": "dec28:1.1",
+        "status": "running",
+        "dataset": "MNIST",
+        "run_role": "baseline",
+        "architecture_id": "d6-w8000-tau10.0",
+        "input_bits": 784,
+        "num_gates": 48000,
+        "method": "unregularized",
+        "lambda": 0,
+        "seed": 0,
+        "epochs": 60,
+        "batch_size": 100,
+        "learning_rate": 0.01,
+        "optimizer": "Adam",
+        "config_path": "configs/research_dec28/mnist_baseline_v1.json",
+        "device": "cpu",
+        "start_time": "2026-12-23T22:37:26.266705+00:00",
+        "eval_partition": "validation",
+        "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01",
+        "error_or_notes": "Discovery; completed 14/60 epochs; official test locked",
+        "git_commit": "c3d0f732b245b1c86af564ece5fdb3fc2c02da3f",
+        "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+        "init_hash": "106a29f58bca019cf6c716db1a8771702a283f344918c71891d836e6429dc073",
+        "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
+        "eval_n": 10000,
+        "correct": 9610,
+        "soft_accuracy_pct": 96.66,
+        "hard_accuracy_pct": 96.1,
+        "hard_total_toggles": 147406115,
+        "hard_toggle_rate": 0.3071267855952262,
+        "toggles_per_pair": 14742.085708570858,
+        "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+        "runtime_s": 499.2034422084689
+      },
+      "result_scope": "Running; final metrics not accepted"
+    }
+  },
+  "full_regression": {
+    "command": ".venv/bin/python -m pytest tests -q",
+    "path": "runs/research_dec28/audit/realdata-pytest.log",
+    "sha256": "aadf2a7d428f0e2eb77c13db2aa1d663c0eb2cd5d494da0c953b532dde50e11d",
+    "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 61%]\n........................................................................ [ 81%]\n.................................................................        [100%]\n353 passed in 49.68s\n",
+    "note": "Concurrent with CPU baseline; no controlled timing comparison with prior tests."
+  },
+  "summary_debug": {
+    "reproduction": "A registry containing only one complete MNIST smoke row, role smoke, epochs1, passed to old and corrected generate().",
+    "expected": "PARTIAL; smoke completes data acquisition but is not a baseline.",
+    "actual_before": "BLOCKED",
+    "actual_after": "PARTIAL",
+    "root_cause": "Old summary treated every absence of a completed 60-epoch baseline as BLOCKED, ignoring running runs and completed smokes.",
+    "fix": "Explicit RUNNING for active MNIST rows, PARTIAL for completed smoke/baseline, otherwise BLOCKED; baseline completion still requires role baseline and60epochs.",
+    "verification": "Regression test covers smoke-only PARTIAL, active baseline RUNNING and complete60epoch baseline. Focused11passed4.34s; full353passed49.68s.",
+    "prevention": "Keep operational state separate from baseline completion and independent scientific acceptance."
+  },
+  "acquisition_continuation": [
+    {
+      "path": "runs/research_dec28/audit/mnist-continuation-20261223T223235757307Z.json",
+      "sha256": "e16ba87af008649d0faafe67747a83e700c889f86ae31f55bb870ee166709c6a",
+      "record": {
+        "recorded_at_utc": "2026-12-23T22:32:35.757307+00:00",
+        "step": "dec28:1.1",
+        "status": "blocked",
+        "expected": "Download and verify the two official MNIST training archives, then run the real-data smoke pilot.",
+        "actual": "Training directory is empty. Download failed inside and outside the sandbox with URLError caused by socket.gaierror errno 8.",
+        "reproduction_command": ".venv/bin/python -c 'from dlgn.mnist_baseline import load_training; x, y, _ = load_training(\"runs/research_dec28/data/mnist\", download=True); print(\"Images:\", x.shape, \"Labels:\", y.shape)'",
+        "outside_sandbox_dns": {
+          "ossci-datasets.s3.amazonaws.com": "[Errno 8] nodename nor servname provided, or not known",
+          "storage.googleapis.com": "[Errno 8] nodename nor servname provided, or not known",
+          "github.com": "[Errno 8] nodename nor servname provided, or not known"
+        },
+        "local_search": {
+          "project_runs_and_user_cache": "No matching training IDX or MNIST gzip/npz filenames found.",
+          "Downloads": "Operation not permitted inside and outside sandbox; contents could not be checked."
+        },
+        "root_cause": "Observed hostname resolution failure across three hosts; underlying network or runtime cause remains uncertain.",
+        "fix": "No fix applied. Obtain the two verified training archives through a working network or provide an existing local path.",
+        "verification": "Real-data loading and training remain unverified; no baseline or new accuracy/activity/energy result exists.",
+        "prevention": "Keep checksum verification and official-test lock; use a fresh pilot run ID after successful acquisition.",
+        "official_test_accessed": false,
+        "tracked_files_changed": false
+      }
+    },
+    {
+      "path": "runs/research_dec28/audit/python-certificates-20261223T223406112262Z.json",
+      "sha256": "78a601cc73522d78ac349fc691d2896e70a71968e9c7e92228c2bff4c21e2de2",
+      "record": {
+        "recorded_at_utc": "2026-12-23T22:34:06.112262+00:00",
+        "expected": "Verified HTTPS retrieval of the MNIST training archives.",
+        "user_actual": "urllib.error.URLError: [SSL: CERTIFICATE_VERIFY_FAILED] unable to get local issuer certificate",
+        "local_diagnosis_command": ".venv/bin/python -c \"import ssl; print(ssl.get_default_verify_paths())\"",
+        "local_diagnosis": "DefaultVerifyPaths.cafile and capath are None; certifi is not installed in the project venv. Base interpreter is /Library/Frameworks/Python.framework/Versions/3.13.",
+        "cause": "No default CA bundle configured for this Python installation; this explains the observed trust failure. Successful HTTPS after repair remains unverified.",
+        "repair_command": "/bin/sh \"/Applications/Python 3.13/Install Certificates.command\"",
+        "repair_result": "Approved outside-sandbox installer failed during pip certifi acquisition due to hostname resolution errno 8. It exited before replacing the CA path.",
+        "verification": "ssl.get_default_verify_paths().cafile remains None; certificate repair and dataset acquisition are blocked.",
+        "next_step": "Run the supplied installer from the user terminal with working network access, then retry the checksum-verifying training-only loader.",
+        "prevention": "Retain TLS certificate verification and archive checksum verification; do not disable certificate checks.",
+        "official_test_accessed": false
+      }
+    }
+  ],
+  "reporting_environment": {
+    "path": "runs/research_dec28/audit/realdata-reporting-environment.txt",
+    "sha256": "6ab8801080eb4d35d3657dd46b218d08fd563e855070eea5522d2dfdbc3deaaa",
+    "matplotlib": "3.11.2",
+    "acquisition_note": "App pip attempts failed (DNS inside sandbox; no matching distribution on approved outside retry). Offline uv attempt failed opening its cache inside sandbox, then panicked in system-configuration dynamic_store on approved outside retry. User subsequently installed matplotlib. No model training result substituted for these failures."
+  },
+  "historical_preservation": {
+    "files_checked": 1064,
+    "changed_files": [],
+    "model_sha256": "e41fff60d1d77688291053b507b874c7c98e18120089d8b9a0096f83c3f45c96"
+  },
+  "official_test_accessed": false,
+  "power_or_energy_evidence": null,
+  "novelty": "Unverified; no novelty claim.",
+  "independent_review": "docs/reviews/dec28-1.1-realdata-review.md",
+  "remaining": [
+    "Complete fixed60epoch baseline",
+    "Generate final report/plots",
+    "Independent final result and quality review",
+    "Commit accepted results; no push and no Step1.2"
+  ]
+}

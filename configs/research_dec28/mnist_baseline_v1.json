@@ -18,5 +18,5 @@
   "threads": 1,
   "device": "cpu",
   "checkpoint_rule": "final epoch; no early stopping or test selection",
-  "status": "proposed; real-data pilot pending"
+  "status": "frozen after verified real-data one-epoch smoke; fixed 60-epoch discovery budget"
 }
