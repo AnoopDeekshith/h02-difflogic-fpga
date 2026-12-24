@@ -76,3 +76,37 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
 - Activity proxy: 176,217,540 toggles / 479,952,000 opportunities (48,000 gates × 9,999 validation pairs) = 0.3671565906590659 toggles per gate per pair, or 17,623.516351635164 per pair. Layer counts: 26,298,191; 26,744,492; 27,588,960; 29,634,153; 31,749,770; 34,201,974. This is settled logical activity, not power/energy evidence.
 - Regression/reports: full suite **363 passed in 31.80 s**, `runs/research_dec28/audit/step12-realdata-final-pytest.log`. Outputs: `01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01/{history.csv,report.json,training_activity.png,training_activity.svg}`; evidence index `01_benchmarks/fashion_mnist_baseline/realdata_evidence.json`. See [walkthrough](../../docs/steps/dec28-1.2-fashion-mnist-baseline.md) and [independent review](../../docs/reviews/dec28-1.2-independent-review.md).
 - Bounded assessment: one-seed software validation and settled logical activity only. No official-test result, Fashion RTL equivalence, hardware mapping/power/energy, across-seed robustness or novelty evidence. Raw MNIST/Fashion metrics are descriptive across different samples/classes/splits; no intrinsic-difficulty or method-effect claim. Future comparisons require matched Fashion conditions and ordered workload.
+
+## Step 1.3 — CIFAR-10 third benchmark (Dec 23)
+- Date/time (Pacific): 2026-12-23.
+- Status: **DEFERRED** (decision by Anoop, Dec 23).
+- Research question: Can a CIFAR-10 DLGN baseline and penalty comparison be evaluated rigorously before the Dec 28 freeze?
+- Planned configuration / protocol revision: none frozen. No CIFAR-10 data downloaded, no architecture chosen, no run launched.
+- Actual commands or scripts and commit: N/A.
+- Dataset / architecture / seeds: N/A.
+- Controls and why the comparison is fair: N/A.
+- Run IDs / artifact paths: none.
+- Raw results table (include failures): none; no CIFAR-10 run exists.
+- Baseline comparison: N/A (not measured).
+- Comparison against other methods/datasets or literature: N/A.
+- Interpretation and limitations, in Anoop's working notes: Compute is CPU-only. MNIST and Fashion-MNIST Step 2 work alone is about 56 runs × ~33 min ≈ 31 CPU-hours. The plan lists the full CIFAR-10 sweep as the first item to cut under time pressure. No CIFAR-10 result or penalty comparison will be implied.
+- Verification checks passed / not passed: N/A.
+- Remaining uncertainty / errors: CIFAR-10 runtime and baseline accuracy on this machine are unknown.
+- Decision and next step: Defer. **Revisit note:** if CPU cores are idle after the MNIST/Fashion sweeps and confirmations are launched, run only a documented CIFAR-10 feasibility pilot (data acquisition, 1-epoch timing, baseline), labelled pilot-only. Otherwise report CIFAR-10 as omitted for compute/deadline reasons.
+
+## Step 2 — decisions recorded before implementation (Dec 23)
+- Scope order: Step 2 penalty implementation (Methods A/B/C) for MNIST and Fashion-MNIST first, then Step 1.4 Digits anchor.
+- Compute: up to ~5 concurrent single-thread CPU jobs, matching the frozen baselines' device/thread settings; per-job memory to be checked before launch. MPS is not used (would break the match with CPU controls).
+- Seed-0 discovery controls: reuse the verified `mnist-s0-baseline01` and `fashion-s0-baseline01` only after a check shows the penalty-capable runner at λ=0 reproduces the verified one-epoch pilot checkpoints bit for bit. If it does not, retrain fresh controls.
+
+## Steps 2.1–2.4 — penalty implementation, λ=0 equivalence and batch-1 launch (Dec 23)
+- Status: **IMPLEMENTATION COMPLETE / INDEPENDENTLY VERIFIED**; Step 2.5 discovery **RUNNING**.
+- Research question: Are the three penalties implemented exactly as Sections 2.2–2.4 define, and is λ=0 training identical to the verified controls?
+- Protocol: `dec28-penalty-v1`; all frozen baseline settings unchanged (6×8,000, τ=10, ≥128 784-bit inputs, 50k/10k split seed 0, Adam 0.01, batch 100, 60 epochs, 1 CPU thread). Grid 0.01/0.03/0.1/0.3; Method C schedule E=60: epochs 1–12 λ=0, 13–36 λ_max(e−12)/24, 37–60 λ_max. Plan frozen before launch: `results/research_dec28/02_penalty_sweeps/sweep_plan_v1.json`; configs `configs/research_dec28/penalty_v1/`.
+- Code: `dlgn/penalties.py`, `scripts/run_penalty_training.py` (derived from the Step 1.2 runner; training loop unchanged except the penalty term and no-grad diagnostics), `scripts/make_penalty_configs.py`, `scripts/check_penalty_equivalence.py`, `tests/test_penalties.py`.
+- Tests: 28 penalty tests (all plan cases for A/B/C, gradients, B=1 skip, λ=0 step identity, schedule endpoints). Full suite **391 passed in 33.02 s**.
+- λ=0 equivalence: one-epoch runs `mnist-s0-equiv-l0` and `fashion-s0-equiv-l0` reproduce the verified pilots bit for bit (all model and Adam tensors, RNG states, split, model.json, validation scores, epoch-1 metrics); each pilot's epoch 1 equals its baseline's epoch 1. Reports: `runs/research_dec28/02_penalty_sweeps/*-s0-equiv-l0/equivalence_check.json`. Seed-0 controls `mnist-s0-baseline01` / `fashion-s0-baseline01` are therefore reused (they ran under different runner source hashes; cite these reports when calling them matched).
+- Independent verification (Opus sub-agent, read-only): no blocking finding. Non-blocking: config without `seed` raises KeyError (cosmetic); after C runs finish, check epochs 1–12 equal the baseline's epochs 1–12 (extends equivalence); queue does not stop on failure; summariser must fill loss/reduction fields.
+- Batch 1 launched 19:16 Pacific: 24 seed-0 discovery runs + 8 seed 1–4 λ=0 controls, 5 concurrent. Epoch-1 sanity: λ applied, penalty nonzero, hard toggle rate falls with λ for Method A (0.263→0.152 for λ 0.01→0.3, epoch 1 only; not a result). Per-job peak memory ≈0.85 GB.
+- Runtime limitation: with 5 jobs an epoch takes ≈133–145 s versus ≈34 s alone (≈1.3× throughput gain only). Other host processes used ≈3 cores; memory-bandwidth contention is a hypothesis, not established. Estimated batch 1 ≈14 h.
+- Next: monitor exits/status; then Step 2.5 selection on validation; generate confirmatory candidate configs; Step 1.4 Digits anchor in parallel.

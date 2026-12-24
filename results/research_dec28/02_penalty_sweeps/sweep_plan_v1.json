@@ -1,0 +1,205 @@
+{
+  "protocol_id": "dec28-penalty-v1",
+  "grid": [
+    0.01,
+    0.03,
+    0.1,
+    0.3
+  ],
+  "methods": [
+    "batch_mean",
+    "direct",
+    "gradual_batch_mean"
+  ],
+  "discovery_seed": 0,
+  "confirmatory_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "seed0_controls": {
+    "mnist": "mnist-s0-baseline01",
+    "fashion": "fashion-s0-baseline01"
+  },
+  "seed0_control_reuse_condition": "equivalence runs must reproduce the verified one-epoch pilots bit for bit (model and optimizer state, scores, history); otherwise retrain controls",
+  "gradual_schedule": "E=60: epochs 1-12 lambda 0; 13-36 lambda_max*(e-12)/24; 37-60 lambda_max",
+  "selection_rule": "per dataset and method, on validation: lowest hard toggle rate with accuracy loss <= 1.0 pp vs the matched control; ties -> higher hard accuracy, then smaller lambda. If none qualifies the control stays the accepted reference.",
+  "conditional_extension": "if even lambda 0.01 exceeds 1 pp for a method, add 0.003 and 0.001 for that method/dataset (plan 2.5.2); 1.0 only as a labelled stress test",
+  "descriptive_thresholds_pp": [
+    0.5,
+    0.0
+  ],
+  "runs": [
+    {
+      "run_id": "mnist-s0-equiv-l0",
+      "role": "equivalence",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-equiv-l0.json"
+    },
+    {
+      "run_id": "mnist-s0-A-l0.01",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-A-l0.01.json"
+    },
+    {
+      "run_id": "mnist-s0-A-l0.03",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-A-l0.03.json"
+    },
+    {
+      "run_id": "mnist-s0-A-l0.1",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-A-l0.1.json"
+    },
+    {
+      "run_id": "mnist-s0-A-l0.3",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-A-l0.3.json"
+    },
+    {
+      "run_id": "mnist-s0-B-l0.01",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-B-l0.01.json"
+    },
+    {
+      "run_id": "mnist-s0-B-l0.03",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-B-l0.03.json"
+    },
+    {
+      "run_id": "mnist-s0-B-l0.1",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-B-l0.1.json"
+    },
+    {
+      "run_id": "mnist-s0-B-l0.3",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-B-l0.3.json"
+    },
+    {
+      "run_id": "mnist-s0-C-l0.01",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-C-l0.01.json"
+    },
+    {
+      "run_id": "mnist-s0-C-l0.03",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-C-l0.03.json"
+    },
+    {
+      "run_id": "mnist-s0-C-l0.1",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-C-l0.1.json"
+    },
+    {
+      "run_id": "mnist-s0-C-l0.3",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/mnist-s0-C-l0.3.json"
+    },
+    {
+      "run_id": "mnist-s1-ctrl-l0",
+      "role": "confirmatory-control",
+      "config": "configs/research_dec28/penalty_v1/mnist-s1-ctrl-l0.json"
+    },
+    {
+      "run_id": "mnist-s2-ctrl-l0",
+      "role": "confirmatory-control",
+      "config": "configs/research_dec28/penalty_v1/mnist-s2-ctrl-l0.json"
+    },
+    {
+      "run_id": "mnist-s3-ctrl-l0",
+      "role": "confirmatory-control",
+      "config": "configs/research_dec28/penalty_v1/mnist-s3-ctrl-l0.json"
+    },
+    {
+      "run_id": "mnist-s4-ctrl-l0",
+      "role": "confirmatory-control",
+      "config": "configs/research_dec28/penalty_v1/mnist-s4-ctrl-l0.json"
+    },
+    {
+      "run_id": "fashion-s0-equiv-l0",
+      "role": "equivalence",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-equiv-l0.json"
+    },
+    {
+      "run_id": "fashion-s0-A-l0.01",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-A-l0.01.json"
+    },
+    {
+      "run_id": "fashion-s0-A-l0.03",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-A-l0.03.json"
+    },
+    {
+      "run_id": "fashion-s0-A-l0.1",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-A-l0.1.json"
+    },
+    {
+      "run_id": "fashion-s0-A-l0.3",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-A-l0.3.json"
+    },
+    {
+      "run_id": "fashion-s0-B-l0.01",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-B-l0.01.json"
+    },
+    {
+      "run_id": "fashion-s0-B-l0.03",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-B-l0.03.json"
+    },
+    {
+      "run_id": "fashion-s0-B-l0.1",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-B-l0.1.json"
+    },
+    {
+      "run_id": "fashion-s0-B-l0.3",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-B-l0.3.json"
+    },
+    {
+      "run_id": "fashion-s0-C-l0.01",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-C-l0.01.json"
+    },
+    {
+      "run_id": "fashion-s0-C-l0.03",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-C-l0.03.json"
+    },
+    {
+      "run_id": "fashion-s0-C-l0.1",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-C-l0.1.json"
+    },
+    {
+      "run_id": "fashion-s0-C-l0.3",
+      "role": "discovery",
+      "config": "configs/research_dec28/penalty_v1/fashion-s0-C-l0.3.json"
+    },
+    {
+      "run_id": "fashion-s1-ctrl-l0",
+      "role": "confirmatory-control",
+      "config": "configs/research_dec28/penalty_v1/fashion-s1-ctrl-l0.json"
+    },
+    {
+      "run_id": "fashion-s2-ctrl-l0",
+      "role": "confirmatory-control",
+      "config": "configs/research_dec28/penalty_v1/fashion-s2-ctrl-l0.json"
+    },
+    {
+      "run_id": "fashion-s3-ctrl-l0",
+      "role": "confirmatory-control",
+      "config": "configs/research_dec28/penalty_v1/fashion-s3-ctrl-l0.json"
+    },
+    {
+      "run_id": "fashion-s4-ctrl-l0",
+      "role": "confirmatory-control",
+      "config": "configs/research_dec28/penalty_v1/fashion-s4-ctrl-l0.json"
+    }
+  ]
+}

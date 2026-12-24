@@ -69,3 +69,10 @@ dataset-specific splits. Future penalty comparisons need matched Fashion
 splits, target, architecture, clock and ordered inputs, with selection on
 validation data. See the [walkthrough](../../docs/steps/dec28-1.2-fashion-mnist-baseline.md)
 and [benchmark context](01_benchmarks/fashion_mnist_baseline/benchmark_context.md).
+
+## CIFAR-10 deferred (Dec 23)
+
+Step 1.3 is deferred by decision on Dec 23 because only CPU compute is
+available and the MNIST/Fashion-MNIST penalty work needs roughly 31 CPU-hours.
+No CIFAR-10 data, baseline or penalty comparison exists. A pilot-only run may
+be added later if cores are idle; otherwise CIFAR-10 is reported as omitted.
