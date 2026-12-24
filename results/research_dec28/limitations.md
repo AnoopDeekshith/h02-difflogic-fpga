@@ -48,25 +48,26 @@ explain the numeric gap.
 
 Step 1.1 is complete within this scope.
 
-## Step 1.2 — Fashion-MNIST setup boundary
+## Step 1.2 — Fashion-MNIST pilot boundary
 
-The Fashion loader, runner, and protocol guards have independent setup review,
-but both real archive acquisitions stopped at DNS resolution. The cause beyond
-DNS is unknown. The Fashion data directory is empty; no real pilot, frozen
-config, accuracy, hard-score agreement, transition count, or chart exists.
-Synthetic loader and training-resume checks do not establish Fashion results.
+The real-data pilot and protocol freeze are independently verified; the 60-epoch
+baseline is running and has no accepted final metrics yet. The two earlier DNS
+failures remain in the ledger; later terminal download succeeded with expected
+archive checksums. Pilot correctness does not replace final-run verification.
 
-- **Tested correctness:** synthetic IDX/checksum/dataset guards, configuration
-  and registry checks, and tiny interrupted-resume parity passed. No real
-  Fashion prediction has been checked against the NumPy reference.
-- **Measurement proxy:** no Fashion activity proxy was measured. Future settled
-  logical toggles will not by themselves demonstrate energy savings.
+- **Tested correctness:** independent NumPy evaluation matched all 10,000 pilot
+  hard score rows and classes, including 78 lowest-index ties. RTL equivalence
+  and the final baseline audit remain pending.
+- **Measurement proxy:** 156,015,893 settled logical toggles over 479,952,000
+  adjacent-pair opportunities (0.3250656169783645 per gate per pair) were
+  counted on the pilot validation order. This proxy does not establish energy
+  savings.
 - **Power/energy:** no Fashion RTL, hardware mapping, power estimate or
   electrical energy measurement exists.
 - **Novelty:** unverified; no claim is made.
 
-Once available, Fashion comparisons must use matched Fashion splits, target,
-architecture, clock and ordered input sequence, with settings selected on
-validation data. Cross-dataset accuracy or activity differences are descriptive
-because samples and labels differ. See the [walkthrough](../../docs/steps/dec28-1.2-fashion-mnist-baseline.md)
-and [debug review](../../docs/reviews/dec28-1.2-debug-review.md).
+Final baseline and future penalty comparisons must use matched Fashion splits,
+target, architecture, clock and ordered input sequence, with settings selected
+on validation data. Cross-dataset differences are descriptive. See the
+[walkthrough](../../docs/steps/dec28-1.2-fashion-mnist-baseline.md) and
+[benchmark context](01_benchmarks/fashion_mnist_baseline/benchmark_context.md).

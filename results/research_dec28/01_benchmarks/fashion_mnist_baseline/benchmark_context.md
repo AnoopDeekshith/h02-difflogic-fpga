@@ -21,15 +21,26 @@ Primary sources checked December 23, 2026:
   local protocol. No numerical Fashion-MNIST literature result is imported as
   a directly comparable local baseline.
 
-The proposed transfer keeps the verified MNIST model, threshold ≥128,
+The frozen transfer keeps the verified MNIST model, threshold ≥128,
 temperature, optimizer, batch size, seed handling and 60-epoch budget. Split
 policy is the same 50k/10k stratification with seed 0; actual indices and
 validation order belong to each dataset. Future Fashion penalty conditions
 must match their own Fashion control, not use MNIST as the control.
 
-Data access is currently blocked by DNS inside and outside the app sandbox.
-No Fashion pilot, configuration freeze, baseline accuracy, transition count
-or chart exists. The generated cross-dataset table leaves those metrics
-unavailable. Once trained, cross-dataset accuracy/activity differences will
-remain descriptive: samples and class definitions differ. No hardware
+The two initial DNS-blocked acquisition attempts remain in the registry as
+historical failures; their underlying cause is uncertain. The user later
+downloaded the official training archives in Terminal. Their expected MD5
+checks passed, and the recorded SHA-256 digests are in the frozen protocol
+record. The real-data smoke `fashion-s0-realpilot01` completed and was
+independently verified: 77.24% soft and 75.17% hard validation accuracy after
+one epoch; all 10,000 hard score rows and classes matched the independent
+NumPy oracle, including 78 lowest-index ties. Its logical toggle proxy was
+156,015,893 / 479,952,000 opportunities = 0.3250656169783645 per gate per
+pair. This is settled software activity only.
+
+The protocol was frozen unchanged after the pilot. `fashion-s0-baseline01` is
+currently running under the 60-epoch config; no final baseline metrics are
+available yet. Cross-dataset accuracy/activity differences remain descriptive
+because samples and class targets differ. Future penalty effects require
+matched Fashion conditions and the same ordered input sequence. No hardware
 mapping, power/energy reduction or novelty claim follows from this setup.

@@ -21,7 +21,7 @@
   {
     "dataset": "Fashion-MNIST",
     "run_id": null,
-    "status": "BLOCKED",
+    "status": "RUNNING",
     "split_id": null,
     "architecture_id": null,
     "seed": null,

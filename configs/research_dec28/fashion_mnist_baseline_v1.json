@@ -18,5 +18,5 @@
   "threads": 1,
   "device": "cpu",
   "checkpoint_rule": "final epoch; no early stopping or test selection",
-  "status": "proposed matched transfer; real-data pilot pending"
+  "status": "frozen after independently checked real-data smoke; unchanged matched-transfer 60-epoch discovery budget"
 }

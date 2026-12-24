@@ -5,7 +5,7 @@ Generated from `run_registry.csv` by `scripts/summarize_benchmark_baselines.py`.
 | Dataset | Run | Architecture | Soft val (%) | Hard val (%) | Toggles/gate/pair | Total toggles | Runtime (s) | Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | MNIST | mnist-s0-baseline01 | d6-w8000-tau10.0 | 97.12 | 97.03 | 0.31930744116078275 | 153252245 | 1953.5600550416857 | complete |
-| Fashion-MNIST | — | — | — | — | — | — | — | BLOCKED |
+| Fashion-MNIST | — | — | — | — | — | — | — | RUNNING |
 
 Missing metrics are unavailable, never zero. Completed smoke runs are excluded from baseline metrics.
 Baseline rows require explicit role=baseline and 60 epochs; completion does not imply independent acceptance.

@@ -9,7 +9,7 @@ is preserved; **Dec28 1.1** is the new MNIST baseline.
 | Step | Status | Evidence and next action |
 |---|---|---|
 | Dec28 1.1 | **COMPLETE / independently verified** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): seed-0 final epoch scores 97.12% soft / 97.03% hard on validation; all 10,000 hard scores/classes and activity independently checked. Official test locked. One seed only; no MNIST RTL, hardware power/energy or novelty evidence. |
-| Dec28 1.2 | **BLOCKED — setup verified; data acquisition pending** | [Fashion walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md), [independent setup review](reviews/dec28-1.2-independent-review.md), and [debug review](reviews/dec28-1.2-debug-review.md). Two downloads failed at DNS; no real pilot, frozen config or baseline metrics. |
+| Dec28 1.2 | **IN PROGRESS — pilot verified; baseline training** | [Fashion walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md): checksum-verified real-data pilot independently matched all 10,000 hard score rows/classes and lowest-index ties. Protocol frozen; `fashion-s0-baseline01` is running. No final baseline result yet. |
 | Dec28 1.3–5.5 | Not started | Step 1.2's real-data baseline and independent review are the next gate. |
 
 Historical checklist follows unchanged except for this current-status preface.

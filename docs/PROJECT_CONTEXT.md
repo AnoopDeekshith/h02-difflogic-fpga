@@ -20,8 +20,9 @@ logical activity is 153,252,245 toggles over 479,952,000 adjacent-pair
 opportunities (0.319307 per gate per pair). This is a software discovery
 baseline on one seed, not energy evidence. Official test data stayed locked;
 no MNIST RTL or hardware power/energy result exists. No novelty claim is made.
-Step 1.2 setup is independently reviewed, but real Fashion-MNIST data acquisition
-is blocked; no pilot or baseline has run. See the [Step 1.2 walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md),
+Step 1.2's real-data pilot is independently verified and the 60-epoch protocol
+is frozen; `fashion-s0-baseline01` is running, so Step 1.2 is not complete yet.
+See the [Step 1.2 walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md),
 [setup review](reviews/dec28-1.2-independent-review.md), [debug review](reviews/dec28-1.2-debug-review.md),
 and [step ledger](../results/research_dec28/step_log.md).
 
@@ -29,9 +30,11 @@ The sandbox exposes CPU only; the approved host check reports 16 GiB RAM and
 MPS available, CUDA unavailable. MPS training is untested; the runner uses CPU.
 Historical runs, the course report, and unrelated uncommitted user files are
 preserved. Step 1.1 is accepted for its bounded discovery-baseline scope.
-Step 1.2 setup is verified; the next gate is a user-terminal download of the
-verified training archives followed by a fresh-ID real-data pilot. Do not start
-Step 1.3 until Step 1.2's real-data baseline is independently accepted. See the
+Fashion training archives are checksum verified. The pilot reached 77.24% soft
+and 75.17% hard validation accuracy after one epoch; the 2.07-point gap is an
+early pilot observation, not a final-baseline failure. The frozen full baseline
+is now running. Do not start Step 1.3 until its final results are independently
+accepted. See the
 [Fashion walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md) and
 [step ledger](../results/research_dec28/step_log.md).
 

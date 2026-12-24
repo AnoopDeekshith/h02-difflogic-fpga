@@ -1,0 +1,2 @@
+epoch,train_loss,validation_loss,soft_accuracy_pct,hard_accuracy_pct,correct,soft_correct,eval_n,hard_toggle_rate,hard_total_toggles,toggles_per_pair,opportunities,image_pairs,num_gates,seconds
+1,1.2405159004330635,0.6358545127868652,77.24,75.17,7517,7724,10000,0.3250656169783645,156015893,15603.149614961496,479952000,9999,48000,33.76043029129505
