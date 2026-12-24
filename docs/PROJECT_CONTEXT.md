@@ -7,8 +7,8 @@ Last updated: Dec 23, 2026 (December research continuation below).
 
 The [December execution plan](DLGN_Research_Execution_Plan_Dec28.md) now governs
 new research. Its numbering is separate from the historical checklist below.
-Only **Dec28 Step 1.1 (MNIST)** is authorized in the current task; software and
-hardware results target a December 28, 2026 Pacific freeze.
+Dec28 Steps 1.1 and 1.2 are the current software-baseline continuation;
+software and hardware results target a December 28, 2026 Pacific freeze.
 
 **Dec 23 status: Dec28 Step 1.1 discovery baseline complete and independently
 verified.** Frozen seed-0 run `mnist-s0-baseline01` reached 97.12% soft and
@@ -20,15 +20,19 @@ logical activity is 153,252,245 toggles over 479,952,000 adjacent-pair
 opportunities (0.319307 per gate per pair). This is a software discovery
 baseline on one seed, not energy evidence. Official test data stayed locked;
 no MNIST RTL or hardware power/energy result exists. No novelty claim is made.
-Step 1.2 has not started. See the [final review](reviews/dec28-1.1-realdata-review.md),
-[walkthrough](steps/dec28-1.1-mnist-baseline.md) and [step ledger](../results/research_dec28/step_log.md).
+Step 1.2 setup is independently reviewed, but real Fashion-MNIST data acquisition
+is blocked; no pilot or baseline has run. See the [Step 1.2 walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md),
+[setup review](reviews/dec28-1.2-independent-review.md), [debug review](reviews/dec28-1.2-debug-review.md),
+and [step ledger](../results/research_dec28/step_log.md).
 
 The sandbox exposes CPU only; the approved host check reports 16 GiB RAM and
 MPS available, CUDA unavailable. MPS training is untested; the runner uses CPU.
 Historical runs, the course report, and unrelated uncommitted user files are
 preserved. Step 1.1 is accepted for its bounded discovery-baseline scope.
-Step 1.2 remains outside the current authorization and requires user review
-before starting. See the [walkthrough](steps/dec28-1.1-mnist-baseline.md) and
+Step 1.2 setup is verified; the next gate is a user-terminal download of the
+verified training archives followed by a fresh-ID real-data pilot. Do not start
+Step 1.3 until Step 1.2's real-data baseline is independently accepted. See the
+[Fashion walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md) and
 [step ledger](../results/research_dec28/step_log.md).
 
 ## Who and why

@@ -1,0 +1,268 @@
+{
+  "step": "dec28:1.2",
+  "status": "BLOCKED_DATA_ACQUISITION_SETUP_VERIFIED",
+  "recorded_at_utc": "2026-12-24T00:57:31.865631+00:00",
+  "base_git_commit": "df536c3f803a37f5e276b415eb22cd117f60f77d",
+  "current_source_hashes": {
+    "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+    "scripts/run_fashion_mnist_baseline.py": "6c3e0eca474ab3cfb4c6896bf107ea94920e241d43a641337fa279bfb9ee584c",
+    "scripts/report_fashion_mnist_baseline.py": "1d4a23fc55e369bf6a5ad416cdb6053f428d5376f3eb43e61f5c7223af88c772",
+    "scripts/summarize_benchmark_baselines.py": "6bbf052a1cc5a4cafb4b88a4a34646eb030ef506f066c60cb29aabe5a621fdd8",
+    "tests/test_fashion_mnist_baseline.py": "f60985270ea9ae305ab990b1c6064434b3988af9c44cc32042b602c49774e652",
+    "configs/research_dec28/fashion_mnist_smoke_v1.json": "389f8fd30178c474bce29dc02dadfe0378685eb26d7a178cad6d29c94dc9888f",
+    "configs/research_dec28/fashion_mnist_baseline_v1.json": "5480ac609173c49230a60c6218176a47bf772b654e5eaa4a6c7d95f993025581"
+  },
+  "proposed_protocol": {
+    "protocol_id": "dec28-fashion-mnist-baseline-v1",
+    "run_role": "baseline",
+    "dataset": "Fashion-MNIST-official-training-only",
+    "encoding": "uint8-ge128-row-major-784",
+    "validation_n": 10000,
+    "split_seed": 0,
+    "width": 8000,
+    "depth": 6,
+    "tau": 10.0,
+    "method": "unregularized",
+    "lambda": 0.0,
+    "epochs": 60,
+    "batch_size": 100,
+    "eval_batch_size": 256,
+    "learning_rate": 0.01,
+    "seed": 0,
+    "threads": 1,
+    "device": "cpu",
+    "checkpoint_rule": "final epoch; no early stopping or test selection",
+    "status": "proposed matched transfer; real-data pilot pending"
+  },
+  "configuration_frozen": false,
+  "recorded_attempts": {
+    "fashion-s0-download-attempt01": {
+      "artifact_path": "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-download-attempt01",
+      "status": {
+        "status": "blocked",
+        "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+        "updated": "2026-12-24T00:46:40.790695+00:00"
+      },
+      "registry_row": {
+        "run_id": "fashion-s0-download-attempt01",
+        "step_id": "dec28:1.2",
+        "status": "blocked",
+        "dataset": "Fashion-MNIST",
+        "run_role": "smoke",
+        "architecture_id": "d6-w8000-tau10.0",
+        "input_bits": 784,
+        "num_gates": 48000,
+        "method": "unregularized",
+        "lambda": 0,
+        "seed": 0,
+        "epochs": 1,
+        "batch_size": 100,
+        "learning_rate": 0.01,
+        "optimizer": "Adam",
+        "config_path": "configs/research_dec28/fashion_mnist_smoke_v1.json",
+        "device": "cpu",
+        "start_time": "2026-12-24T00:46:38.996553+00:00",
+        "eval_partition": "validation",
+        "artifact_path": "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-download-attempt01",
+        "error_or_notes": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+        "git_commit": "df536c3f803a37f5e276b415eb22cd117f60f77d",
+        "end_time": "2026-12-24T00:46:40.784568+00:00",
+        "runtime_s": 1.7818758338689804
+      },
+      "provenance": {
+        "sources": {
+          "scripts/run_fashion_mnist_baseline.py": "25a6069e8d4e305c76a8798769bded9f003b4efc79ce021accfec01fdd0f40dd",
+          "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+          "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+          "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+          "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+          "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+          "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+          "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+        },
+        "command": [
+          "scripts/run_fashion_mnist_baseline.py",
+          "--config",
+          "configs/research_dec28/fashion_mnist_smoke_v1.json",
+          "--run-id",
+          "fashion-s0-download-attempt01",
+          "--download"
+        ],
+        "created": "2026-12-24T00:46:39.001225+00:00"
+      },
+      "artifact_hashes": {
+        "registry_row.json": "84e266d390f4b286eaf8007e4b88629e1db261cda6c5ddf2435e164c42207d91",
+        "provenance.json": "4ca02f92aaa926d3ee011d081aba9215ee77b7a43cc02c48248c89f77d5f0af3",
+        "config.json": "389f8fd30178c474bce29dc02dadfe0378685eb26d7a178cad6d29c94dc9888f",
+        "error.log": "b4324721bc661c36334b2007d04857f2d362508320cabe4c4bad9606365fccb6",
+        "status.json": "3a9f0fdacfed92f42391674e6a37effbc3ea463b5d81976e4930fce7c46c8105",
+        "environment.json": "b7ed7c75b6732d0179e601a2813cb497f0fd4fc13c0ca607a88e14ed413236be",
+        "sources/dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "sources/dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+        "sources/dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "sources/dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "sources/dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+        "sources/dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "sources/dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "sources/scripts/run_fashion_mnist_baseline.py": "25a6069e8d4e305c76a8798769bded9f003b4efc79ce021accfec01fdd0f40dd"
+      }
+    },
+    "fashion-s0-download-attempt02": {
+      "artifact_path": "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-download-attempt02",
+      "status": {
+        "status": "blocked",
+        "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+        "updated": "2026-12-24T00:51:52.368532+00:00"
+      },
+      "registry_row": {
+        "run_id": "fashion-s0-download-attempt02",
+        "step_id": "dec28:1.2",
+        "status": "blocked",
+        "dataset": "Fashion-MNIST",
+        "run_role": "smoke",
+        "architecture_id": "d6-w8000-tau10.0",
+        "input_bits": 784,
+        "num_gates": 48000,
+        "method": "unregularized",
+        "lambda": 0,
+        "seed": 0,
+        "epochs": 1,
+        "batch_size": 100,
+        "learning_rate": 0.01,
+        "optimizer": "Adam",
+        "config_path": "configs/research_dec28/fashion_mnist_smoke_v1.json",
+        "device": "cpu",
+        "start_time": "2026-12-24T00:51:50.563577+00:00",
+        "eval_partition": "validation",
+        "artifact_path": "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-download-attempt02",
+        "error_or_notes": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+        "git_commit": "df536c3f803a37f5e276b415eb22cd117f60f77d",
+        "end_time": "2026-12-24T00:51:52.361586+00:00",
+        "runtime_s": 1.7887713331729174
+      },
+      "provenance": {
+        "sources": {
+          "scripts/run_fashion_mnist_baseline.py": "25a6069e8d4e305c76a8798769bded9f003b4efc79ce021accfec01fdd0f40dd",
+          "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+          "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+          "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+          "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+          "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+          "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+          "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+        },
+        "command": [
+          "scripts/run_fashion_mnist_baseline.py",
+          "--config",
+          "configs/research_dec28/fashion_mnist_smoke_v1.json",
+          "--run-id",
+          "fashion-s0-download-attempt02",
+          "--download"
+        ],
+        "created": "2026-12-24T00:51:50.570475+00:00"
+      },
+      "artifact_hashes": {
+        "registry_row.json": "277da7a4dc47f8e1dd77ac446e50acc5efee4f9799f3d1af0531d66b839c9ee4",
+        "provenance.json": "d529ec2584b8a0e32a9cb27b185e15350f08c01c87bd6f7bdc1e4150be842f56",
+        "config.json": "389f8fd30178c474bce29dc02dadfe0378685eb26d7a178cad6d29c94dc9888f",
+        "error.log": "b4324721bc661c36334b2007d04857f2d362508320cabe4c4bad9606365fccb6",
+        "status.json": "858d67bafca61cce60a70eaaeef7a8851667ddb402efe3fc9cd219ee9b031e7e",
+        "environment.json": "2fc8562405d8d862233bf1d7f127a5b31a5386e6c114c57bf2ce3dff414718c6",
+        "sources/dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "sources/dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+        "sources/dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "sources/dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "sources/dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+        "sources/dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "sources/dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "sources/scripts/run_fashion_mnist_baseline.py": "25a6069e8d4e305c76a8798769bded9f003b4efc79ce021accfec01fdd0f40dd"
+      }
+    }
+  },
+  "direct_download_probes": {
+    "count": 2,
+    "contexts": [
+      "sandbox",
+      "approved outside sandbox"
+    ],
+    "command": ".venv/bin/python -c 'from dlgn.fashion_mnist_baseline import load_training; x,y,m=load_training(\"runs/research_dec28/data/fashion_mnist\",download=True); print(x.shape,y.shape,m)'",
+    "outcome": "Both exited1 with URLError caused by socket.gaierror errno8 hostname resolution; exact probe timestamps were not recorded."
+  },
+  "root_cause": "Hostname resolution failed; underlying runtime/network cause remains unknown. No CA/TLS verification was disabled.",
+  "real_fashion_metrics": null,
+  "official_test_accessed": false,
+  "step11_recheck": {
+    "fresh_integrity_checks": 47,
+    "mismatches": [],
+    "hard_accuracy_pct": 97.03,
+    "current_step11_sources_unchanged": {
+      "scripts/run_mnist_baseline.py": true,
+      "dlgn/mnist_baseline.py": true,
+      "scripts/report_mnist_baseline.py": true,
+      "scripts/summarize_mnist_baseline.py": true,
+      "tests/test_mnist_baseline.py": true,
+      "configs/research_dec28/mnist_baseline_v1.json": true,
+      "requirements.txt": true
+    },
+    "independent_acceptance": "docs/reviews/dec28-1.1-realdata-review.md",
+    "fresh_full_suite": "353 passed in34.30s beforeStep1.2; entrylog above"
+  },
+  "checks": {
+    "step12-entry-pytest.log": {
+      "path": "runs/research_dec28/audit/step12-entry-pytest.log",
+      "sha256": "0cac53c74689878adc342cb5aea2a0fdb24a7e8a47044601d95baaa32328e13c",
+      "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 61%]\n........................................................................ [ 81%]\n.................................................................        [100%]\n353 passed in 34.30s\n"
+    },
+    "step12-focused-pytest.log": {
+      "path": "runs/research_dec28/audit/step12-focused-pytest.log",
+      "sha256": "30fc662e19ad299a9ffcf490f2cfc2ad837f8e2ec82d9e148b65a43664b97479",
+      "output": "......                                                                   [100%]\n6 passed in 4.26s\n"
+    },
+    "step12-focused-final-pytest.log": {
+      "path": "runs/research_dec28/audit/step12-focused-final-pytest.log",
+      "sha256": "11a59f08d9867a9f4e10c468f5956ff47cb3788e1b8a6bd0d529f5e84b71c77b",
+      "output": ".......                                                                  [100%]\n7 passed in 4.53s\n"
+    },
+    "step12-full-pytest.log": {
+      "path": "runs/research_dec28/audit/step12-full-pytest.log",
+      "sha256": "c85afce759764afc6b305292d4839e4ba5324a2a1b96e6c2428156c0dd8cd8da",
+      "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 60%]\n........................................................................ [ 80%]\n........................................................................ [100%]\n360 passed in 31.76s\n"
+    },
+    "step12-focused-after-review.log": {
+      "path": "runs/research_dec28/audit/step12-focused-after-review.log",
+      "sha256": "43de5a4333ef63dd82174ef10a3f30b5046fa031cf2f4bf26b419631478024b2",
+      "output": "..........                                                               [100%]\n10 passed in 4.38s\n"
+    },
+    "step12-budget-guard-before.json": {
+      "path": "runs/research_dec28/audit/step12-budget-guard-before.json",
+      "sha256": "1c4cfa1bef8fb10d32381f8ddeb8f834e8c51e80b54010959db10cc599f6459f",
+      "output": "{\n  \"expected\": \"baseline role requires exactly60epochs; smoke exactly1\",\n  \"actual\": \"validate_config accepted baseline role with epochs1\",\n  \"reproduction\": \"Load fashion_mnist_baseline_v1.json; set epochs=1; call scripts/run_fashion_mnist_baseline.py validate_config(c).\",\n  \"affected_real_runs\": \"None. Only blocked acquisition attempts exist; both use the smoke role.\"\n}\n"
+    },
+    "step12-full-after-review.log": {
+      "path": "runs/research_dec28/audit/step12-full-after-review.log",
+      "sha256": "dd03ab18594cb21694416f954879c84a27d780551539c7f3901cca75a293e8d9",
+      "output": "........................................................................ [ 19%]\n........................................................................ [ 39%]\n........................................................................ [ 59%]\n........................................................................ [ 79%]\n........................................................................ [ 99%]\n...                                                                      [100%]\n363 passed in 31.45s\n"
+    }
+  },
+  "independent_review": "docs/reviews/dec28-1.2-independent-review.md",
+  "research_direction": {
+    "tested_correctness": "Synthetic train-only IDX loading, checksum rejection, protocol/dataset guards, registry preservation, deterministic resume, and parity with the frozen MNIST training algorithm. Not real Fashion training.",
+    "activity_proxy": "No Fashion-MNIST logical activity measurement yet; any later gate transitions remain a proxy.",
+    "power_energy": "No Fashion-MNIST hardware or power/energy evidence.",
+    "novelty": "Unverified; this setup makes no novelty claim."
+  },
+  "next_action": "Obtain verified training archives from the user terminal, run a new-ID real one-epoch pilot, freeze configuration, then train and independently review seed0 baseline. Step1.2 is not complete.",
+  "corrected_review_findings": [
+    "Reproduced baseline role accepting1epoch beforefix. Runner/reportnowenforcebaseline60and smoke1; 3budgetguardcasescoverbothpaths.",
+    "NewFashionregistrywriterusesLF; normalizationpreservedeveryparsedfieldandrow."
+  ],
+  "synthetic_parity_scope": "A60epoch tiny synthetic fixture with an epoch1 interruption/resume matches the frozen MNIST runner exactly; 360Adamupdates. This tests shared training semantics, not Fashion-MNIST accuracy.",
+  "independent_verdict": "Setup verified after budget/report guard and CSV newline corrections; actual Fashion-MNIST Step1.2 remains incomplete.",
+  "cross_dataset_summary_hashes": {
+    "results/research_dec28/baseline_comparison.csv": "2e3a3b59524c9cbe46e3d075e4783cc00268b03f53c0288963da390e73408cce",
+    "results/research_dec28/baseline_comparison.md": "47e2d0ef8a656741e5ced20db176f6882bdb489840bab92896cea7ade792acba",
+    "results/research_dec28/baseline_comparison.json": "23fa26147d2112edb8ffab1b9548c0fa290f22f892fb7f0c7a780c5477314011"
+  },
+  "registry_rows_preserved": "All7 previous rows unchanged as parsed;2 blocked Fashion acquisition rows added; CSV now uses LF.",
+  "pending_external_dependency": "User-terminal Fashion-MNIST training download requested; no verified local Fashion files at this snapshot."
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "dataset": "MNIST",
+    "run_id": "mnist-s0-baseline01",
+    "status": "complete",
+    "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+    "architecture_id": "d6-w8000-tau10.0",
+    "seed": "0",
+    "epochs": "60",
+    "eval_n": "10000",
+    "soft_accuracy_pct": "97.12",
+    "hard_accuracy_pct": "97.03",
+    "hard_toggle_rate": "0.31930744116078275",
+    "hard_total_toggles": "153252245",
+    "toggles_per_pair": "15326.757175717572",
+    "num_gates": "48000",
+    "runtime_s": "1953.5600550416857",
+    "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+    "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01"
+  },
+  {
+    "dataset": "Fashion-MNIST",
+    "run_id": null,
+    "status": "BLOCKED",
+    "split_id": null,
+    "architecture_id": null,
+    "seed": null,
+    "epochs": null,
+    "eval_n": null,
+    "soft_accuracy_pct": null,
+    "hard_accuracy_pct": null,
+    "hard_toggle_rate": null,
+    "hard_total_toggles": null,
+    "toggles_per_pair": null,
+    "num_gates": null,
+    "runtime_s": null,
+    "eval_order_id": null,
+    "artifact_path": null
+  }
+]

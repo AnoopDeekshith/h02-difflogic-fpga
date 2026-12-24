@@ -1,11 +1,12 @@
 # Project learning notes
 
-Current continuation: [Dec28 Step 1.1 — MNIST baseline](dec28-1.1-mnist-baseline.md).
+Current continuation: [Dec28 Step 1.2 — Fashion-MNIST baseline setup](dec28-1.2-fashion-mnist-baseline.md), following the verified [Step 1.1 MNIST baseline](dec28-1.1-mnist-baseline.md).
 This belongs to the [December execution plan](../DLGN_Research_Execution_Plan_Dec28.md),
 whose numbering is separate from the historical Digits steps below. The
-60-epoch seed-0 discovery baseline is complete and independently verified.
-Official test data stayed locked; no RTL, hardware energy or novelty claim is
-implied. Step 1.2 has not started.
+MNIST Step 1.1 is complete and independently verified. Fashion Step 1.2 setup
+is reviewed, but data acquisition is blocked and no Fashion pilot or baseline
+exists. Official test data stayed locked; no RTL, hardware energy or novelty
+claim is implied. Step 1.3 has not started.
 
 Start at step 1.1 and follow the previous/next links, or jump to a topic below.
 These notes explain completed work and remaining limitations;
@@ -15,6 +16,11 @@ Each note covers why, what, how, a small example, evidence, code and limitations
 A completed learning note does not imply hardware deployment or energy reduction.
 
 ## Documented steps
+
+| Dec28 step | Walkthrough |
+|---|---|
+| 1.1 | [MNIST baseline](dec28-1.1-mnist-baseline.md) — verified software discovery baseline |
+| 1.2 | [Fashion-MNIST baseline setup](dec28-1.2-fashion-mnist-baseline.md) — setup verified; real data pending |
 
 | Step | Read this note |
 |---|---|

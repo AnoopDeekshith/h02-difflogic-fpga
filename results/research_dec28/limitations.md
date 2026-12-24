@@ -46,5 +46,27 @@ explain the numeric gap.
 - **Power and energy:** no MNIST RTL export, hardware fit, mapped power estimate, electrical measurement or energy evidence.
 - **Novelty:** switching-aware DLGN training novelty remains unverified.
 
-Step 1.1 is complete within this scope. Step 1.2 has not started and requires
-user review/authorization before work proceeds.
+Step 1.1 is complete within this scope.
+
+## Step 1.2 — Fashion-MNIST setup boundary
+
+The Fashion loader, runner, and protocol guards have independent setup review,
+but both real archive acquisitions stopped at DNS resolution. The cause beyond
+DNS is unknown. The Fashion data directory is empty; no real pilot, frozen
+config, accuracy, hard-score agreement, transition count, or chart exists.
+Synthetic loader and training-resume checks do not establish Fashion results.
+
+- **Tested correctness:** synthetic IDX/checksum/dataset guards, configuration
+  and registry checks, and tiny interrupted-resume parity passed. No real
+  Fashion prediction has been checked against the NumPy reference.
+- **Measurement proxy:** no Fashion activity proxy was measured. Future settled
+  logical toggles will not by themselves demonstrate energy savings.
+- **Power/energy:** no Fashion RTL, hardware mapping, power estimate or
+  electrical energy measurement exists.
+- **Novelty:** unverified; no claim is made.
+
+Once available, Fashion comparisons must use matched Fashion splits, target,
+architecture, clock and ordered input sequence, with settings selected on
+validation data. Cross-dataset accuracy or activity differences are descriptive
+because samples and labels differ. See the [walkthrough](../../docs/steps/dec28-1.2-fashion-mnist-baseline.md)
+and [debug review](../../docs/reviews/dec28-1.2-debug-review.md).
