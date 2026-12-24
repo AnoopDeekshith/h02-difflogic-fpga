@@ -10,26 +10,26 @@ new research. Its numbering is separate from the historical checklist below.
 Only **Dec28 Step 1.1 (MNIST)** is authorized in the current task; software and
 hardware results target a December 28, 2026 Pacific freeze.
 
-**Dec 23 status: real-data pilot complete; 60-epoch baseline running.** The
-train-only loader and runner passed independent review on a genuine one-epoch
-pilot. The pilot scored 89.24% soft and 88.52% hard on the 10,000-image
-validation split, with exact score/class agreement against the NumPy oracle.
-Its logical switching proxy was 128,532,134 toggles over 479,952,000
-opportunities (0.267802 per gate per adjacent pair), and the epoch took
-33.9586 seconds. These are pilot measurements only. The unchanged protocol is
-now frozen: 6×8,000 gates, tau 10, binary ≥128 inputs, stratified 50k/10k
-training/validation (split seed 0), model seed 0, Adam 0.01, batch 100,
-60 epochs, CPU. Fresh baseline `mnist-s0-baseline01` is running; no accepted
-final baseline result exists yet. The official test files remain untouched.
-See the [pilot review](reviews/dec28-1.1-realdata-review.md), [walkthrough](steps/dec28-1.1-mnist-baseline.md)
-and [step ledger](../results/research_dec28/step_log.md).
+**Dec 23 status: Dec28 Step 1.1 discovery baseline complete and independently
+verified.** Frozen seed-0 run `mnist-s0-baseline01` reached 97.12% soft and
+97.03% hard accuracy on the 10,000-image validation split after the prescribed
+60 epochs; the gap is 0.09 percentage points. The training run took
+1,953.56 seconds (32.56 minutes). The independent verifier matched all 10,000
+integer score rows and classes, including 10 lowest-index ties. Its settled
+logical activity is 153,252,245 toggles over 479,952,000 adjacent-pair
+opportunities (0.319307 per gate per pair). This is a software discovery
+baseline on one seed, not energy evidence. Official test data stayed locked;
+no MNIST RTL or hardware power/energy result exists. No novelty claim is made.
+Step 1.2 has not started. See the [final review](reviews/dec28-1.1-realdata-review.md),
+[walkthrough](steps/dec28-1.1-mnist-baseline.md) and [step ledger](../results/research_dec28/step_log.md).
 
 The sandbox exposes CPU only; the approved host check reports 16 GiB RAM and
 MPS available, CUDA unavailable. MPS training is untested; the runner uses CPU.
 Historical runs, the course report, and unrelated uncommitted user files are
-preserved. Next: independently verify the completed 60-epoch baseline. Do
-not advance to Dec28 Step 1.2 yet. See the [walkthrough](steps/dec28-1.1-mnist-baseline.md)
-and [step ledger](../results/research_dec28/step_log.md).
+preserved. Step 1.1 is accepted for its bounded discovery-baseline scope.
+Step 1.2 remains outside the current authorization and requires user review
+before starting. See the [walkthrough](steps/dec28-1.1-mnist-baseline.md) and
+[step ledger](../results/research_dec28/step_log.md).
 
 ## Who and why
 

@@ -2,14 +2,14 @@
 
 Current continuation: [Dec28 Step 1.1 — MNIST baseline](dec28-1.1-mnist-baseline.md).
 This belongs to the [December execution plan](../DLGN_Research_Execution_Plan_Dec28.md),
-whose numbering is separate from the historical Digits steps below. The real
-one-epoch MNIST pilot passed independent exact-score/class review and the
-protocol is frozen. The fresh 60-epoch baseline is running; no final result,
-energy evidence or completed step is implied.
+whose numbering is separate from the historical Digits steps below. The
+60-epoch seed-0 discovery baseline is complete and independently verified.
+Official test data stayed locked; no RTL, hardware energy or novelty claim is
+implied. Step 1.2 has not started.
 
 Start at step 1.1 and follow the previous/next links, or jump to a topic below.
-These notes explain completed work and the current partially completed implementation
-step; the [project checklist](../PROJECT_CHECKLIST.md) records exact status.
+These notes explain completed work and remaining limitations;
+the [project checklist](../PROJECT_CHECKLIST.md) records exact status.
 
 Each note covers why, what, how, a small example, evidence, code and limitations.
 A completed learning note does not imply hardware deployment or energy reduction.

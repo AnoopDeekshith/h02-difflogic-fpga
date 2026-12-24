@@ -1,14 +1,12 @@
 {
   "step": "dec28:1.1",
-  "status": "RUNNING",
-  "baseline_completed": false,
+  "status": "PARTIAL",
+  "baseline_completed": true,
   "official_test_evaluated": false,
   "completed_smoke_runs": [
     "mnist-s0-realpilot01"
   ],
-  "running_runs": [
-    "mnist-s0-baseline01"
-  ],
+  "running_runs": [],
   "mnist_runs": [
     {
       "run_id": "mnist-s0-download-attempt01",
@@ -228,7 +226,7 @@
     {
       "run_id": "mnist-s0-baseline01",
       "step_id": "dec28:1.1",
-      "status": "running",
+      "status": "complete",
       "dataset": "MNIST",
       "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
       "architecture_id": "d6-w8000-tau10.0",
@@ -249,23 +247,23 @@
       "git_commit": "c3d0f732b245b1c86af564ece5fdb3fc2c02da3f",
       "device": "cpu",
       "start_time": "2026-12-23T22:37:26.266705+00:00",
-      "end_time": "",
-      "runtime_s": "600.1280737500638",
+      "end_time": "2026-12-23T23:09:59.911874+00:00",
+      "runtime_s": "1953.5600550416857",
       "eval_partition": "validation",
       "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
       "eval_n": "10000",
-      "correct": "9642",
-      "soft_accuracy_pct": "96.84",
-      "hard_accuracy_pct": "96.41999999999999",
-      "hard_toggle_rate": "0.30960268110144346",
-      "hard_total_toggles": "148594426",
-      "toggles_per_pair": "14860.928692869287",
+      "correct": "9703",
+      "soft_accuracy_pct": "97.12",
+      "hard_accuracy_pct": "97.03",
+      "hard_toggle_rate": "0.31930744116078275",
+      "hard_total_toggles": "153252245",
+      "toggles_per_pair": "15326.757175717572",
       "baseline_run_id": "",
       "accuracy_loss_pp": "",
       "switching_reduction_pct": "",
       "within_1pp": "",
       "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01",
-      "error_or_notes": "Discovery; completed 17/60 epochs; official test locked",
+      "error_or_notes": "Final fixed-budget checkpoint; official test locked",
       "run_role": "baseline"
     }
   ],

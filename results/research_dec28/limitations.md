@@ -2,52 +2,49 @@
 
 ## Step 1.1 status
 
-The genuine one-epoch smoke pilot `mnist-s0-realpilot01` completed and passed
-independent review. It scored 89.24% soft and 88.52% hard on validation,
-matched all 10,000 hard score rows and classes to an independent NumPy oracle,
-and recorded 128,532,134 logical toggles over 479,952,000 opportunities
-(0.2678020594 per gate per adjacent pair) in 33.9586 seconds per epoch. The
-activity count is a zero-delay logical proxy only. The fixed 60-epoch protocol
-is frozen and a fresh baseline run is ongoing; no accepted final baseline
-result exists yet. The official test set remains locked.
+The one-seed discovery baseline `mnist-s0-baseline01` is complete and
+independently accepted. Final epoch 60 scored 97.12% soft and 97.03% hard on
+10,000 validation images, with a 0.09 percentage-point gap. Its logical
+activity was 153,252,245 toggles over 479,952,000 opportunities (0.3193074412
+per gate per adjacent pair). The official test set was not accessed.
 
-Both initial acquisition attempts (`mnist-s0-download-attempt01` and
-`mnist-s0-download-attempt02`) ended at DNS resolution before data was loaded.
-Their null fields are not zero measurements; the underlying cause of those
-initial failures remains uncertain. Later, the user's terminal showed an SSL
-issuer error consistent with a missing default CA bundle. After the supplied
-certificate installer, the user's download succeeded and the files passed
-expected checksum verification. These are separate events; the later download
-does not establish the cause of the initial DNS failures.
+The pilot `mnist-s0-realpilot01` and initial acquisition failures remain in
+the evidence history. Both initial attempts stopped at DNS resolution; the
+cause beyond that observation is uncertain. Later the user's terminal showed
+an SSL issuer error consistent with a missing default CA bundle. After the
+supplied certificate installer, the user downloaded the files and expected
+checksums matched. This later event does not diagnose the earlier DNS failures.
 
-## What current checks establish
+## What was verified
 
-The independent pilot review confirmed the saved validation order, exact
-integer scores and predicted classes, lowest-index tie handling (including 35
-ties), and per-layer adjacent-image toggle totals. It also checked checkpoint,
-manifest and source hashes. The final 60-epoch run still needs independent
-review before Step 1.1 is complete. Earlier synthetic checks and their test
-results remain historical evidence; they do not substitute for pilot or
-baseline results.
+The independent final review matched every hard integer score row and class,
+including ten ties using the lowest class index; checked the frozen config,
+data/split and order identities, 60 finite history rows and training-order
+IDs, final checkpoint at epoch 60 (30,000 Adam updates), artifact/source hashes,
+and generated CSV/chart/report outputs. Regression log: 353 passed in 30.15 s.
+This establishes software correctness for the audited validation workload,
+not RTL equivalence.
 
-The pilot took 33.9586 seconds for one epoch on CPU; this is not a guarantee of
-full-run duration. The runner has not been tested on MPS. The full baseline
-has no accepted final result yet.
+The final model's activity count is zero-delay logical toggling on the saved
+validation order. It is not mapped switching, glitch activity, FPGA power or
+energy. The baseline is one seed, so across-seed variation and robustness are
+unknown. The final-epoch rule was frozen before training; no best-epoch
+selection or test selection was used.
 
 ## Benchmark comparison limits
 
-The frozen local model is 6×8,000 gates with τ=10, but preprocessing and
-evaluation differ from the cited upstream reference. Upstream uses grayscale
-`ToTensor` for training and `round()` at evaluation; the local protocol uses
-binary uint8 ≥128 inputs and a held-out validation split from official training
-data. Published accuracy is context, not a directly matched result.
+The paper's 97.69% ±0.11% is context, not a matched comparison. The local
+protocol uses binary uint8 ≥128 training/evaluation, a 50k/10k stratified
+training/validation split, 60 epochs, local connectivity/software details,
+and reports one-seed validation. Differences do not establish superiority or
+explain the numeric gap.
 
 ## Research claims
 
-- **Tested correctness:** exact NumPy/PyTorch hard score and class agreement on the pilot's 10,000 validation samples; this does not establish RTL equivalence.
-- **Measurement proxy:** pilot logical toggles are zero-delay counts tied to the saved validation order.
-- **Power and energy:** no new mapped, post-route, electrical, power or energy evidence exists.
-- **Novelty:** whether switching-aware DLGN training is novel remains unverified and outside this step's evidence.
+- **Tested correctness:** exact NumPy hard scores and classes on all 10,000 validation samples; MNIST RTL equivalence was not tested.
+- **Measurement proxy:** 153,252,245 settled logical toggles over 479,952,000 opportunities; no hardware activity was measured.
+- **Power and energy:** no MNIST RTL export, hardware fit, mapped power estimate, electrical measurement or energy evidence.
+- **Novelty:** switching-aware DLGN training novelty remains unverified.
 
-Keep the official test data sealed. Review the completed baseline and its full
-provenance before marking Step 1.1 verified or advancing to Step 1.2.
+Step 1.1 is complete within this scope. Step 1.2 has not started and requires
+user review/authorization before work proceeds.

@@ -1,7 +1,7 @@
 {
   "step": "dec28:1.1",
-  "recorded_at_utc": "2026-12-23T22:45:46.655116+00:00",
-  "status": "PILOT_VERIFIED_BASELINE_RUNNING",
+  "recorded_at_utc": "2026-12-23T23:13:23.096880+00:00",
+  "status": "VERIFIED_DISCOVERY_BASELINE",
   "base_git_commit": "c3d0f732b245b1c86af564ece5fdb3fc2c02da3f",
   "initial_setup_evidence": "evidence.json (dated blocked setup record; preserved)",
   "current_source_hashes": {
@@ -10,7 +10,8 @@
     "scripts/report_mnist_baseline.py": "5d6b53a99eea888293fe73fc6e85db2154c78154a797e42cc81784db9c09d86f",
     "scripts/summarize_mnist_baseline.py": "48a26effff5fbb5b8f2c890e9733d5b132925e0b733a6c0089514b0f7c88ee9d",
     "tests/test_mnist_baseline.py": "ac7831c4c042b06e4fe787b331b01a79eb03ae8970b0d1adc5952201cfb5edf6",
-    "configs/research_dec28/mnist_baseline_v1.json": "3b526b42f0abed256444e2b70053b5bc2731261b0739a28dd18b4896b4592db4"
+    "configs/research_dec28/mnist_baseline_v1.json": "3b526b42f0abed256444e2b70053b5bc2731261b0739a28dd18b4896b4592db4",
+    "requirements.txt": "43ebc547849cb5fb0761fc963634c9901a4d19c8d10d13f658ecd7b49cc89f17"
   },
   "protocol_freeze_sha256": "46f87206f6ca8a7cddb4df228b1aaec2ec1733edbd87b8258ba28a435974679d",
   "runs": {
@@ -138,8 +139,9 @@
     "mnist-s0-baseline01": {
       "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01",
       "status": {
-        "status": "running",
-        "updated": "2026-12-23T22:37:26.271588+00:00"
+        "status": "complete",
+        "updated": "2026-12-23T23:09:59.912197+00:00",
+        "manifest_sha256": "f9cea33e0f0c259cf5d6c83e0830f3e2e72b357eb399ecf67a94a17a1b9756a5"
       },
       "provenance": {
         "sources": {
@@ -165,7 +167,7 @@
       "registry_row": {
         "run_id": "mnist-s0-baseline01",
         "step_id": "dec28:1.1",
-        "status": "running",
+        "status": "complete",
         "dataset": "MNIST",
         "run_role": "baseline",
         "architecture_id": "d6-w8000-tau10.0",
@@ -183,30 +185,93 @@
         "start_time": "2026-12-23T22:37:26.266705+00:00",
         "eval_partition": "validation",
         "artifact_path": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01",
-        "error_or_notes": "Discovery; completed 14/60 epochs; official test locked",
+        "error_or_notes": "Final fixed-budget checkpoint; official test locked",
         "git_commit": "c3d0f732b245b1c86af564ece5fdb3fc2c02da3f",
         "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
         "init_hash": "106a29f58bca019cf6c716db1a8771702a283f344918c71891d836e6429dc073",
         "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
         "eval_n": 10000,
-        "correct": 9610,
-        "soft_accuracy_pct": 96.66,
-        "hard_accuracy_pct": 96.1,
-        "hard_total_toggles": 147406115,
-        "hard_toggle_rate": 0.3071267855952262,
-        "toggles_per_pair": 14742.085708570858,
+        "correct": 9703,
+        "soft_accuracy_pct": 97.12,
+        "hard_accuracy_pct": 97.03,
+        "hard_total_toggles": 153252245,
+        "hard_toggle_rate": 0.31930744116078275,
+        "toggles_per_pair": 15326.757175717572,
         "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
-        "runtime_s": 499.2034422084689
+        "runtime_s": 1953.5600550416857,
+        "end_time": "2026-12-23T23:09:59.911874+00:00"
       },
-      "result_scope": "Running; final metrics not accepted"
+      "result_scope": "Independently accepted fixed final epoch60, one-seed discovery baseline.",
+      "metrics": {
+        "eval_n": 10000,
+        "soft_correct": 9712,
+        "correct": 9703,
+        "soft_accuracy_pct": 97.12,
+        "hard_accuracy_pct": 97.03,
+        "validation_loss": 0.09755137112140655,
+        "num_gates": 48000,
+        "hard_total_toggles": 153252245,
+        "opportunities": 479952000,
+        "hard_toggle_rate": 0.31930744116078275,
+        "toggles_per_pair": 15326.757175717572,
+        "per_layer_toggles": [
+          16251390,
+          19357759,
+          23185965,
+          27533880,
+          31896133,
+          35027118
+        ],
+        "image_pairs": 9999,
+        "scores_match": true,
+        "classes_match": true,
+        "test_evaluated": false,
+        "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74"
+      },
+      "manifest_sha256": "f9cea33e0f0c259cf5d6c83e0830f3e2e72b357eb399ecf67a94a17a1b9756a5",
+      "manifest": {
+        "files": {
+          "metrics.json": "ade810da9a843a4311fb642f0e41e2f8c0ce9a04acd7cfa0cbc0aa51e36f743b",
+          "model.json": "47351067b9c13c45d30a02945e9773eeb64a8d0c2e7f567ca0cc64588b6bc383",
+          "validation_scores.npy": "177fc0cb9a1acbe458449422ce72e2ac72d434e4a1f318a10e3bfb6b4681b99e",
+          "provenance.json": "70ea6ed39f5c51c3d03abdf1fa34e52fe14f2429c400162d6362ffb326f35dce",
+          "split_indices.npz": "d58df69acdb21613db02fea3f74a4ba464808940e06e2573a68c0c3459f61d1e",
+          "validation_classes.npy": "717513dc963468de06dae097ea3a86f4c3d446b3d0a096f8bf6647879a9a674d",
+          "config.json": "3b526b42f0abed256444e2b70053b5bc2731261b0739a28dd18b4896b4592db4",
+          "history.json": "5235d17a303bfa7e57944dd2b9c9803f4eeec86125d55b267c334bc5c262490f",
+          "x_validation_bits.npy": "a366e56c0b49b99f9ce3a68ea38aadcd67d0191532f14d281de9f97cdd25326f",
+          "y_validation.npy": "91418382ccb5f29ddf6faf27a67b586466a6a08e83916d9906860519993e3879",
+          "checkpoint.pt": "80812f77f6c78cde56c0b210ebb62648c965496a302b6941ff5cdff865399deb",
+          "checkpoint_manifest.json": "b3f204dc9d1243c1a22360b723e6370296ad5f099589d8d82d9e3b93eb3ecc70",
+          "environment.json": "2ad24057fd2715e6c7101ce5e00cd246023508f5b021f4d15986ce47d09bbb87",
+          "dataset.json": "b547891ce7ceaf970ab3115d15d80578b8a204bc5dbce531d206ad5a1b702a12"
+        },
+        "sources": {
+          "scripts/run_mnist_baseline.py": "fac20f97214d074f25ed86e49158d4719e3f0c8498d85a60d9c4a3d23d29973a",
+          "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+          "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+          "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+          "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+          "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+          "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+        }
+      },
+      "history_checks": {
+        "epochs": 60,
+        "all_scores_classes_match": true,
+        "all_validation_counts_10000": true,
+        "all_official_test_locked": true
+      },
+      "final_training_loss": 0.020431426056660713,
+      "runtime_minutes": 32.55933425069476
     }
   },
   "full_regression": {
     "command": ".venv/bin/python -m pytest tests -q",
-    "path": "runs/research_dec28/audit/realdata-pytest.log",
-    "sha256": "aadf2a7d428f0e2eb77c13db2aa1d663c0eb2cd5d494da0c953b532dde50e11d",
-    "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 61%]\n........................................................................ [ 81%]\n.................................................................        [100%]\n353 passed in 49.68s\n",
-    "note": "Concurrent with CPU baseline; no controlled timing comparison with prior tests."
+    "path": "runs/research_dec28/audit/baseline-final-pytest.log",
+    "sha256": "8a8ae6728c14c966223079c333d7d99d2c595ef1e1394fe159d728bba3bdd103",
+    "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 61%]\n........................................................................ [ 81%]\n.................................................................        [100%]\n353 passed in 30.15s\n",
+    "note": "Final debug regression after reporting corrections and completed baseline; no failures."
   },
   "summary_debug": {
     "reproduction": "A registry containing only one complete MNIST smoke row, role smoke, epochs1, passed to old and corrected generate().",
@@ -280,10 +345,210 @@
   "power_or_energy_evidence": null,
   "novelty": "Unverified; no novelty claim.",
   "independent_review": "docs/reviews/dec28-1.1-realdata-review.md",
-  "remaining": [
-    "Complete fixed60epoch baseline",
-    "Generate final report/plots",
-    "Independent final result and quality review",
-    "Commit accepted results; no push and no Step1.2"
+  "reporting_git_commit": "2be466e091e4cc43d2ee0dc31f58177a48354144",
+  "reports": {
+    "mnist-s0-realpilot01": {
+      "path": "results/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-realpilot01/report.json",
+      "sha256": "35d2e71717ddee11080177348ed6600c5a901f2d8545cfa417c3faa797c5da49",
+      "report": {
+        "run_id": "mnist-s0-realpilot01",
+        "run_role": "smoke",
+        "source_run": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-realpilot01",
+        "source_manifest_sha256": "873673bd63f451b587fc47f576420cac141bdcf9245269e3ffa1798979e684ce",
+        "report_script_sha256": "5d6b53a99eea888293fe73fc6e85db2154c78154a797e42cc81784db9c09d86f",
+        "matplotlib_version": "3.11.2",
+        "config": {
+          "protocol_id": "dec28-mnist-baseline-v1",
+          "run_role": "smoke",
+          "dataset": "MNIST-official-training-only",
+          "encoding": "uint8-ge128-row-major-784",
+          "validation_n": 10000,
+          "split_seed": 0,
+          "width": 8000,
+          "depth": 6,
+          "tau": 10.0,
+          "method": "unregularized",
+          "lambda": 0.0,
+          "epochs": 1,
+          "batch_size": 100,
+          "eval_batch_size": 256,
+          "learning_rate": 0.01,
+          "seed": 0,
+          "threads": 1,
+          "device": "cpu",
+          "checkpoint_rule": "final epoch; no early stopping or test selection",
+          "status": "one-epoch mechanism/runtime smoke only; not a baseline"
+        },
+        "final_metrics": {
+          "eval_n": 10000,
+          "soft_correct": 8924,
+          "correct": 8852,
+          "soft_accuracy_pct": 89.24,
+          "hard_accuracy_pct": 88.52,
+          "validation_loss": 0.3674517689704895,
+          "num_gates": 48000,
+          "hard_total_toggles": 128532134,
+          "opportunities": 479952000,
+          "hard_toggle_rate": 0.26780205937260393,
+          "toggles_per_pair": 12854.498849884989,
+          "per_layer_toggles": [
+            15240035,
+            17163873,
+            19917237,
+            22936529,
+            25846576,
+            27427884
+          ],
+          "image_pairs": 9999,
+          "scores_match": true,
+          "classes_match": true,
+          "test_evaluated": false,
+          "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74"
+        },
+        "fixed_final_epoch": 1,
+        "train_n": 50000,
+        "validation_n": 10000,
+        "official_test_accessed": false,
+        "uncertainty": "One discovery seed; no across-seed uncertainty measured.",
+        "scope": "Software validation and settled logical activity only; no energy or novelty claim.",
+        "files": {
+          "training_activity.png": "55cf09a5178a4cbce7a0e46442845b7f48e669b7e24841c3c7d38d5d0b173e63",
+          "training_activity.svg": "3b1671c522d7739e5c3344214dba9a422ae51f0c19af15f3f6b8d31f4f34e4be",
+          "history.csv": "49640edaa45b8e42d385a202182dd034c7747efd706526b54e1b2cff0b9b0379"
+        }
+      }
+    },
+    "mnist-s0-baseline01": {
+      "path": "results/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01/report.json",
+      "sha256": "a010277d42c49129b17510aa29f9914eaa1be72963c87380812933c628a4ade5",
+      "report": {
+        "run_id": "mnist-s0-baseline01",
+        "run_role": "baseline",
+        "source_run": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01",
+        "source_manifest_sha256": "f9cea33e0f0c259cf5d6c83e0830f3e2e72b357eb399ecf67a94a17a1b9756a5",
+        "report_script_sha256": "5d6b53a99eea888293fe73fc6e85db2154c78154a797e42cc81784db9c09d86f",
+        "matplotlib_version": "3.11.2",
+        "config": {
+          "protocol_id": "dec28-mnist-baseline-v1",
+          "run_role": "baseline",
+          "dataset": "MNIST-official-training-only",
+          "encoding": "uint8-ge128-row-major-784",
+          "validation_n": 10000,
+          "split_seed": 0,
+          "width": 8000,
+          "depth": 6,
+          "tau": 10.0,
+          "method": "unregularized",
+          "lambda": 0.0,
+          "epochs": 60,
+          "batch_size": 100,
+          "eval_batch_size": 256,
+          "learning_rate": 0.01,
+          "seed": 0,
+          "threads": 1,
+          "device": "cpu",
+          "checkpoint_rule": "final epoch; no early stopping or test selection",
+          "status": "frozen after verified real-data one-epoch smoke; fixed 60-epoch discovery budget"
+        },
+        "final_metrics": {
+          "eval_n": 10000,
+          "soft_correct": 9712,
+          "correct": 9703,
+          "soft_accuracy_pct": 97.12,
+          "hard_accuracy_pct": 97.03,
+          "validation_loss": 0.09755137112140655,
+          "num_gates": 48000,
+          "hard_total_toggles": 153252245,
+          "opportunities": 479952000,
+          "hard_toggle_rate": 0.31930744116078275,
+          "toggles_per_pair": 15326.757175717572,
+          "per_layer_toggles": [
+            16251390,
+            19357759,
+            23185965,
+            27533880,
+            31896133,
+            35027118
+          ],
+          "image_pairs": 9999,
+          "scores_match": true,
+          "classes_match": true,
+          "test_evaluated": false,
+          "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74"
+        },
+        "fixed_final_epoch": 60,
+        "train_n": 50000,
+        "validation_n": 10000,
+        "official_test_accessed": false,
+        "uncertainty": "One discovery seed; no across-seed uncertainty measured.",
+        "scope": "Software validation and settled logical activity only; no energy or novelty claim.",
+        "files": {
+          "training_activity.png": "c239d26f65cf0ec747595732915adfb8784c9423d56d49f69230a16cbe67a149",
+          "training_activity.svg": "e8f5b23bde80b46a0bc9ca7a19396b63904608fb41b776a4e3a226499efed8fa",
+          "history.csv": "e07afc89c4cc3f90358829d01b053e71619aeb90753538c826a342e7e2587d2c"
+        }
+      }
+    }
+  },
+  "invocation_log_sha256": {
+    "runs/research_dec28/01_benchmarks/mnist_baseline/invocations/1798013781364179000.log": "09aaafc63b196db577c4744464ddf8b90d1376ac1129e270c1735d3271cc441b",
+    "runs/research_dec28/01_benchmarks/mnist_baseline/invocations/1798050717946345000.log": "09aaafc63b196db577c4744464ddf8b90d1376ac1129e270c1735d3271cc441b",
+    "runs/research_dec28/01_benchmarks/mnist_baseline/invocations/1798065335600069000.log": "a6703d6e136c403a7f2d9d8abfd9d710fe0a2f54837b69f0a99299f757b09bab",
+    "runs/research_dec28/01_benchmarks/mnist_baseline/invocations/1798065446266308000.log": "ec0c67836b947de1afec04bd5e614223b3c4cf7b168f0182a3ae5644ed49e1be"
+  },
+  "earlier_continuation_regressions": [
+    {
+      "command": ".venv/bin/python -m pytest tests -q",
+      "path": "runs/research_dec28/audit/realdata-pytest.log",
+      "sha256": "aadf2a7d428f0e2eb77c13db2aa1d663c0eb2cd5d494da0c953b532dde50e11d",
+      "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 61%]\n........................................................................ [ 81%]\n.................................................................        [100%]\n353 passed in 49.68s\n",
+      "note": "Concurrent with CPU baseline; no controlled timing comparison with prior tests."
+    }
+  ],
+  "final_independent_numeric_oracle": {
+    "batch_size": 73,
+    "scores_and_classes_match": true,
+    "n": 10000,
+    "correct": 9703,
+    "tied_top_score_rows": 10,
+    "lowest_index_ties_match": true,
+    "per_layer_toggles": [
+      16251390,
+      19357759,
+      23185965,
+      27533880,
+      31896133,
+      35027118
+    ],
+    "hard_total_toggles": 153252245,
+    "opportunities": 479952000,
+    "hard_toggle_rate": 0.31930744116078275,
+    "checkpoint_provenance_review": "accepted",
+    "manifest_files_verified": 14,
+    "trained_sources_verified": 7,
+    "all_60_seeded_training_order_ids_match": true,
+    "checkpoint_epoch": 60,
+    "adam_steps_per_parameter": 30000,
+    "checkpoint_reexport_matches_model": true,
+    "soft_correct": 9712,
+    "soft_validation_loss_recomputed": 0.097551372659,
+    "soft_loss_absolute_difference": 1.54e-09,
+    "floating_point_loss_difference_acceptable": true,
+    "pilot_prefix_reproduced": true
+  },
+  "completion_scope": "Dec28 Step1.1 discovery seed0 software baseline; no other dataset, penalty, official-test, RTL, FPGA-fit, power/energy or novelty result.",
+  "research_direction_assessment": {
+    "tested_correctness": "Verified raw data/split/configuration, training order, checkpoint/provenance, NumPy/PyTorch integer scores/classes including ties, and exact streamed logical transition counts. 353 regression tests pass.",
+    "measurement_proxy": "153252245 settled logical toggles /479952000 gate-pair opportunities, saved validation sequence; learned gate outputs only. Excludes encoder/readout/routing/glitches/clock.",
+    "actual_power_energy": "No MNIST hardware mapping, electrical power, vendor power estimate or energy evidence. Logical activity is not energy.",
+    "novelty": "Unverified and not tested by this baseline.",
+    "next_decision": "Review seed0 baseline before authorizing any further numbered step. Future comparisons must use the frozen split, architecture, training and ordered validation workloads with matched seeds."
+  },
+  "remaining_scientific_tasks_in_authorized_discovery_step": [],
+  "later_work_outside_current_authorization": [
+    "Additional seeds and matched penalty comparisons",
+    "Fashion-MNIST and later numbered steps",
+    "Official-test evaluation after selection",
+    "MNIST RTL/hardware and power/energy evaluation"
   ]
 }

@@ -8,7 +8,7 @@ is preserved; **Dec28 1.1** is the new MNIST baseline.
 
 | Step | Status | Evidence and next action |
 |---|---|---|
-| Dec28 1.1 | **IN PROGRESS / pilot independently reviewed** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): genuine one-epoch pilot passed exact NumPy score/class review (89.24% soft, 88.52% hard); protocol frozen. Fresh 60-epoch baseline `mnist-s0-baseline01` is running. Final result and independent step acceptance remain pending; official test locked. |
+| Dec28 1.1 | **COMPLETE / independently verified** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): seed-0 final epoch scores 97.12% soft / 97.03% hard on validation; all 10,000 hard scores/classes and activity independently checked. Official test locked. One seed only; no MNIST RTL, hardware power/energy or novelty evidence. |
 | Dec28 1.2–5.5 | Not started | Outside this task; do not treat historical step IDs as new-plan completion. |
 
 Historical checklist follows unchanged except for this current-status preface.
