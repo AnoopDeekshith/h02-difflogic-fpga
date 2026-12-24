@@ -36,6 +36,17 @@ authorization. See the
 [Fashion walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md) and
 [step ledger](../results/research_dec28/step_log.md).
 
+**Dec 24 status: Dec28 Step 2 (penalties) in progress.** Methods A/B/C are
+implemented and verified (`d2c972e`); λ=0 runs reproduce the verified pilots
+bit for bit, so the seed-0 baselines are reused as controls. CIFAR-10 (Step 1.3)
+is deferred, with a revisit note in `results/research_dec28/limitations.md`.
+Seed-0 discovery (24 runs) is complete and its selection independently verified:
+A λ 0.1 and B λ 0.03 on both datasets cut logical toggles 20–28% within 1 pp;
+C λ_max 0.3 cuts 8–10% with ≤0.02 pp loss and is at the top of the grid.
+Next: seeds 1–4 confirmation (Step 2.6). See
+[discovery summary](../results/research_dec28/02_penalty_sweeps/discovery_summary_v1.md).
+Logical switching only; no energy result.
+
 ## Who and why
 
 - **Anoop**, M.S. ECE at UC Santa Cruz (started Fall 2025, graduating June 2027).

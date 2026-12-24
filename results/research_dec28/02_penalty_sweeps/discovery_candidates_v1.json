@@ -1,0 +1,12 @@
+{
+  "mnist": {
+    "batch_mean": 0.1,
+    "direct": 0.03,
+    "gradual_batch_mean": 0.3
+  },
+  "fashion": {
+    "batch_mean": 0.1,
+    "direct": 0.03,
+    "gradual_batch_mean": 0.3
+  }
+}

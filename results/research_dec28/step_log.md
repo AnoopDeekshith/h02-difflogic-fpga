@@ -110,3 +110,53 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
 - Batch 1 launched 19:16 Pacific: 24 seed-0 discovery runs + 8 seed 1–4 λ=0 controls, 5 concurrent. Epoch-1 sanity: λ applied, penalty nonzero, hard toggle rate falls with λ for Method A (0.263→0.152 for λ 0.01→0.3, epoch 1 only; not a result). Per-job peak memory ≈0.85 GB.
 - Runtime limitation: with 5 jobs an epoch takes ≈133–145 s versus ≈34 s alone (≈1.3× throughput gain only). Other host processes used ≈3 cores; memory-bandwidth contention is a hypothesis, not established. Estimated batch 1 ≈14 h.
 - Next: monitor exits/status; then Step 2.5 selection on validation; generate confirmatory candidate configs; Step 1.4 Digits anchor in parallel.
+
+### Step 2.5 — batch-1 queue interruption and Method C warm-up check (Dec 23)
+
+- The first queue (`run_queue.sh`, `xargs -I`) completed the 12 MNIST seed-0
+  discovery runs (all `status: complete`, 60 epochs), then stopped with
+  `xargs: command line cannot be assembled, too long`. Cause: BSD `xargs -I`
+  limits replacement space to 255 bytes; the longer `fashion-…` IDs, repeated
+  five times in the command, exceeded it. The remaining 20 runs never started,
+  so no partial output exists. The queue now calls a one-run wrapper
+  (`run_one.sh`, `xargs -n 1`); the 20 runs were relaunched unchanged
+  (`queue_batch1b.txt`). Runner sources and configs were not modified.
+- Method C check (verifier item b): for all four MNIST λ_max, epochs 1–12 have
+  λ_e = 0 and match the reused baseline's epochs 1–12 exactly in order_id,
+  train_loss, validation loss, hard/soft correct, total and per-layer toggles.
+  Epoch 13 uses λ_max/24 and diverges, as specified.
+- Provisional MNIST seed-0 observation (selection waits for the full discovery
+  set): Method C at λ_max 0.3 lost only 0.02 pp, so its best value sits at the
+  top edge of the frozen grid. The frozen plan extends downward only and allows
+  λ = 1.0 only as a labelled stress test; any upward extension needs a recorded
+  decision.
+
+### Step 2.5 — seed-0 discovery complete and selection verified (Dec 24)
+
+- All 32 batch-1 runs complete (24 discovery, 8 seed 1–4 controls; 60 epochs,
+  exit 0). Fashion Method C epochs 1–12 also match the control exactly.
+- `scripts/summarize_penalty_discovery.py` checks every discovery run against
+  its reused control (status, role, seed, budget, split, init/connectivity
+  hashes, every epoch's data order, validation order, oracle flags, test lock;
+  C warm-up identity), computes loss from integer correct counts and reduction
+  from total toggles, applies the frozen rule and fills the three derived
+  registry columns. Outputs: `02_penalty_sweeps/discovery_summary_v1.{json,md}`,
+  `discovery_candidates_v1.json`. 0 problems.
+- Selected (validation, seed 0; logical switching, not energy):
+
+  | Dataset | A batch-mean | B direct | C gradual (λ_max) |
+  |---|---|---|---|
+  | MNIST | 0.1: −0.64 pp, −27.49% | 0.03: −0.84 pp, −27.60% | 0.3: −0.02 pp, −9.61% |
+  | Fashion | 0.1: −0.17 pp, −24.65% | 0.03: −0.49 pp, −20.50% | 0.3: +0.18 pp, −7.65% |
+
+  The smallest λ passes for every method, so the weaker grid is not triggered.
+  C's selection is the top grid value on both datasets (open decision: labelled
+  λ 1.0 stress test vs protocol revision; must be settled before C confirmatory runs).
+- Independent Opus verifier (read-only): no blocking findings; own NumPy
+  evaluator reproduced scores/classes/toggles of all 26 models; selections and
+  registry values reproduced. Non-blocking fixes applied: match checks now
+  reject keys missing on both sides and empty order IDs; tests added for
+  control/baseline/method mismatch, missing keys and registry-cell preservation.
+  Notes: MNIST B passes by only 0.16 pp; the Fashion C accuracy gain (+18
+  images, one seed) is not evidence of a causal benefit.
+- Suite: 402 passed in 22.33 s.
