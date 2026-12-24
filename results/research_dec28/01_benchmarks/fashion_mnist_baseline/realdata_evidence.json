@@ -1,7 +1,7 @@
 {
   "step": "dec28:1.2",
-  "status": "PILOT_VERIFIED_BASELINE_RUNNING",
-  "recorded_at_utc": "2026-12-24T01:26:46.906608+00:00",
+  "status": "VERIFIED_DISCOVERY_BASELINE",
+  "recorded_at_utc": "2026-12-24T02:02:20.903581+00:00",
   "base_git_commit": "f4fb43dce1eda8a8b2c6afc90bbaf7cc8f18ccf9",
   "initial_setup_evidence": {
     "path": "results/research_dec28/01_benchmarks/fashion_mnist_baseline/evidence.json",
@@ -143,8 +143,9 @@
     "fashion-s0-baseline01": {
       "artifact_path": "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01",
       "status": {
-        "status": "running",
-        "updated": "2026-12-24T01:25:36.489463+00:00"
+        "status": "complete",
+        "updated": "2026-12-24T01:58:20.688559+00:00",
+        "manifest_sha256": "f7d9e3282814fed56e72d7b96fe838367f71b83f984ba6e41ebd65084d9ae3d2"
       },
       "provenance": {
         "sources": {
@@ -169,7 +170,7 @@
       "registry_row": {
         "run_id": "fashion-s0-baseline01",
         "step_id": "dec28:1.2",
-        "status": "running",
+        "status": "complete",
         "dataset": "Fashion-MNIST",
         "run_role": "baseline",
         "architecture_id": "d6-w8000-tau10.0",
@@ -187,22 +188,86 @@
         "start_time": "2026-12-24T01:25:36.482791+00:00",
         "eval_partition": "validation",
         "artifact_path": "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01",
-        "error_or_notes": "Discovery; completed 1/60 epochs; official test locked",
+        "error_or_notes": "Final fixed-budget checkpoint; official test locked",
         "git_commit": "f4fb43dce1eda8a8b2c6afc90bbaf7cc8f18ccf9",
         "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
         "init_hash": "106a29f58bca019cf6c716db1a8771702a283f344918c71891d836e6429dc073",
         "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
         "eval_n": 10000,
-        "correct": 7517,
-        "soft_accuracy_pct": 77.24,
-        "hard_accuracy_pct": 75.17,
-        "hard_total_toggles": 156015893,
-        "hard_toggle_rate": 0.3250656169783645,
-        "toggles_per_pair": 15603.149614961496,
+        "correct": 8397,
+        "soft_accuracy_pct": 84.71,
+        "hard_accuracy_pct": 83.97,
+        "hard_total_toggles": 176217540,
+        "hard_toggle_rate": 0.3671565906590659,
+        "toggles_per_pair": 17623.516351635164,
         "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc",
-        "runtime_s": 37.23618966713548
+        "runtime_s": 1964.1128927506506,
+        "end_time": "2026-12-24T01:58:20.688242+00:00"
       },
-      "result_scope": "Running; no accepted final baseline result"
+      "result_scope": "Independently accepted, predeclared fixed final epoch60 software baseline, seed0.",
+      "manifest_sha256": "f7d9e3282814fed56e72d7b96fe838367f71b83f984ba6e41ebd65084d9ae3d2",
+      "manifest": {
+        "files": {
+          "metrics.json": "a21cc0c2bf79f233584060df4b4d427443539f35515c4d711d65e8579a5931d4",
+          "model.json": "b78819c79edc96c6a46ca00302c13797d7d1a5f9f5941dcb4038a5d88f01951d",
+          "validation_scores.npy": "29a4d29636f98f43491128b93e58377dfa953ae792eb6d8c5798a7a14ea4665e",
+          "provenance.json": "2426d9a1d6244947d436e3d219a87f9b1bef321bcba6e643a7cfacb93e536e5e",
+          "split_indices.npz": "5f36c595fe02d1298e33d1efd2a2e5c40c846c6ae9462b46442cb1a07781d359",
+          "validation_classes.npy": "57a661436f1583aa8b706455f436455871f466f097047048ee4af86467973e5f",
+          "config.json": "895cd96509ca2693999d79f47510b4175d768da2834a5354397b19cf637a5cef",
+          "history.json": "2be60622b2b76391031b1237b895d07462e78cb1afe50274bcdb014de2c2d9bd",
+          "x_validation_bits.npy": "cb2e9fb9eda84eacb5bdba4264ed87a39ffa95a9cd107bbe9b5d818e1b90e2c1",
+          "y_validation.npy": "4a3d8f6d1b3837da024f5a82b30f8a35a8fbb9e4c44af6ebc77bbaffc1b7630d",
+          "checkpoint.pt": "b54836a6f64a8ee4dbad558c8f49b4878c8aad4d689a74d820336f45d3040242",
+          "checkpoint_manifest.json": "b104aaedae6a2de682b74fdc0fa86b4a962de7163a80aee5a9098b4b2abb152c",
+          "environment.json": "5a3c56035c489d929d0a7b93bd94709a1a5c71b0f5c8683311176f246b56f51f",
+          "dataset.json": "9b72e562855e5ea4dba60df71a56bb61dac540f08c1c313768d18331cb3df9ec"
+        },
+        "sources": {
+          "scripts/run_fashion_mnist_baseline.py": "6c3e0eca474ab3cfb4c6896bf107ea94920e241d43a641337fa279bfb9ee584c",
+          "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+          "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+          "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+          "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+          "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+          "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+          "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+        }
+      },
+      "metrics": {
+        "eval_n": 10000,
+        "soft_correct": 8471,
+        "correct": 8397,
+        "soft_accuracy_pct": 84.71,
+        "hard_accuracy_pct": 83.97,
+        "validation_loss": 0.4269850721359253,
+        "num_gates": 48000,
+        "hard_total_toggles": 176217540,
+        "opportunities": 479952000,
+        "hard_toggle_rate": 0.3671565906590659,
+        "toggles_per_pair": 17623.516351635164,
+        "per_layer_toggles": [
+          26298191,
+          26744492,
+          27588960,
+          29634153,
+          31749770,
+          34201974
+        ],
+        "image_pairs": 9999,
+        "scores_match": true,
+        "classes_match": true,
+        "test_evaluated": false,
+        "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc"
+      },
+      "final_training_loss": 0.18844715604186058,
+      "history_checks": {
+        "epochs": 60,
+        "all_scores_classes_match": true,
+        "all_eval_counts_10000": true,
+        "all_official_test_locked": true
+      },
+      "runtime_minutes": 32.73521487917751
     }
   },
   "reports": {
@@ -276,6 +341,77 @@
           "history.csv": "73c42d7a648823d55a1f56d3189acdd0f3effe3f000ced595b1cb565c6a12fe0"
         }
       }
+    },
+    "fashion-s0-baseline01": {
+      "path": "results/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01/report.json",
+      "sha256": "a8e7ce1b65acfdfa05c5612d97ce980cd272b8fedc716d8e05c2e100a9b0f975",
+      "report": {
+        "run_id": "fashion-s0-baseline01",
+        "run_role": "baseline",
+        "source_run": "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01",
+        "source_manifest_sha256": "f7d9e3282814fed56e72d7b96fe838367f71b83f984ba6e41ebd65084d9ae3d2",
+        "report_script_sha256": "1d4a23fc55e369bf6a5ad416cdb6053f428d5376f3eb43e61f5c7223af88c772",
+        "matplotlib_version": "3.11.2",
+        "config": {
+          "protocol_id": "dec28-fashion-mnist-baseline-v1",
+          "run_role": "baseline",
+          "dataset": "Fashion-MNIST-official-training-only",
+          "encoding": "uint8-ge128-row-major-784",
+          "validation_n": 10000,
+          "split_seed": 0,
+          "width": 8000,
+          "depth": 6,
+          "tau": 10.0,
+          "method": "unregularized",
+          "lambda": 0.0,
+          "epochs": 60,
+          "batch_size": 100,
+          "eval_batch_size": 256,
+          "learning_rate": 0.01,
+          "seed": 0,
+          "threads": 1,
+          "device": "cpu",
+          "checkpoint_rule": "final epoch; no early stopping or test selection",
+          "status": "frozen after independently checked real-data smoke; unchanged matched-transfer 60-epoch discovery budget"
+        },
+        "final_metrics": {
+          "eval_n": 10000,
+          "soft_correct": 8471,
+          "correct": 8397,
+          "soft_accuracy_pct": 84.71,
+          "hard_accuracy_pct": 83.97,
+          "validation_loss": 0.4269850721359253,
+          "num_gates": 48000,
+          "hard_total_toggles": 176217540,
+          "opportunities": 479952000,
+          "hard_toggle_rate": 0.3671565906590659,
+          "toggles_per_pair": 17623.516351635164,
+          "per_layer_toggles": [
+            26298191,
+            26744492,
+            27588960,
+            29634153,
+            31749770,
+            34201974
+          ],
+          "image_pairs": 9999,
+          "scores_match": true,
+          "classes_match": true,
+          "test_evaluated": false,
+          "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc"
+        },
+        "fixed_final_epoch": 60,
+        "train_n": 50000,
+        "validation_n": 10000,
+        "official_test_accessed": false,
+        "uncertainty": "One discovery seed; no across-seed uncertainty measured.",
+        "scope": "Software validation and settled logical activity only; no energy or novelty claim.",
+        "files": {
+          "training_activity.png": "bd487d72eaa96cbf94cb5f119c3b7224f41290a9c1b0c8ca1478f6006f52a67f",
+          "training_activity.svg": "bb1704f4dd9abaa19ec1bf4f90d01d7d85f690f9fd06b89b25dc771486c5bf37",
+          "history.csv": "0053100ff952fc03f08b72da84bbb58b9b86bd6679e7f0a2e989dfadd099248d"
+        }
+      }
     }
   },
   "independent_pilot_oracle": {
@@ -313,20 +449,79 @@
     }
   },
   "last_full_regression": {
-    "path": "runs/research_dec28/audit/step12-full-after-review.log",
-    "sha256": "dd03ab18594cb21694416f954879c84a27d780551539c7f3901cca75a293e8d9",
-    "output": "........................................................................ [ 19%]\n........................................................................ [ 39%]\n........................................................................ [ 59%]\n........................................................................ [ 79%]\n........................................................................ [ 99%]\n...                                                                      [100%]\n363 passed in 31.45s\n"
+    "path": "runs/research_dec28/audit/step12-realdata-final-pytest.log",
+    "sha256": "da1ffce565f46c86d70fd1c9c6bd9bbbd62806c9403bfe913bf3008cb51bd2e0",
+    "output": "........................................................................ [ 19%]\n........................................................................ [ 39%]\n........................................................................ [ 59%]\n........................................................................ [ 79%]\n........................................................................ [ 99%]\n...                                                                      [100%]\n363 passed in 31.80s\n",
+    "command": ".venv/bin/python -m pytest tests -q",
+    "scope": "Final full-suite debug regression after completed real-data baseline; no failures."
   },
   "independent_review": "docs/reviews/dec28-1.2-independent-review.md",
   "research_direction": {
-    "tested_correctness": "Real pilot raw-data/split/provenance and exact software score/class/transition checks; full baseline pending.",
-    "measurement_proxy": "Pilot settled logical transitions only; includes all learned gate outputs and cross-batch pairs.",
-    "power_energy": "No Fashion-MNIST mapped/hardware/power/energy evidence.",
-    "novelty": "Unverified; no novelty claim."
+    "tested_correctness": "Verified real raw-data/split/provenance/configuration, complete deterministic training history, epoch60checkpoint and all10000 integer scores/classes including ties and transition counts;363 regression tests pass.",
+    "measurement_proxy": "176217540 settled transitions /479952000 learned-gate-pair opportunities on the saved ordered validation sequence. Excludes encoder/readout/routing/glitches/clock.",
+    "power_energy": "No Fashion-MNIST RTL export/equivalence, mapped power estimate, electrical power/energy result, or demonstrated energy saving.",
+    "novelty": "Unverified; a software baseline does not establish novelty.",
+    "cross_dataset": "MNIST97.03hard and Fashion83.97hard use different examples/classes/split/order; raw differences are descriptive, not a paired penalty effect or intrinsic-difficulty claim.",
+    "next_decision": "Review Step1.2 baseline before authorizing Step1.3 or later matched-penalty experiments."
   },
-  "remaining": [
-    "Complete fixed60epoch fresh baseline",
-    "Generate final report and independently review final model/quality",
-    "Update final documents/evidence; local commit, no push, no Step1.3"
+  "reporting_git_commit": "a9e95609e1e3bf791fb908958a20e13fc06d6ffc",
+  "cross_dataset_summary_hashes": {
+    "results/research_dec28/baseline_comparison.csv": "bdc6250aefb58d768f0169f102812305c41f3b71afce299e67609e524469680f",
+    "results/research_dec28/baseline_comparison.md": "d98e6a3cbd9908e0905426fb4c56e612b9d6ab3fe0746c84c75bf257885332b9",
+    "results/research_dec28/baseline_comparison.json": "8397b8a236ade81003a9438e952f38a0a5758edefe7d9bec7657290c43a5a607"
+  },
+  "invocation_log_sha256": {
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/invocations/1798073198995709000.log": "166726ad25c9803663bdc60ff6f13084b777729b03a1dd6a88363a71f5474f87",
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/invocations/1798073510562262000.log": "166726ad25c9803663bdc60ff6f13084b777729b03a1dd6a88363a71f5474f87",
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/invocations/1798075410746600000.log": "14f60e6cb2b64ee5e6c4bcbfd06efaaf59f9fc7400e5d705b88aeea8cf3eb387",
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/invocations/1798075536481805000.log": "0f26dda4604f3f97c9419d217b2ea3c532bda63bdc28d2e3977d091b289ad052"
+  },
+  "checkpoint_selection": "Fixed epoch60, selected before training. Epoch59 hardaccuracy84.34% exceeds final83.97%; no best-epoch substitution.",
+  "previous_full_regressions": [
+    {
+      "path": "runs/research_dec28/audit/step12-full-after-review.log",
+      "sha256": "dd03ab18594cb21694416f954879c84a27d780551539c7f3901cca75a293e8d9",
+      "output": "........................................................................ [ 19%]\n........................................................................ [ 39%]\n........................................................................ [ 59%]\n........................................................................ [ 79%]\n........................................................................ [ 99%]\n...                                                                      [100%]\n363 passed in 31.45s\n"
+    }
+  ],
+  "completion_scope": "Dec28 Step1.2 one-seed fixed-protocol Fashion-MNIST software discovery baseline; no later numbered step authorized.",
+  "final_independent_audit": {
+    "verdict": "ACCEPTED",
+    "batch_size": 73,
+    "eval_n": 10000,
+    "soft_correct": 8471,
+    "correct": 8397,
+    "tied_top_score_rows": 85,
+    "lowest_index_ties_match": true,
+    "scores_classes_match": true,
+    "per_layer_toggles": [
+      26298191,
+      26744492,
+      27588960,
+      29634153,
+      31749770,
+      34201974
+    ],
+    "total_toggles": 176217540,
+    "opportunities": 479952000,
+    "toggle_rate": 0.3671565906590659,
+    "manifest_artifacts_verified": 14,
+    "trained_sources_verified": 8,
+    "all60_seeded_training_order_ids_match": true,
+    "checkpoint_epoch": 60,
+    "adam_updates_per_parameter": 30000,
+    "checkpoint_reexport_matches": true,
+    "soft_validation_loss_recomputed": 0.4269850777,
+    "soft_loss_absolute_difference_approx": 5.6e-09,
+    "soft_loss_difference_acceptable": true,
+    "pilot_prefix_reproduced": true,
+    "quality_scope": "Credible local one-seed baseline, no obvious numerical/protocol failure. Epoch59 higher hardaccuracy was not selected."
+  },
+  "remaining_scientific_tasks_in_authorized_discovery_step": [],
+  "later_work_outside_current_authorization": [
+    "Additional matched seeds and penalty conditions",
+    "Step1.3 and later numbered steps",
+    "Official-test evaluation after selection",
+    "Fashion-MNIST hardware/power/energy assessment"
   ]
 }

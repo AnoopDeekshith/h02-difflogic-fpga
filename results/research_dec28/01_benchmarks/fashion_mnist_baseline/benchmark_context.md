@@ -38,9 +38,19 @@ NumPy oracle, including 78 lowest-index ties. Its logical toggle proxy was
 156,015,893 / 479,952,000 opportunities = 0.3250656169783645 per gate per
 pair. This is settled software activity only.
 
-The protocol was frozen unchanged after the pilot. `fashion-s0-baseline01` is
-currently running under the 60-epoch config; no final baseline metrics are
-available yet. Cross-dataset accuracy/activity differences remain descriptive
-because samples and class targets differ. Future penalty effects require
-matched Fashion conditions and the same ordered input sequence. No hardware
-mapping, power/energy reduction or novelty claim follows from this setup.
+The protocol was frozen unchanged after the pilot. `fashion-s0-baseline01`
+completed the fixed 60 epochs and passed independent final audit. Soft
+validation accuracy was 84.71% (8,471/10,000), hard accuracy was 83.97%
+(8,397/10,000), and the gap was 0.74 percentage points. All hard score rows and
+classes matched the independent NumPy oracle, including 85 lowest-index ties.
+Final validation CE was 0.4269850721; runtime was 1,964.11289 s. The full
+details, evidence and generated outputs are in the benchmark subdirectory and
+linked from the [walkthrough](../../../../docs/steps/dec28-1.2-fashion-mnist-baseline.md).
+
+The final settled logical proxy was 176,217,540 / 479,952,000 opportunities =
+0.3671565906590659 toggles per gate per pair. Cross-dataset accuracy/activity
+differences remain descriptive because samples and class targets differ; they
+do not show that one dataset is inherently harder or demonstrate a method
+effect. Future penalty effects require matched Fashion conditions and identical
+ordered input sequence. No hardware mapping, power/energy reduction or novelty
+claim follows from this result.
