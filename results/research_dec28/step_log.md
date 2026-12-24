@@ -160,3 +160,28 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
   Notes: MNIST B passes by only 0.16 pp; the Fashion C accuracy gain (+18
   images, one seed) is not evidence of a causal benefit.
 - Suite: 402 passed in 22.33 s.
+
+### Step 2.6 — A/B repeated-seed confirmation (Dec 24; C pending a decision)
+
+- 16 runs: A λ 0.1 and B λ 0.03 × MNIST/Fashion × seeds 1–4, configs from
+  `make_penalty_configs.py --candidates` (A/B only), all complete (exit 0).
+  Each is paired with its own seed's λ=0 control; λ not retuned.
+- `scripts/summarize_penalty_confirmatory.py` checks each pair (status, roles,
+  seed, λ, run IDs, split/init/connectivity/validation order, every epoch's data
+  order, oracle flags, test lock; C warm-up) and writes
+  `03_confirmatory/confirmatory_summary_v1.{json,md}`. 0 problems.
+
+  | Dataset / method | Loss (pp, mean ± SD) | Reduction (%, mean ± SD) | ≤1 pp | Step 2.7 label |
+  |---|---|---|---|---|
+  | MNIST A 0.1 | 0.56 ± 0.11 | 25.81 ± 0.33 | 4/4 | all seeds within budget |
+  | MNIST B 0.03 | 0.80 ± 0.25 | 26.55 ± 0.52 | 3/4 (s2 1.12) | trade-off |
+  | Fashion A 0.1 | 0.44 ± 0.64 | 24.30 ± 0.66 | 3/4 (s1 1.10) | trade-off |
+  | Fashion B 0.03 | 0.69 ± 0.55 | 20.31 ± 0.66 | 3/4 (s1 1.48) | trade-off |
+
+  All 16 reductions positive (19.5–27.2%). Validation only, n = 4, logical
+  switching (not energy); held-out test still locked (Step 4).
+- Independent Opus verifier (read-only): no blocking findings; own NumPy
+  evaluator reproduced all 24 models; seeds 0–4 have distinct init/connectivity/
+  data order. Non-blocking fix applied: candidate run_id checked against its
+  expected name (+1 test). Suite: 406 passed.
+- Pending: Method C confirmation (8 runs) and the λ 1.0 stress-test decision.

@@ -43,8 +43,12 @@ is deferred, with a revisit note in `results/research_dec28/limitations.md`.
 Seed-0 discovery (24 runs) is complete and its selection independently verified:
 A λ 0.1 and B λ 0.03 on both datasets cut logical toggles 20–28% within 1 pp;
 C λ_max 0.3 cuts 8–10% with ≤0.02 pp loss and is at the top of the grid.
-Next: seeds 1–4 confirmation (Step 2.6). See
-[discovery summary](../results/research_dec28/02_penalty_sweeps/discovery_summary_v1.md).
+Seeds 1–4 confirmation (Step 2.6, verified) for A and B: MNIST A stays within
+1 pp on 4/4 seeds (−25.8% toggles); MNIST B, Fashion A and Fashion B each fail
+the budget on one seed (trade-offs). Method C confirmation awaits a decision on a
+λ 1.0 stress test. See
+[discovery summary](../results/research_dec28/02_penalty_sweeps/discovery_summary_v1.md)
+and [confirmation summary](../results/research_dec28/03_confirmatory/confirmatory_summary_v1.md).
 Logical switching only; no energy result.
 
 ## Who and why
