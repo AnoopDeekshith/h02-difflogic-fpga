@@ -10,13 +10,31 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec 25 — A/B figures and Method C confirmation independently accepted.**
+The external verifier accepted the Step 3.2 A/B subset with no blockers:
+all 24 models independently recomputed, ten images reproduced byte-for-byte,
+426 tests passed in 72.34 s. Commit `f64bb67`; original images/data preserved
+and acceptance recorded separately. Step 3.2 still needs C figures.
+All eight C training runs finished 60 epochs, exit 0, last at 13:23:21 Pacific.
+Developer and fresh independent checks match all 160,000 C/control score
+vectors/classes and activity counts, pairings, warm-up and full schedule.
+The external reviewer also loaded all sixteen final checkpoints and confirmed
+their learned rules, wiring, epoch, configuration and history. C validation means:
+MNIST loss 0.105 pp / reduction 10.179%, Fashion loss −0.150 pp / reduction
+7.744%; 4/4 seeds within 1 pp for each. Fresh independent full suite:
+**438 passed in 19.40 s**, no blockers. See the
+[C walkthrough](steps/dec28-2.6-method-c-confirmation.md) and
+[accepted C review](reviews/dec28-2.6-C-external-review.md).
+Step 2.6 is verified for these two datasets; Step 3.2 still needs C figures.
+No held-out, energy, significance, causal gain or novelty claim is made.
+
 **Dec 25 workflow update:** this shell handles development and initial
 checks; Anoop launches the independent verification agent in a second shell.
 Use the [shared handoff](AGENT_HANDOFF.md) for readiness, scope, evidence and
 the report destination. No automatic sub-agent delegation under this
 arrangement. “Ready for verification” is not a completed/verified step.
 
-**Dec 25 Step 3.2 A/B subset — ready for external verification:** five PNG/SVG
+**Dec 25 Step 3.2 A/B development snapshot (superseded by acceptance above):** five PNG/SVG
 figure pairs and CSV/JSON diagnostics are prepared from 24 completed
 control/A/B confirmation models. All 240,000 validation image/model score
 vectors and classes, counts and activity totals reproduce saved results.
@@ -26,8 +44,8 @@ paired reductions, four seeds). These are logical, workload-specific
 diagnostics, not causal or energy evidence. C confirmation is excluded and
 continues separately. No training source/config changed. See
 [walkthrough](steps/dec28-3.2-ab-plots-and-diagnostics.md) and
-[review handoff](AGENT_HANDOFF.md). New analysis work is uncommitted pending
-external verification; the accepted workflow documents are committed as
+[review handoff](AGENT_HANDOFF.md). The analysis was initially uncommitted
+pending review; subsequent acceptance/commit are recorded above. Workflow documents were committed as
 `826f170` with [their review](reviews/dec25-two-shell-workflow-review.md).
 
 **Dec 25, 11:16 Pacific: Method C confirmation launched.** Anoop requested

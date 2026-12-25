@@ -1,4 +1,10 @@
-# A/B validation plots and diagnostics — awaiting independent verification
+# A/B validation plots and diagnostics — verified subset
+
+Accepted by the [external review](../../../../docs/reviews/dec28-3.2-ab-diagnostics-external-review.md)
+and committed as `f64bb67`. See `review_acceptance.json` for acceptance of
+this A/B subset only. Original data, image and render manifests are unchanged,
+including the historical “review pending” footer. The reviewer reproduced
+all ten images byte-for-byte and ran 426 tests in 72.34 s. C is separate.
 
 Development output for Dec28 Step 3.2's A/B subset. Protocol
 `dec28-penalty-v1`; official tests locked. No new training or C confirmation
@@ -9,7 +15,7 @@ result is included. All activity is settled logical switching, not energy.
 | `diagnostics.json` | 24 completed model diagnostics, 16 paired comparisons, input/source hashes, and the separate seed-0 discovery snapshot |
 | `layer_diagnostics.csv` | 144 model/layer rows; raw toggle counts, gate/pair opportunities, rates, observed/explicit constant counts, 16 rule counts, saved-soft minus recomputed-hard gap in pp |
 | `paired_tradeoffs.csv` | All 16 A/B confirmation pairs, including accuracy-budget failures; loss in pp and relative toggle reduction in percent |
-| `status.json` | Development readiness plus hashes of the three generated data files; not an independent review verdict |
+| `status.json` | Original development readiness and three data hashes; subsequent acceptance is in `review_acceptance.json` |
 | `plots/manifest.json` | Rendered image hashes, renderer hash and analysis JSON hash |
 | `plots/confirmation_tradeoffs.{png,svg}` | All confirmation seeds; frozen 1 pp boundary and failing points |
 | `plots/discovery_accuracy_switching.{png,svg}` | All seed-0 A/B/C grid points, separate from confirmation |

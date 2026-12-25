@@ -1,0 +1,773 @@
+{
+  "protocol_id": "dec28-penalty-v1",
+  "partition": "validation",
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "note": "paired against each seed's own lambda-0 control; logical settled toggles, not power or energy; n=4 descriptive statistics",
+  "datasets": {
+    "mnist": {
+      "methods": {
+        "batch_mean": {
+          "lambda": 0.1,
+          "n": 4,
+          "points": [
+            {
+              "run_id": "mnist-s1-A-l0.1",
+              "lambda": 0.1,
+              "correct": 9643,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.43,
+              "soft_accuracy_pct": 96.53,
+              "hard_total_toggles": 115994741,
+              "hard_toggle_rate": 0.2416798784045071,
+              "toggles_per_pair": 11600.634163416342,
+              "correct_lost": 44,
+              "accuracy_loss_pp": 0.44,
+              "switching_reduction_pct": 25.499856966085613,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": false,
+              "seed": 1,
+              "control_run_id": "mnist-s1-ctrl-l0",
+              "control_correct": 9687,
+              "control_hard_accuracy_pct": 96.87,
+              "control_toggles_per_pair": 15571.291129112911,
+              "control_hard_total_toggles": 155697340
+            },
+            {
+              "run_id": "mnist-s2-A-l0.1",
+              "lambda": 0.1,
+              "correct": 9637,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.37,
+              "soft_accuracy_pct": 96.55,
+              "hard_total_toggles": 113911134,
+              "hard_toggle_rate": 0.23733859635963597,
+              "toggles_per_pair": 11392.252625262527,
+              "correct_lost": 57,
+              "accuracy_loss_pp": 0.57,
+              "switching_reduction_pct": 26.203347679797005,
+              "within_1pp": true,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 2,
+              "control_run_id": "mnist-s2-ctrl-l0",
+              "control_correct": 9694,
+              "control_hard_accuracy_pct": 96.94,
+              "control_toggles_per_pair": 15437.35693569357,
+              "control_hard_total_toggles": 154358132
+            },
+            {
+              "run_id": "mnist-s3-A-l0.1",
+              "lambda": 0.1,
+              "correct": 9651,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.51,
+              "soft_accuracy_pct": 96.6,
+              "hard_total_toggles": 114492617,
+              "hard_toggle_rate": 0.23855014043070974,
+              "toggles_per_pair": 11450.406740674067,
+              "correct_lost": 53,
+              "accuracy_loss_pp": 0.53,
+              "switching_reduction_pct": 25.953055012434156,
+              "within_1pp": true,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 3,
+              "control_run_id": "mnist-s3-ctrl-l0",
+              "control_correct": 9704,
+              "control_hard_accuracy_pct": 97.04,
+              "control_toggles_per_pair": 15463.712571257125,
+              "control_hard_total_toggles": 154621662
+            },
+            {
+              "run_id": "mnist-s4-A-l0.1",
+              "lambda": 0.1,
+              "correct": 9636,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.36,
+              "soft_accuracy_pct": 96.44,
+              "hard_total_toggles": 115539905,
+              "hard_toggle_rate": 0.24073220863753042,
+              "toggles_per_pair": 11555.14601460146,
+              "correct_lost": 71,
+              "accuracy_loss_pp": 0.71,
+              "switching_reduction_pct": 25.57962259407865,
+              "within_1pp": true,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 4,
+              "control_run_id": "mnist-s4-ctrl-l0",
+              "control_correct": 9707,
+              "control_hard_accuracy_pct": 97.07,
+              "control_toggles_per_pair": 15526.857585758577,
+              "control_hard_total_toggles": 155253049
+            }
+          ],
+          "accuracy_loss_pp": {
+            "mean": 0.5625,
+            "sd": 0.11236102527122115
+          },
+          "switching_reduction_pct": {
+            "mean": 25.808970563098857,
+            "sd": 0.328859314128682
+          },
+          "control_hard_accuracy_pct": {
+            "mean": 96.98,
+            "sd": 0.0920144916122794
+          },
+          "method_hard_accuracy_pct": {
+            "mean": 96.4175,
+            "sd": 0.06898067362191806
+          },
+          "control_toggles_per_pair": {
+            "mean": 15499.804555455547,
+            "sd": 60.67545687003395
+          },
+          "method_toggles_per_pair": {
+            "mean": 11499.609885988599,
+            "sd": 95.28325692472698
+          },
+          "seeds_within_1pp": 4,
+          "all_reductions_positive": true,
+          "outcome": "reduced activity, all seeds within accuracy budget"
+        },
+        "direct": {
+          "lambda": 0.03,
+          "n": 4,
+          "points": [
+            {
+              "run_id": "mnist-s1-B-l0.03",
+              "lambda": 0.03,
+              "correct": 9634,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.34,
+              "soft_accuracy_pct": 96.55,
+              "hard_total_toggles": 113389279,
+              "hard_toggle_rate": 0.23625128971230455,
+              "toggles_per_pair": 11340.061906190618,
+              "correct_lost": 53,
+              "accuracy_loss_pp": 0.53,
+              "switching_reduction_pct": 27.173271553643755,
+              "within_1pp": true,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 1,
+              "control_run_id": "mnist-s1-ctrl-l0",
+              "control_correct": 9687,
+              "control_hard_accuracy_pct": 96.87,
+              "control_toggles_per_pair": 15571.291129112911,
+              "control_hard_total_toggles": 155697340
+            },
+            {
+              "run_id": "mnist-s2-B-l0.03",
+              "lambda": 0.03,
+              "correct": 9582,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 95.82,
+              "soft_accuracy_pct": 96.62,
+              "hard_total_toggles": 114373079,
+              "hard_toggle_rate": 0.23830107802446912,
+              "toggles_per_pair": 11438.451745174518,
+              "correct_lost": 112,
+              "accuracy_loss_pp": 1.12,
+              "switching_reduction_pct": 25.90407935229483,
+              "within_1pp": false,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 2,
+              "control_run_id": "mnist-s2-ctrl-l0",
+              "control_correct": 9694,
+              "control_hard_accuracy_pct": 96.94,
+              "control_toggles_per_pair": 15437.35693569357,
+              "control_hard_total_toggles": 154358132
+            },
+            {
+              "run_id": "mnist-s3-B-l0.03",
+              "lambda": 0.03,
+              "correct": 9618,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.18,
+              "soft_accuracy_pct": 96.62,
+              "hard_total_toggles": 113429485,
+              "hard_toggle_rate": 0.23633506058939227,
+              "toggles_per_pair": 11344.08290829083,
+              "correct_lost": 86,
+              "accuracy_loss_pp": 0.86,
+              "switching_reduction_pct": 26.64062490804167,
+              "within_1pp": true,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 3,
+              "control_run_id": "mnist-s3-ctrl-l0",
+              "control_correct": 9704,
+              "control_hard_accuracy_pct": 97.04,
+              "control_toggles_per_pair": 15463.712571257125,
+              "control_hard_total_toggles": 154621662
+            },
+            {
+              "run_id": "mnist-s4-B-l0.03",
+              "lambda": 0.03,
+              "correct": 9637,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.37,
+              "soft_accuracy_pct": 96.65,
+              "hard_total_toggles": 114160487,
+              "hard_toggle_rate": 0.23785813373003967,
+              "toggles_per_pair": 11417.190419041905,
+              "correct_lost": 70,
+              "accuracy_loss_pp": 0.7,
+              "switching_reduction_pct": 26.468119154297575,
+              "within_1pp": true,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 4,
+              "control_run_id": "mnist-s4-ctrl-l0",
+              "control_correct": 9707,
+              "control_hard_accuracy_pct": 97.07,
+              "control_toggles_per_pair": 15526.857585758577,
+              "control_hard_total_toggles": 155253049
+            }
+          ],
+          "accuracy_loss_pp": {
+            "mean": 0.8025,
+            "sd": 0.2509149922450497
+          },
+          "switching_reduction_pct": {
+            "mean": 26.546523742069457,
+            "sd": 0.5229881840880263
+          },
+          "control_hard_accuracy_pct": {
+            "mean": 96.98,
+            "sd": 0.0920144916122794
+          },
+          "method_hard_accuracy_pct": {
+            "mean": 96.17750000000001,
+            "sd": 0.25250412537884587
+          },
+          "control_toggles_per_pair": {
+            "mean": 15499.804555455547,
+            "sd": 60.67545687003395
+          },
+          "method_toggles_per_pair": {
+            "mean": 11384.946744674467,
+            "sd": 50.28896984738529
+          },
+          "seeds_within_1pp": 3,
+          "all_reductions_positive": true,
+          "outcome": "reduced activity, budget failed on some seeds: trade-off, not robust accuracy preservation"
+        },
+        "gradual_batch_mean": {
+          "lambda": 0.3,
+          "n": 4,
+          "points": [
+            {
+              "run_id": "mnist-s1-C-l0.3",
+              "lambda": 0.3,
+              "correct": 9695,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.95,
+              "soft_accuracy_pct": 97.0,
+              "hard_total_toggles": 140041137,
+              "hard_toggle_rate": 0.2917815469046905,
+              "toggles_per_pair": 14005.514251425142,
+              "correct_lost": -8,
+              "accuracy_loss_pp": -0.08,
+              "switching_reduction_pct": 10.0555365942668,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": true,
+              "seed": 1,
+              "control_run_id": "mnist-s1-ctrl-l0",
+              "control_correct": 9687,
+              "control_hard_accuracy_pct": 96.87,
+              "control_toggles_per_pair": 15571.291129112911,
+              "control_hard_total_toggles": 155697340
+            },
+            {
+              "run_id": "mnist-s2-C-l0.3",
+              "lambda": 0.3,
+              "correct": 9683,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.83,
+              "soft_accuracy_pct": 96.92,
+              "hard_total_toggles": 138601009,
+              "hard_toggle_rate": 0.28878098018135145,
+              "toggles_per_pair": 13861.48704870487,
+              "correct_lost": 11,
+              "accuracy_loss_pp": 0.11,
+              "switching_reduction_pct": 10.208158647579383,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": false,
+              "seed": 2,
+              "control_run_id": "mnist-s2-ctrl-l0",
+              "control_correct": 9694,
+              "control_hard_accuracy_pct": 96.94,
+              "control_toggles_per_pair": 15437.35693569357,
+              "control_hard_total_toggles": 154358132
+            },
+            {
+              "run_id": "mnist-s3-C-l0.3",
+              "lambda": 0.3,
+              "correct": 9683,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.83,
+              "soft_accuracy_pct": 96.95,
+              "hard_total_toggles": 138539842,
+              "hard_toggle_rate": 0.28865353618695205,
+              "toggles_per_pair": 13855.369736973696,
+              "correct_lost": 21,
+              "accuracy_loss_pp": 0.21,
+              "switching_reduction_pct": 10.400754843781202,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": false,
+              "seed": 3,
+              "control_run_id": "mnist-s3-ctrl-l0",
+              "control_correct": 9704,
+              "control_hard_accuracy_pct": 97.04,
+              "control_toggles_per_pair": 15463.712571257125,
+              "control_hard_total_toggles": 154621662
+            },
+            {
+              "run_id": "mnist-s4-C-l0.3",
+              "lambda": 0.3,
+              "correct": 9689,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 96.89,
+              "soft_accuracy_pct": 97.01,
+              "hard_total_toggles": 139648206,
+              "hard_toggle_rate": 0.2909628587858786,
+              "toggles_per_pair": 13966.217221722172,
+              "correct_lost": 18,
+              "accuracy_loss_pp": 0.18,
+              "switching_reduction_pct": 10.051231264385667,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": false,
+              "seed": 4,
+              "control_run_id": "mnist-s4-ctrl-l0",
+              "control_correct": 9707,
+              "control_hard_accuracy_pct": 97.07,
+              "control_toggles_per_pair": 15526.857585758577,
+              "control_hard_total_toggles": 155253049
+            }
+          ],
+          "accuracy_loss_pp": {
+            "mean": 0.105,
+            "sd": 0.13025615788386616
+          },
+          "switching_reduction_pct": {
+            "mean": 10.178920337503262,
+            "sd": 0.1649176303899989
+          },
+          "control_hard_accuracy_pct": {
+            "mean": 96.98,
+            "sd": 0.0920144916122794
+          },
+          "method_hard_accuracy_pct": {
+            "mean": 96.875,
+            "sd": 0.05744562646538246
+          },
+          "control_toggles_per_pair": {
+            "mean": 15499.804555455547,
+            "sd": 60.67545687003395
+          },
+          "method_toggles_per_pair": {
+            "mean": 13922.14706470647,
+            "sd": 75.34612487540232
+          },
+          "seeds_within_1pp": 4,
+          "all_reductions_positive": true,
+          "outcome": "reduced activity, all seeds within accuracy budget"
+        }
+      }
+    },
+    "fashion": {
+      "methods": {
+        "batch_mean": {
+          "lambda": 0.1,
+          "n": 4,
+          "points": [
+            {
+              "run_id": "fashion-s1-A-l0.1",
+              "lambda": 0.1,
+              "correct": 8303,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 83.03,
+              "soft_accuracy_pct": 84.46,
+              "hard_total_toggles": 132023468,
+              "hard_toggle_rate": 0.27507639930659733,
+              "toggles_per_pair": 13203.667166716672,
+              "correct_lost": 110,
+              "accuracy_loss_pp": 1.1,
+              "switching_reduction_pct": 25.25427937166962,
+              "within_1pp": false,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 1,
+              "control_run_id": "fashion-s1-ctrl-l0",
+              "control_correct": 8413,
+              "control_hard_accuracy_pct": 84.13,
+              "control_toggles_per_pair": 17664.7800780078,
+              "control_hard_total_toggles": 176630136
+            },
+            {
+              "run_id": "fashion-s2-A-l0.1",
+              "lambda": 0.1,
+              "correct": 8322,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 83.22,
+              "soft_accuracy_pct": 84.29,
+              "hard_total_toggles": 134784636,
+              "hard_toggle_rate": 0.2808294079407941,
+              "toggles_per_pair": 13479.811581158116,
+              "correct_lost": 88,
+              "accuracy_loss_pp": 0.88,
+              "switching_reduction_pct": 23.89381534352031,
+              "within_1pp": true,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 2,
+              "control_run_id": "fashion-s2-ctrl-l0",
+              "control_correct": 8410,
+              "control_hard_accuracy_pct": 84.1,
+              "control_toggles_per_pair": 17711.847784778478,
+              "control_hard_total_toggles": 177100766
+            },
+            {
+              "run_id": "fashion-s3-A-l0.1",
+              "lambda": 0.1,
+              "correct": 8400,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 84.0,
+              "soft_accuracy_pct": 84.69,
+              "hard_total_toggles": 134024993,
+              "hard_toggle_rate": 0.27924666008267496,
+              "toggles_per_pair": 13403.839683968397,
+              "correct_lost": -12,
+              "accuracy_loss_pp": -0.12,
+              "switching_reduction_pct": 24.23750207156246,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": true,
+              "seed": 3,
+              "control_run_id": "fashion-s3-ctrl-l0",
+              "control_correct": 8388,
+              "control_hard_accuracy_pct": 83.88,
+              "control_toggles_per_pair": 17691.91889188919,
+              "control_hard_total_toggles": 176901497
+            },
+            {
+              "run_id": "fashion-s4-A-l0.1",
+              "lambda": 0.1,
+              "correct": 8397,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 83.97,
+              "soft_accuracy_pct": 84.6,
+              "hard_total_toggles": 134533346,
+              "hard_toggle_rate": 0.2803058347501417,
+              "toggles_per_pair": 13454.6800680068,
+              "correct_lost": -9,
+              "accuracy_loss_pp": -0.09,
+              "switching_reduction_pct": 23.820973150547854,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": true,
+              "seed": 4,
+              "control_run_id": "fashion-s4-ctrl-l0",
+              "control_correct": 8388,
+              "control_hard_accuracy_pct": 83.88,
+              "control_toggles_per_pair": 17661.921692169217,
+              "control_hard_total_toggles": 176601555
+            }
+          ],
+          "accuracy_loss_pp": {
+            "mean": 0.4425,
+            "sd": 0.6386639700708556
+          },
+          "switching_reduction_pct": {
+            "mean": 24.30164248432506,
+            "sd": 0.6605545692546764
+          },
+          "control_hard_accuracy_pct": {
+            "mean": 83.9975,
+            "sd": 0.136228973912796
+          },
+          "method_hard_accuracy_pct": {
+            "mean": 83.555,
+            "sd": 0.5026927491022718
+          },
+          "control_toggles_per_pair": {
+            "mean": 17682.61711171117,
+            "sd": 23.716488805615466
+          },
+          "method_toggles_per_pair": {
+            "mean": 13385.499624962496,
+            "sd": 125.27314079949467
+          },
+          "seeds_within_1pp": 3,
+          "all_reductions_positive": true,
+          "outcome": "reduced activity, budget failed on some seeds: trade-off, not robust accuracy preservation"
+        },
+        "direct": {
+          "lambda": 0.03,
+          "n": 4,
+          "points": [
+            {
+              "run_id": "fashion-s1-B-l0.03",
+              "lambda": 0.03,
+              "correct": 8265,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 82.65,
+              "soft_accuracy_pct": 84.27,
+              "hard_total_toggles": 140356126,
+              "hard_toggle_rate": 0.2924378396172951,
+              "toggles_per_pair": 14037.016301630163,
+              "correct_lost": 148,
+              "accuracy_loss_pp": 1.48,
+              "switching_reduction_pct": 20.536705016181383,
+              "within_1pp": false,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 1,
+              "control_run_id": "fashion-s1-ctrl-l0",
+              "control_correct": 8413,
+              "control_hard_accuracy_pct": 84.13,
+              "control_toggles_per_pair": 17664.7800780078,
+              "control_hard_total_toggles": 176630136
+            },
+            {
+              "run_id": "fashion-s2-B-l0.03",
+              "lambda": 0.03,
+              "correct": 8377,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 83.77,
+              "soft_accuracy_pct": 84.55,
+              "hard_total_toggles": 141419715,
+              "hard_toggle_rate": 0.2946538716371637,
+              "toggles_per_pair": 14143.385838583858,
+              "correct_lost": 33,
+              "accuracy_loss_pp": 0.33,
+              "switching_reduction_pct": 20.147316020078648,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": false,
+              "seed": 2,
+              "control_run_id": "fashion-s2-ctrl-l0",
+              "control_correct": 8410,
+              "control_hard_accuracy_pct": 84.1,
+              "control_toggles_per_pair": 17711.847784778478,
+              "control_hard_total_toggles": 177100766
+            },
+            {
+              "run_id": "fashion-s3-B-l0.03",
+              "lambda": 0.03,
+              "correct": 8325,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 83.25,
+              "soft_accuracy_pct": 84.5,
+              "hard_total_toggles": 139653996,
+              "hard_toggle_rate": 0.2909749224922492,
+              "toggles_per_pair": 13966.796279627963,
+              "correct_lost": 63,
+              "accuracy_loss_pp": 0.63,
+              "switching_reduction_pct": 21.055503560831937,
+              "within_1pp": true,
+              "within_0_5pp": false,
+              "within_0pp": false,
+              "seed": 3,
+              "control_run_id": "fashion-s3-ctrl-l0",
+              "control_correct": 8388,
+              "control_hard_accuracy_pct": 83.88,
+              "control_toggles_per_pair": 17691.91889188919,
+              "control_hard_total_toggles": 176901497
+            },
+            {
+              "run_id": "fashion-s4-B-l0.03",
+              "lambda": 0.03,
+              "correct": 8358,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 83.58,
+              "soft_accuracy_pct": 84.86,
+              "hard_total_toggles": 142189251,
+              "hard_toggle_rate": 0.2962572319731973,
+              "toggles_per_pair": 14220.347134713471,
+              "correct_lost": 30,
+              "accuracy_loss_pp": 0.3,
+              "switching_reduction_pct": 19.48584427809823,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": false,
+              "seed": 4,
+              "control_run_id": "fashion-s4-ctrl-l0",
+              "control_correct": 8388,
+              "control_hard_accuracy_pct": 83.88,
+              "control_toggles_per_pair": 17661.921692169217,
+              "control_hard_total_toggles": 176601555
+            }
+          ],
+          "accuracy_loss_pp": {
+            "mean": 0.685,
+            "sd": 0.5505451843400322
+          },
+          "switching_reduction_pct": {
+            "mean": 20.30634221879755,
+            "sd": 0.6615174317149111
+          },
+          "control_hard_accuracy_pct": {
+            "mean": 83.9975,
+            "sd": 0.136228973912796
+          },
+          "method_hard_accuracy_pct": {
+            "mean": 83.3125,
+            "sd": 0.4911466176204372
+          },
+          "control_toggles_per_pair": {
+            "mean": 17682.61711171117,
+            "sd": 23.716488805615466
+          },
+          "method_toggles_per_pair": {
+            "mean": 14091.886388638864,
+            "sd": 112.26845571721256
+          },
+          "seeds_within_1pp": 3,
+          "all_reductions_positive": true,
+          "outcome": "reduced activity, budget failed on some seeds: trade-off, not robust accuracy preservation"
+        },
+        "gradual_batch_mean": {
+          "lambda": 0.3,
+          "n": 4,
+          "points": [
+            {
+              "run_id": "fashion-s1-C-l0.3",
+              "lambda": 0.3,
+              "correct": 8426,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 84.26,
+              "soft_accuracy_pct": 84.73,
+              "hard_total_toggles": 163247619,
+              "hard_toggle_rate": 0.3401332195719572,
+              "toggles_per_pair": 16326.394539453946,
+              "correct_lost": -13,
+              "accuracy_loss_pp": -0.13,
+              "switching_reduction_pct": 7.576576287072553,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": true,
+              "seed": 1,
+              "control_run_id": "fashion-s1-ctrl-l0",
+              "control_correct": 8413,
+              "control_hard_accuracy_pct": 84.13,
+              "control_toggles_per_pair": 17664.7800780078,
+              "control_hard_total_toggles": 176630136
+            },
+            {
+              "run_id": "fashion-s2-C-l0.3",
+              "lambda": 0.3,
+              "correct": 8390,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 83.9,
+              "soft_accuracy_pct": 84.56,
+              "hard_total_toggles": 163429113,
+              "hard_toggle_rate": 0.3405113698869887,
+              "toggles_per_pair": 16344.545754575458,
+              "correct_lost": 20,
+              "accuracy_loss_pp": 0.2,
+              "switching_reduction_pct": 7.719702917603417,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": false,
+              "seed": 2,
+              "control_run_id": "fashion-s2-ctrl-l0",
+              "control_correct": 8410,
+              "control_hard_accuracy_pct": 84.1,
+              "control_toggles_per_pair": 17711.847784778478,
+              "control_hard_total_toggles": 177100766
+            },
+            {
+              "run_id": "fashion-s3-C-l0.3",
+              "lambda": 0.3,
+              "correct": 8429,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 84.29,
+              "soft_accuracy_pct": 84.77,
+              "hard_total_toggles": 162907034,
+              "hard_toggle_rate": 0.3394235965263193,
+              "toggles_per_pair": 16292.332633263326,
+              "correct_lost": -41,
+              "accuracy_loss_pp": -0.41,
+              "switching_reduction_pct": 7.910878786966964,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": true,
+              "seed": 3,
+              "control_run_id": "fashion-s3-ctrl-l0",
+              "control_correct": 8388,
+              "control_hard_accuracy_pct": 83.88,
+              "control_toggles_per_pair": 17691.91889188919,
+              "control_hard_total_toggles": 176901497
+            },
+            {
+              "run_id": "fashion-s4-C-l0.3",
+              "lambda": 0.3,
+              "correct": 8414,
+              "eval_n": 10000,
+              "hard_accuracy_pct": 84.14,
+              "soft_accuracy_pct": 84.46,
+              "hard_total_toggles": 162878863,
+              "hard_toggle_rate": 0.3393649010734407,
+              "toggles_per_pair": 16289.515251525152,
+              "correct_lost": -26,
+              "accuracy_loss_pp": -0.26,
+              "switching_reduction_pct": 7.770425351011207,
+              "within_1pp": true,
+              "within_0_5pp": true,
+              "within_0pp": true,
+              "seed": 4,
+              "control_run_id": "fashion-s4-ctrl-l0",
+              "control_correct": 8388,
+              "control_hard_accuracy_pct": 83.88,
+              "control_toggles_per_pair": 17661.921692169217,
+              "control_hard_total_toggles": 176601555
+            }
+          ],
+          "accuracy_loss_pp": {
+            "mean": -0.15,
+            "sd": 0.25987176324743966
+          },
+          "switching_reduction_pct": {
+            "mean": 7.744395835663536,
+            "sd": 0.13804256570051063
+          },
+          "control_hard_accuracy_pct": {
+            "mean": 83.9975,
+            "sd": 0.136228973912796
+          },
+          "method_hard_accuracy_pct": {
+            "mean": 84.14750000000001,
+            "sd": 0.17727097901235847
+          },
+          "control_toggles_per_pair": {
+            "mean": 17682.61711171117,
+            "sd": 23.716488805615466
+          },
+          "method_toggles_per_pair": {
+            "mean": 16313.19704470447,
+            "sd": 26.78971488719229
+          },
+          "seeds_within_1pp": 4,
+          "all_reductions_positive": true,
+          "outcome": "reduced activity, all seeds within accuracy budget"
+        }
+      }
+    }
+  },
+  "pending": [],
+  "problems": []
+}

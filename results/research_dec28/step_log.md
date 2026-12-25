@@ -288,3 +288,88 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
   verifier using `docs/AGENT_HANDOFF.md`. Do not mark this subset independently
   verified or commit it before acceptance and recheck of blocking corrections.
   Prior workflow-only external acceptance was committed as `826f170`.
+
+### Step 3.2 — A/B subset external acceptance (Dec 25)
+
+- Status: **A/B SUBSET VERIFIED / COMMITTED `f64bb67`**; overall Step 3.2
+  remains partial. No blocking findings in
+  [external report](../../docs/reviews/dec28-3.2-ab-diagnostics-external-review.md).
+- Independent raw evaluator matched all 24 models, 240,000 score rows/classes,
+  per-layer transitions, constants and rules. Raw pairing, statistics and all
+  ten rendered files reproduced; verifier suite **426 passed in 72.34 s**.
+- All 43 recorded file/reference/audit hashes and scoped diff matched before
+  closure. Preserved code, numeric data and images byte-for-byte. Separate
+  `review_acceptance.json` records acceptance despite the historical image
+  footer. Documentation updates record that verdict; no results changed.
+- Non-blockers: retain overlapping labels/exact CSV/JSON; extra rejection-path
+  coverage deferred; include controls' absolute constant shares; fresh C
+  verifier preferred. No figure rerender or energy/causal claim.
+- Git whitespace checks flagged only generated SVG path formatting, retained
+  to preserve reviewed hashes. Source/document checks pass; raw evidence is
+  in `runs/research_dec28/audit/ab_commit_whitespace_check.{log,json}`.
+
+### Step 2.6 — C confirmation complete, development bundle ready (Dec 25)
+
+- Status: **READY FOR INDEPENDENT VERIFICATION**, not yet accepted. All eight
+  `{mnist,fashion}-s{1,2,3,4}-C-l0.3` runs complete at 60 epochs, exit 0.
+  Last finish 13:23:21 Pacific; batch took about 2 h 7 min after valid launch.
+- Question/protocol: confirm discovery-selected gradual λ_max=0.3 with the
+  unchanged `dec28-penalty-v1` matched controls/settings. No tuning or test use.
+- Code: `scripts/check_method_c_confirmation.py`; twelve focused tests in
+  `tests/test_method_c_confirmation.py`. It produces a fresh separate bundle
+  without rewriting the reviewed A/B summaries or figures. No training.
+- Evidence: `results/research_dec28/03_confirmatory/method_C_v1/` has the full
+  A/B/C summary, sixteen golden model checks and hashes. Raw artifacts remain
+  under `runs/research_dec28/02_penalty_sweeps/`. Commands and all seed points:
+  [C walkthrough](../../docs/steps/dec28-2.6-method-c-confirmation.md).
+- Fairness/correctness: all sixteen C/control models match 160,000 saved
+  validation score vectors/classes, counts and per-layer/total toggles; paired
+  x/y/split hashes, configs, source provenance, all warm-up rows and all sixty
+  schedule coefficients checked. A/B summary values remain exactly unchanged.
+- Preliminary paired mean ± sample SD (n=4): MNIST C loss 0.105 ± 0.130 pp,
+  reduction 10.179 ± 0.165%; Fashion loss −0.150 ± 0.260 pp, reduction
+  7.744 ± 0.138%. Both 4/4 within 1 pp; every reduction positive. Absolute
+  paired control/candidate counts and toggles/pair are in the bundle tables.
+- Shared registry: filled three derived cells per C row (24 cells), atomic
+  replacement under lock; checked every other cell and blocked provenance
+  unchanged. Audit/backup: `method_C_registry_{update.json,before.csv}` under
+  `runs/research_dec28/audit/`. No registry write by the bundle script itself.
+- Developer suite: **438 passed in 20.64 s**. Logs:
+  `runs/research_dec28/audit/method_C_developer_{checks,pytest}.log`.
+- Limits: validation logical switching only; four seeds, not significance or
+  causal improvement. No test, hardware, energy or novelty claim. Checkpoint
+  tensors are not deserialized. C plots/full Step 3.2 remain open.
+- Next: fresh independent C reviewer per `docs/AGENT_HANDOFF.md`; fix/recheck
+  blockers before Step 2.6 acceptance/commit. Final method selection, Digits
+  anchor and held-out/hardware work remain separate; no final method chosen.
+
+### Step 2.6 — fresh external C acceptance (Dec 25)
+
+- Status: **VERIFIED for MNIST/Fashion Method C confirmation**, no blockers.
+  [Report](../../docs/reviews/dec28-2.6-C-external-review.md). This closes
+  Step 2.6 for these standard datasets; Step 3.2 C figures remain open.
+- All 54 snapshot/reference/audit/protected hashes and scoped diff matched at
+  review start/end and before closure. Code, numerical results, original
+  manifests, registry values and protected A/B artifacts remain unchanged.
+  Separate acceptance metadata records the verdict.
+- Fresh independent Boolean evaluator matched all sixteen models' 160,000
+  score vectors/classes, real ties, correct counts and exact layer transitions.
+  It rebuilt the local training data/encoding/split and detected deliberately
+  flipped gates and swapped inputs in negative-control checks.
+- Pairings: identical starting weights/wiring/split/encoding and all sixty
+  epoch orders. All warm-up fields except timing match for epochs 1–12;
+  divergence starts at epoch 13. Every coefficient matches the frozen schedule.
+- Checkpoint gap closed independently: all sixteen checkpoints loaded with
+  `weights_only=True`; epoch 60, learned rules/wiring, config and history match
+  their files. The developer checker itself still does not deserialize tensors.
+- Registry: exactly the intended 24 derived cells; all earlier rows and six
+  blocked/failed provenance rows intact. Bundle reproduction byte-identical.
+- Independent tests: **12 focused pass; 438 full-suite pass in 19.40 s**.
+- Accepted validation results (n=4, mean ± sample SD): MNIST loss
+  0.105 ± 0.130 pp / reduction 10.179 ± 0.165%; Fashion −0.150 ± 0.260 pp /
+  7.744 ± 0.138%; each 4/4 within 1 pp, all reductions positive.
+- Non-blockers recorded: optional fault-injection coverage deferred; precision
+  difference is formatting; Fashion gain is descriptive, not causal. No held-
+  out, significance, energy or novelty claim. Final selection not performed.
+- Next: C figures/full Step 3.2 and remaining planned software/hardware work;
+  no new READY review scope until its development handoff is prepared.

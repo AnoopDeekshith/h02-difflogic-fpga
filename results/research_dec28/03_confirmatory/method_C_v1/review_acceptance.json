@@ -1,0 +1,64 @@
+{
+  "status": "VERIFIED",
+  "scope": "Dec28 Step2.6 Method C confirmation: MNIST/Fashion seeds1-4 against own controls, lambda_max0.3",
+  "recorded_at": "2026-12-25T14:37:51.740361-08:00",
+  "review_report": "docs/reviews/dec28-2.6-C-external-review.md",
+  "review_report_sha256": "11cbe5224ce61f7fd8d26f6d359c9ef4a733af050ff4eb952b48f4b68befec76",
+  "original_snapshot": "runs/research_dec28/audit/method_C_review_snapshot.json",
+  "original_snapshot_sha256": "b1485cab0f213597e14d3e6124c5f1799d0819a8654c1d5f811935af7fd26ad4",
+  "reviewed_base_head": "f64bb6716899c9670639b68696d27958188e5cab",
+  "reviewed_files_sha256": {
+    "scripts/check_method_c_confirmation.py": "bf4b7970a44c87681b14632c5880ec1c485e5e27040cbb14e046c78470885b35",
+    "tests/test_method_c_confirmation.py": "e9cad206c62f225ca019bab7155f4790ded26bc7edca0eca84574c70bb34ccb2",
+    "results/research_dec28/run_registry.csv": "bbd99cc3d9b802f9db1e399fe7e3aeb921bf5df5e90837cb422a872cc70f98ed",
+    "docs/AGENT_HANDOFF.md": "941a8a2dfd6279ebf0566ebf115a84bcadffc55739d44b62ec2cd94b0adbdd68",
+    "docs/PROJECT_CONTEXT.md": "78bdd15259f2773b07a8576a83ab9dd0e388a74796fb80934dd65fb7bfe943c1",
+    "docs/PROJECT_CHECKLIST.md": "d57e6088909e1fe03d3ba22c2a7934a018c5e7af4ac96ff83a8ecaf8dab26f2e",
+    "docs/steps/README.md": "2003610118487fc0515f61161b9403e09ea0594ab1313752a383aee0168915ad",
+    "docs/steps/dec28-2.6-method-c-confirmation.md": "ed2a89c918bb6681337d94d143d4fa9ea7db8fa08ebddc7366692e6a78a353b2",
+    "docs/steps/dec28-2.5-2.6-penalty-sweep-and-confirmation.md": "2c6d2ab9f3fdb6e478ccd475029ee9897f3b7fc011cf588687501f7c6ceaf2d6",
+    "docs/steps/dec28-3.2-ab-plots-and-diagnostics.md": "2a041886ea6601d4be7495d91f7615d64fd4c0f56d1d10113a5d8bba97fe20be",
+    "docs/reviews/dec28-3.2-ab-diagnostics-debug.md": "7d99dd383368426706474854aa32a12b20ae5a1becdb3e53c48ed2f7c6bcc855",
+    "results/research_dec28/figures/ab_diagnostics_v1/README.md": "feace7c119569962852454d3d14b4aa7fdc9c969e29d2579c133777d8da47ea3",
+    "results/research_dec28/step_log.md": "111890ce67067063f4fb2c0cac5a30136c0aa5a3b42c6bfbb3151c873c849d63",
+    "results/research_dec28/03_confirmatory/method_C_v1/README.md": "5fa1aba642536bc8e62b2c41159b3d61efda904261f263f606cc4dd9c29f8a61",
+    "results/research_dec28/03_confirmatory/method_C_v1/model_checks.json": "414b5dbb810068a6e436aacbbb03caecd6275147d2c027013b2a737f8acabe27",
+    "results/research_dec28/03_confirmatory/method_C_v1/status.json": "ee345106880f41e02e041667bd06449d752146b15a4c1ec11adb2bd95b17a645",
+    "results/research_dec28/03_confirmatory/method_C_v1/summary.json": "d309680462277fccdd0df4d317d1329e2291db53aa00707e3df0fc1abc4d87f9",
+    "results/research_dec28/03_confirmatory/method_C_v1/summary.md": "2a0bd61a235be13c09a3eb9216d7ec17a718928bd49064d01b99249bc4541f44"
+  },
+  "protected_numerical_code_and_registry_sha256": {
+    "scripts/check_method_c_confirmation.py": "bf4b7970a44c87681b14632c5880ec1c485e5e27040cbb14e046c78470885b35",
+    "tests/test_method_c_confirmation.py": "e9cad206c62f225ca019bab7155f4790ded26bc7edca0eca84574c70bb34ccb2",
+    "results/research_dec28/run_registry.csv": "bbd99cc3d9b802f9db1e399fe7e3aeb921bf5df5e90837cb422a872cc70f98ed",
+    "results/research_dec28/03_confirmatory/method_C_v1/model_checks.json": "414b5dbb810068a6e436aacbbb03caecd6275147d2c027013b2a737f8acabe27",
+    "results/research_dec28/03_confirmatory/method_C_v1/status.json": "ee345106880f41e02e041667bd06449d752146b15a4c1ec11adb2bd95b17a645",
+    "results/research_dec28/03_confirmatory/method_C_v1/summary.json": "d309680462277fccdd0df4d317d1329e2291db53aa00707e3df0fc1abc4d87f9"
+  },
+  "external_suite": {
+    "passed": 438,
+    "seconds": 19.4,
+    "focused_passed": 12
+  },
+  "independent_checkpoint_deserialization": {
+    "models": 16,
+    "epoch": 60,
+    "weights_rules_wiring_config_history_match": true
+  },
+  "blocking_findings": [],
+  "nonblocking_disposition": {
+    "fault_injection_tests": "Optional follow-up; accepted data and independent negative controls pass.",
+    "display_precision": "Original output values preserved; difference is rounding only.",
+    "fashion_accuracy_gain": "Observed validation difference, no causal/significance claim.",
+    "checkpoint_limitation": "External review loaded all sixteen checkpoints; developer path still does not deserialize."
+  },
+  "not_in_scope": [
+    "C figures/full Step3.2",
+    "final selection",
+    "held-out evaluation",
+    "Digits anchor",
+    "hardware/power/energy",
+    "novelty"
+  ],
+  "closure_note": "Only documentation acceptance/checkpoint citations updated after review. Original code, summary/model-check data, manifests, registry and A/B artifacts unchanged."
+}

@@ -1,0 +1,8 @@
+{
+  "status": "ready_for_independent_verification",
+  "files_sha256": {
+    "summary.json": "d309680462277fccdd0df4d317d1329e2291db53aa00707e3df0fc1abc4d87f9",
+    "model_checks.json": "414b5dbb810068a6e436aacbbb03caecd6275147d2c027013b2a737f8acabe27",
+    "summary.md": "2a0bd61a235be13c09a3eb9216d7ec17a718928bd49064d01b99249bc4541f44"
+  }
+}
