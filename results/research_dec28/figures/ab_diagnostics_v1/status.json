@@ -1,0 +1,8 @@
+{
+  "status": "ready_for_independent_verification",
+  "files_sha256": {
+    "paired_tradeoffs.csv": "2443d4d278690c1eb78482f53e3228eab985386226858a5f8e0d63e500bd7df3",
+    "layer_diagnostics.csv": "05f35194e13d3aa69946572c4961ab876b49d493f2a2ef6b62217be0dc562e95",
+    "diagnostics.json": "cd4e8240aa8cb8b1fa70aab53896ed33d7100ca271ab2dfe9ba0aa46a0c4419b"
+  }
+}

@@ -16,6 +16,20 @@ Use the [shared handoff](AGENT_HANDOFF.md) for readiness, scope, evidence and
 the report destination. No automatic sub-agent delegation under this
 arrangement. “Ready for verification” is not a completed/verified step.
 
+**Dec 25 Step 3.2 A/B subset — ready for external verification:** five PNG/SVG
+figure pairs and CSV/JSON diagnostics are prepared from 24 completed
+control/A/B confirmation models. All 240,000 validation image/model score
+vectors and classes, counts and activity totals reproduce saved results.
+Full developer suite: 426 passed in 98.93 s. Observed constant gates increase;
+for MNIST A, layer-1 switching falls 39.03% versus 9.29% in layer 6 (means of
+paired reductions, four seeds). These are logical, workload-specific
+diagnostics, not causal or energy evidence. C confirmation is excluded and
+continues separately. No training source/config changed. See
+[walkthrough](steps/dec28-3.2-ab-plots-and-diagnostics.md) and
+[review handoff](AGENT_HANDOFF.md). New analysis work is uncommitted pending
+external verification; the accepted workflow documents are committed as
+`826f170` with [their review](reviews/dec25-two-shell-workflow-review.md).
+
 **Dec 25, 11:16 Pacific: Method C confirmation launched.** Anoop requested
 the next step and a deadline assessment. Continue the frozen λ_max=0.3 on
 MNIST/Fashion seeds 1–4; defer optional λ_max=1.0 stress tests. Five jobs are

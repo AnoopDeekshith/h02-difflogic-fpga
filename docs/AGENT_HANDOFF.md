@@ -1,8 +1,9 @@
 # Shared development and verification handoff
 
 Research plan: [December 28 execution plan](DLGN_Research_Execution_Plan_Dec28.md).
-Rules: [AGENTS.md](../AGENTS.md). Current step: **Dec28 2.6**, Method C
-confirmation. This file coordinates two shells; it does not replace the plan.
+Rules: [AGENTS.md](../AGENTS.md). Current work: **Dec28 3.2 A/B plots and
+diagnostics ready for review**; Step 2.6 C confirmation trains separately.
+This file coordinates two shells; it does not replace the plan.
 
 ## Ownership and acceptance
 
@@ -24,8 +25,8 @@ complete merely because a launch or part of the implementation passed.
 
 ## Current handoff: RUNNING — final C results not ready
 
-- Recorded Dec 25, 2026. Last committed development checkpoint: `8f43a8d`
-  (launch record), following `5889eb2` (reviewed C configs).
+- Recorded Dec 25, 2026. Last committed checkpoint: `826f170` (externally
+  verified workflow), after `8f43a8d` (launch) and `5889eb2` (C configs).
 - C λ_max=0.3, MNIST/Fashion seeds 1–4, 60 epochs, five CPU workers. All
   eight configs are frozen. Optional λ_max=1.0 stress tests deferred.
 - Five jobs launched, three queued at launch; inspect live status for current
@@ -34,8 +35,11 @@ complete merely because a launch or part of the implementation passed.
   `runs/research_dec28/audit/step26-C-launch-pytest.log`. Prior launch-only
   independent review is in [the debug record](reviews/dec28-2.6-C-launch-debug.md).
   It is not a review of final C results.
-- This workflow-documentation change is uncommitted and awaiting external
-  review; no numbered research step is completed by creating this handoff.
+- The initial workflow scope was accepted in
+  [the external report](reviews/dec25-two-shell-workflow-review.md) and
+  committed as `826f170`. Its four optional suggestions remain recorded;
+  no blocking finding was raised. The current uncommitted work is the new
+  plots/diagnostics scope below, not an accepted C result.
 
 Active batch evidence, under `runs/research_dec28/02_penalty_sweeps/`:
 
@@ -48,21 +52,76 @@ Active batch evidence, under `runs/research_dec28/02_penalty_sweeps/`:
 Check every run status; the queue wrapper does not propagate worker failure.
 Do not treat the old A/B-only summary as a completed C summary.
 
-## READY FOR INDEPENDENT VERIFICATION — workflow documents only
+## READY FOR INDEPENDENT VERIFICATION — Step 3.2 A/B subset
 
-This bounded scope is ready now: `AGENTS.md`,
-`docs/DLGN_Research_Execution_Plan_Dec28.md`, `docs/PROJECT_CONTEXT.md`,
-`docs/PROJECT_CHECKLIST.md`, and this handoff file. Base HEAD: `8f43a8d`.
-Exact file hashes and scoped diff hash are recorded in
-`runs/research_dec28/audit/two_shell_workflow_snapshot.json`.
-Initial checks: scoped diff whitespace and local Markdown links. No code,
-experiment configuration, training source or result was changed for this
-workflow update. Reviewer acceptance is still pending; do not commit yet.
-Review consistency with Anoop's manual two-agent request and preservation of
-independent verification, source freeze, data lock and commit rules.
-Write `docs/reviews/dec25-two-shell-workflow-review.md`.
+Base HEAD: `826f170`. Exact file hashes (including untracked code/results),
+scoped diff hash and reference hashes are in
+`runs/research_dec28/audit/ab_diagnostics_review_snapshot.json`.
+Freeze this scope while review runs; live C progress is outside the snapshot.
 
-## Developer checklist before changing status to READY
+Implementation and tests:
+- `scripts/analyze_penalty_models.py` — streamed golden NumPy diagnostics,
+  input/provenance validation, exact comparisons and CSV/JSON export;
+- `scripts/plot_penalty_diagnostics.py` — five PNG/SVG figures;
+- `tests/test_penalty_diagnostics.py` — twenty focused cases.
+
+Results: `results/research_dec28/figures/ab_diagnostics_v1/`, including
+`diagnostics.json`, `layer_diagnostics.csv`, `paired_tradeoffs.csv`,
+`status.json`, and `plots/` with ten image files plus their manifest.
+The preserved failed attempt is
+`results/research_dec28/figures/ab_diagnostics_v1_failed_attempt01/status.json`.
+Documentation: this handoff, context, checklist, learning index,
+`docs/steps/dec28-3.2-ab-plots-and-diagnostics.md`,
+`docs/reviews/dec28-3.2-ab-diagnostics-debug.md`, and the appended Step 3.2
+entry in `results/research_dec28/step_log.md`.
+
+Scope: **24 completed confirmation models**, MNIST/Fashion × seeds 1–4 ×
+control/A/B. Candidates remain A λ=0.1 and B λ=0.03. Recomputed all 240,000
+validation score vectors/classes, exact per-layer/total toggles, correct
+counts, denominators and sixteen paired trade-offs. Constant-gate and rule
+diagnostics are new. Discovery figure separately uses all 24 existing
+seed-0 A/B/C grid points; those model outputs were previously independently
+verified, not re-evaluated by this script. No C confirmation, test evaluation,
+mapping, power, energy, causality or novelty claim is included.
+
+Developer checks:
+- Focused: twenty passed in 1.15 s.
+- Full suite: **426 passed in 98.93 s**;
+  `runs/research_dec28/audit/ab_diagnostics_full_pytest.log`.
+- Successful diagnostic log:
+  `runs/research_dec28/audit/ab_diagnostics_developer_attempt02.log`.
+- Environment: `runs/research_dec28/audit/ab_diagnostics_environment.json`.
+- All five final PNGs inspected; discovery/constants inspected again after
+  aligning axes and moving a legend. The full suite preceded those layout-only
+  changes. Final rendering completed without warnings:
+  `runs/research_dec28/audit/ab_diagnostics_render_attempt02.log`.
+- Debug record preserves the failed API-integration attempt and first layout;
+  no original training source/config or completed artifact was modified.
+
+Verifier tasks:
+1. Check snapshot hashes and the bounded scope. Review both new scripts/tests.
+2. Run `.venv/bin/python -m pytest tests -q` once; independently reconstruct
+   the 24 models' scores, classes, per-gate changes, constants and rule counts
+   from saved model JSON and ordered validation inputs. Use your own NumPy
+   evaluator, not `stream_diagnostics` or the golden helper as the sole oracle.
+3. Verify all 16 pairs, every plotted seed and failed budget point; recompute
+   sample means/SD, units and denominators. Compare CSV/JSON to PNG/SVG plots.
+   Check the discovery plot retains all grid points and selection is unchanged.
+4. Check observed constants are workload-specific; IDs 0/15 count only explicit
+   constant truth tables. Reused soft-correct counts are not a new soft-model
+   evaluation. No synthesis pruning or energy inference is justified.
+5. Check input hashes, archived provenance and failure preservation. Do not
+   open locked test data or touch running C sources, configs or jobs.
+6. Report blockers with reproduction/evidence or VERIFIED for this A/B subset.
+   Full Step 3.2 and Step 2.6 remain incomplete. A verifier should not have
+   authored the new scripts under review; disclose any relevant prior role.
+
+Report destination: `docs/reviews/dec28-3.2-ab-diagnostics-external-review.md`.
+Only write that report and generated audit scripts/logs under
+`runs/research_dec28/audit/`; no implementation/config or Git mutations.
+No commit of this new scope before acceptance and recheck of blocking fixes.
+
+## Developer checklist for eventual C-result handoff (separate scope)
 
 1. Confirm all eight runs complete at 60 epochs; preserve any failed attempt.
 2. Run `scripts/summarize_penalty_confirmatory.py` after completion; resolve
@@ -107,8 +166,9 @@ Review the new C results; prior A/B verification remains documented separately.
 
 Report destination for final C review:
 `docs/reviews/dec28-2.6-C-external-review.md`.
-For this initial workflow-documentation review only, use
-`docs/reviews/dec25-two-shell-workflow-review.md`.
+The initial workflow-documentation report is already accepted/committed;
+do not overwrite it. A fresh C reviewer session is preferred because the
+workflow reviewer disclosed authoring earlier penalty code.
 Reviewer verdicts: **CHANGES REQUESTED** or **VERIFIED for [explicit scope]**.
 The developer records the accepted report and closes/commits the step after
 all blocking findings have been rechecked. Do not invent a verdict if review
@@ -124,13 +184,14 @@ read-only; write only the designated review report and generated audit logs.
 Do not relaunch training, alter active jobs or open locked official test data.
 Check code, methodology and results independently, run the appropriate tests,
 and report blockers with reproduction/evidence or VERIFIED for the bounded
-scope. If final C results are still RUNNING, say they are not ready; you may
-review the initial workflow documentation separately and label that limited
-scope explicitly. Do not call Step 2.6 complete based on a launch review.
+scope. Current ready work is the Step 3.2 A/B plots/diagnostics subset; use
+the report destination given there. Final C results are a separate running
+scope, not ready for review. Do not call Step 2.6 complete from this review.
 ```
 
 ## Review return
 
-No external report received under this workflow yet. Anoop can give this
-shell the report path after the second agent finishes; the developer will
-read it, fix findings, and provide a correction handoff for recheck as needed.
+Workflow documentation: accepted and committed as `826f170`. New Step 3.2
+A/B diagnostics: external report pending. Anoop can give this shell the report
+path after the second agent finishes; the developer will read it, fix
+findings, and provide a correction handoff for recheck as needed.

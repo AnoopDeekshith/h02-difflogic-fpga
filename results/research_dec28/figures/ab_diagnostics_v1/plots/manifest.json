@@ -1,0 +1,17 @@
+{
+  "status": "ready_for_independent_verification",
+  "analysis_sha256": "cd4e8240aa8cb8b1fa70aab53896ed33d7100ca271ab2dfe9ba0aa46a0c4419b",
+  "renderer_sha256": "926251d8757596bf8f9eea9cfe1484d4da06a4b89e15fab26284760632d33a40",
+  "files_sha256": {
+    "confirmation_tradeoffs.png": "ec4eae5e17a8eb2adbc77f71d9a0afb4cccf92c9fc5e63f0fb40f0c8d8767491",
+    "confirmation_tradeoffs.svg": "2179a90530f9d946e6406cb8f99aa58394e3dc7b561a96585d50d2aa358983d7",
+    "constant_gates.png": "15cdd6cd51314b8e1279189d3d5f55ba5f7157c4803ea7dfdde19e37274f48c8",
+    "constant_gates.svg": "85bf5dabde09bf281bb2823e1f85cf975f059df6f7e6b3debbe8f424e46b57f2",
+    "discovery_accuracy_switching.png": "bc32b85ba4cdecc456806f7531e1edbeac924e69c5a8e3f10b098d857b56a7e8",
+    "discovery_accuracy_switching.svg": "552afd892ffec8f8113292597cfefde6174cc75ce797983a7e97abcca247f6df",
+    "gate_rules.png": "21a5ac60d615e2e6eedf5f3bbd3dfdad1d3121ca92db6d910387b2d14eba822d",
+    "gate_rules.svg": "6c89c56a0d832c11970ef7d83991df5cad1b2f0a97f2a1f204a2484aaed3a7ce",
+    "layer_activity.png": "2f7cbe929826d7e64cd7bf67e00dce010add9fded63ca853b1c7934ea6435b19",
+    "layer_activity.svg": "29752856da72b095bb9e199f59f133afd5f440fa1c512938ad7fdc0795bada1f"
+  }
+}

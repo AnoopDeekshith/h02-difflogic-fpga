@@ -20,7 +20,9 @@ its evidence and any corrections.
 | Dec28 2.5 | **COMPLETE / independently verified** | [Sweep walkthrough](steps/dec28-2.5-2.6-penalty-sweep-and-confirmation.md); 24 seed-0 discovery runs, frozen-rule selection (`3d84426`). |
 | Dec28 2.6 | **RUNNING / partial** | A/B confirmation verified (`63888d6`). C λ_max=0.3, both datasets × seeds 1–4, launched Dec 25 at 11:16 Pacific: five running, three queued. Optional λ 1.0 stress tests deferred. Results and independent verification pending. See [launch record](reviews/dec28-2.6-C-launch-debug.md) and [continuation audit](reviews/dec28-2.6-continuation-audit.md). |
 | Dec28 2.7 | Partial | A/B outcome labels recorded in the [confirmation summary](../results/research_dec28/03_confirmatory/confirmatory_summary_v1.md); complete three-method comparison awaits C. |
-| Dec28 3.1–5.5 | Pending | Literature, remaining interpretation/figures, final selection, held-out evaluation and new matched hardware work remain open. Official test sets stay locked. |
+| Dec28 3.1 | Pending | Focused literature comparison remains open. |
+| Dec28 3.2 | **PARTIAL / A/B subset ready for independent verification** | [Plots/diagnostics walkthrough](steps/dec28-3.2-ab-plots-and-diagnostics.md): five figure pairs, 24 model diagnostics, all saved scores/classes/activity reproduced; developer suite 426 passed. C confirmation and remaining figures excluded. [External handoff](AGENT_HANDOFF.md); no energy or causal claim. |
+| Dec28 4.1–5.5 | Pending | Final selection, held-out evaluation and new matched hardware work remain open. Official test sets stay locked. |
 
 Historical checklist follows unchanged except for this current-status preface.
 

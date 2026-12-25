@@ -1,0 +1,52 @@
+{
+  "status": "VERIFIED",
+  "scope": "Dec28 Step3.2 A/B plots and diagnostics subset only; 24 models and 16 paired comparisons",
+  "recorded_at": "2026-12-25T13:52:06.582953-08:00",
+  "review_report": "docs/reviews/dec28-3.2-ab-diagnostics-external-review.md",
+  "review_report_sha256": "95d3f42cd6cf50bb38242a6fc8a15e9303e47e6dcedaa0a6937fc129c520b3fd",
+  "reviewed_base_head": "826f1703cd6b66b007453e6bb26a3d588866969d",
+  "original_review_snapshot": "runs/research_dec28/audit/ab_diagnostics_review_snapshot.json",
+  "original_review_snapshot_sha256": "39bdab95374c8b58c2c7c7d57422103517a302f810a1783f30bf71393ecbc5eb",
+  "reviewed_files_sha256": {
+    "scripts/analyze_penalty_models.py": "d0c044c50d3a0f6f70865ee60bbf77773f7a5477ad855c6daaa78602ef9172aa",
+    "scripts/plot_penalty_diagnostics.py": "926251d8757596bf8f9eea9cfe1484d4da06a4b89e15fab26284760632d33a40",
+    "tests/test_penalty_diagnostics.py": "d2f1863ed715e47b5553132ab361a20ef41aebf71708e11632a75f80070ea70c",
+    "docs/AGENT_HANDOFF.md": "e36a13299502a43e9926154ae67c4fcb67fc5025c000c6a9ca84ca933779db42",
+    "docs/PROJECT_CONTEXT.md": "d7fcf1a118e596fcd74929a8c0d7166b88e008d29f0f180fa06d9eae06bf0e6c",
+    "docs/PROJECT_CHECKLIST.md": "7fb56381f2688e19269119fc5e705039096b8382ebf62e76149a5bec60f76a70",
+    "docs/steps/README.md": "d5b1c45dc26dfad9f150b7180e128c13651c0e6fba118bbed32796fbdd03a79b",
+    "docs/steps/dec28-3.2-ab-plots-and-diagnostics.md": "c541c34244dd99ecad75a7db25de4f8561f23b881a4ace655e5845cbd1ded7c4",
+    "docs/reviews/dec28-3.2-ab-diagnostics-debug.md": "ffa5b89d3eac12948f266ccce2fcdb9e1bca151bcb3cc8acaa60cc98bf100cfb",
+    "results/research_dec28/step_log.md": "bd150628803f582648756049f2b8e0f311915e4597bfad77711e3a9695951d07",
+    "results/research_dec28/figures/ab_diagnostics_v1/README.md": "25026bf5466bf86c4c8ccc5f665d0e65c4d91592b420482811549d40becd4c2e",
+    "results/research_dec28/figures/ab_diagnostics_v1/diagnostics.json": "cd4e8240aa8cb8b1fa70aab53896ed33d7100ca271ab2dfe9ba0aa46a0c4419b",
+    "results/research_dec28/figures/ab_diagnostics_v1/layer_diagnostics.csv": "05f35194e13d3aa69946572c4961ab876b49d493f2a2ef6b62217be0dc562e95",
+    "results/research_dec28/figures/ab_diagnostics_v1/paired_tradeoffs.csv": "2443d4d278690c1eb78482f53e3228eab985386226858a5f8e0d63e500bd7df3",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/confirmation_tradeoffs.png": "ec4eae5e17a8eb2adbc77f71d9a0afb4cccf92c9fc5e63f0fb40f0c8d8767491",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/confirmation_tradeoffs.svg": "2179a90530f9d946e6406cb8f99aa58394e3dc7b561a96585d50d2aa358983d7",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/constant_gates.png": "15cdd6cd51314b8e1279189d3d5f55ba5f7157c4803ea7dfdde19e37274f48c8",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/constant_gates.svg": "85bf5dabde09bf281bb2823e1f85cf975f059df6f7e6b3debbe8f424e46b57f2",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/discovery_accuracy_switching.png": "bc32b85ba4cdecc456806f7531e1edbeac924e69c5a8e3f10b098d857b56a7e8",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/discovery_accuracy_switching.svg": "552afd892ffec8f8113292597cfefde6174cc75ce797983a7e97abcca247f6df",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/gate_rules.png": "21a5ac60d615e2e6eedf5f3bbd3dfdad1d3121ca92db6d910387b2d14eba822d",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/gate_rules.svg": "6c89c56a0d832c11970ef7d83991df5cad1b2f0a97f2a1f204a2484aaed3a7ce",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/layer_activity.png": "2f7cbe929826d7e64cd7bf67e00dce010add9fded63ca853b1c7934ea6435b19",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/layer_activity.svg": "29752856da72b095bb9e199f59f133afd5f440fa1c512938ad7fdc0795bada1f",
+    "results/research_dec28/figures/ab_diagnostics_v1/plots/manifest.json": "3246f545ebe3dd8e038536c8ded8d198ba8a175c6b319b412d4e4886acadefc6",
+    "results/research_dec28/figures/ab_diagnostics_v1/status.json": "a4c661c3cd0d8dae9ac893d7f0682bb4dbd4f760b132cdd55fcc473ee9019674",
+    "results/research_dec28/figures/ab_diagnostics_v1_failed_attempt01/status.json": "c790c6ab1b7e4e7edbb04a1ae9b5d1cb5e04ccaa58e3e5c686267dc23116e448"
+  },
+  "external_suite": {
+    "passed": 426,
+    "seconds": 72.34
+  },
+  "blocking_findings": [],
+  "nonblocking_disposition": {
+    "pending_footer": "Preserve reviewed figures byte-for-byte; this acceptance manifest records their accepted status.",
+    "label_overlap": "Readability improvement deferred; exact values remain in CSV/JSON.",
+    "missing_rejection_path_tests": "Optional future coverage, not a correctness failure of these results.",
+    "constant_gate_context": "Report controls alongside A/B; workload constants are not evidence of pruning or energy.",
+    "reviewer_independence": "Raw-file recomputation accepted for A/B; fresh session preferred for C."
+  },
+  "limitations": "Step3.2 overall remains partial. Method C confirmation and diagnostics are separate scopes, not accepted by this review. Logical switching only; no energy, causality, held-out or novelty claim."
+}

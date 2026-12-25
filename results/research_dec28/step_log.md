@@ -241,3 +241,50 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
 - Independent read-only Sol High launch review: no blockers; detached queue
   alive, five runs at epoch 2 / three queued, warm-up/control equality and
   config/source hashes verified. Final model-level review remains pending.
+
+## Step 3.2 — A/B plots and model diagnostics (Dec 25)
+
+- Status: **PARTIAL / A/B subset READY FOR INDEPENDENT VERIFICATION**.
+  Anoop requested development while C trains, with manual external review.
+- Research question: where do the selected A/B logical switching reductions
+  occur, and how do constant-gate/rule distributions differ from controls?
+- Protocol: `dec28-penalty-v1`, unchanged. This is post-training validation
+  analysis, not a new training condition or a revised selection rule.
+- Code: `scripts/analyze_penalty_models.py`,
+  `scripts/plot_penalty_diagnostics.py`; tests in
+  `tests/test_penalty_diagnostics.py`. Commands and exact logs in the
+  [walkthrough](../../docs/steps/dec28-3.2-ab-plots-and-diagnostics.md).
+- Models/workload: 24 models, MNIST/Fashion × seeds 1–4 × control/A/B;
+  6×8,000 gates, 10,000 saved ordered validation images per model. A λ=0.1,
+  B λ=0.03 remain fixed. Each pair shares inputs, labels, split, initialization,
+  connectivity and all epoch orders. Discovery seed 0 plotted separately.
+- Run IDs: `{mnist,fashion}-s{1,2,3,4}-{ctrl-l0,A-l0.1,B-l0.03}` under
+  `runs/research_dec28/02_penalty_sweeps/`; original artifacts read-only.
+- Output: `results/research_dec28/figures/ab_diagnostics_v1/`: 5 PNG/SVG
+  pairs, 144-row layer table, 16-row paired table, JSON diagnostics and hashes.
+  All failed-budget seeds retained. No new training registry row is warranted.
+- Correctness: all 240,000 image/model integer score vectors/classes,
+  correct counts and exact per-layer/whole-network transitions reproduce
+  saved outputs. All sixteen A/B paired summary points match existing results.
+- Diagnostic observations (means across four seeds): observed constant-gate
+  share MNIST control/A/B = 10.01/23.44/28.78%; Fashion =
+  3.96/19.14/18.70%. Explicit constant rules 0/15 are counted separately.
+  MNIST A paired mean reduction: layer 1 39.03%, layer 6 9.29%; Fashion A:
+  34.79%, 6.43%. This is a layer pattern, not its causal explanation.
+- Failure preserved: initial analysis misunderstood the existing discovery
+  summarizer's `(report, candidates)` return as a dict; failed before model
+  evaluation. Fixed the new integration, added stale-snapshot/contract checks,
+  preserved `ab_diagnostics_v1_failed_attempt01/status.json` and original log.
+  No original runner/config/protocol changed; see the
+  [debug record](../../docs/reviews/dec28-3.2-ab-diagnostics-debug.md).
+- Developer checks: twenty focused tests; full suite **426 passed in 98.93 s**.
+  Final renderer succeeded; five PNGs visually inspected. Final shared-axis/
+  legend refinements are presentation only and followed the full-suite run.
+- Limits/remaining work: all activity is a logical proxy; no mapping, power,
+  electrical energy, significance, causality or novelty established. Soft
+  gaps reuse archived soft-correct counts. C confirmation, additional Step
+  3.2 figures, final method selection and held-out testing remain separate.
+- Decision: hand off the bounded new code/results to Anoop's external
+  verifier using `docs/AGENT_HANDOFF.md`. Do not mark this subset independently
+  verified or commit it before acceptance and recheck of blocking corrections.
+  Prior workflow-only external acceptance was committed as `826f170`.
