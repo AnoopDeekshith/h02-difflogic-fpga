@@ -7,8 +7,23 @@ Last updated: Dec 25, 2026 (December research continuation below).
 
 The [December execution plan](DLGN_Research_Execution_Plan_Dec28.md) now governs
 new research. Its numbering is separate from the historical checklist below.
-Dec28 Steps 1.1 and 1.2 are the current software-baseline continuation;
+Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
+
+**Dec 25, 11:16 Pacific: Method C confirmation launched.** Anoop requested
+the next step and a deadline assessment. Continue the frozen λ_max=0.3 on
+MNIST/Fashion seeds 1–4; defer optional λ_max=1.0 stress tests. Five jobs are
+running, with three queued, each using the existing 60-epoch CPU protocol and
+its matched seed control. Initial `nohup` launch failed before creating any
+run; a direct detached session started successfully and the failed log is
+retained. See [launch debug record](reviews/dec28-2.6-C-launch-debug.md).
+Step 2.6 remains partial until all results and independent verification finish.
+Official tests remain locked. The working deadline plan is C confirmation
+Dec 25; Digits anchor, software selection/held-out evaluation and literature
+Dec 26; matched hardware Dec 27; final audit/freeze Dec 28. This is a target,
+not a completion promise: hardware/power access and verification are the main
+risks. Local Yosys/nextpnr/Icarus/IceStorm commands exist; `radiantc` is not on
+the local PATH, so the historical power setup is not yet confirmed available.
 
 **Dec 25 continuation audit:** resumed at Dec28 Step 2.6. All 50 penalty-run
 status files are complete; recomputing the A/B confirmation summary matches

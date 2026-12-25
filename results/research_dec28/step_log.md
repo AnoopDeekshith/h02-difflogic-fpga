@@ -210,3 +210,34 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
 - Independent read-only Sol High review: no blocking findings; reproduced
   the summary, status counts and config checks, including C schedule endpoints.
   Documentation correction and config preparation verified; Step 2.6 partial.
+
+### Step 2.6 — Method C confirmation launched (Dec 25, 11:16 Pacific)
+
+- Status: **RUNNING / PARTIAL**. Anoop requested continuation; proceed with
+  frozen C λ_max=0.3 and defer the optional λ_max=1.0 stress tests.
+- Eight runs: `{mnist,fashion}-s{1,2,3,4}-C-l0.3`, same 60-epoch CPU protocol,
+  paired against each seed's existing λ=0 control. Five workers; three queued.
+  No tuning or official-test access.
+- Initial background command failed before any run began:
+  `nohup: can't detach from console: Inappropriate ioctl for device`.
+  Minimal `nohup true` reproduced exit 127. Direct `Popen` with
+  `start_new_session=True` fixed the launch; sources/configs unchanged.
+  Both attempt manifests/logs retained; see
+  [debug record](../../docs/reviews/dec28-2.6-C-launch-debug.md).
+- Launch artifacts: `runs/research_dec28/02_penalty_sweeps/queue_batch3_C.txt`,
+  `batch3_C_launch_retry01.json`, `queue_batch3_C_retry01.log`, worker logs and
+  per-run status/checkpoints. Successful supervisor PID 20841.
+- First epoch: all five active workers completed in 60.16–60.64 s; observed
+  warm-up history matches matched controls exactly. Expected batch 2–3 hours
+  if this pace holds, budget 2–6 hours for host-load variation. No final
+  accuracy/activity conclusion before full runs and independent review.
+- Post-fix full suite: **406 passed in 42.18 s**,
+  `runs/research_dec28/audit/step26-C-launch-pytest.log`.
+- Deadline target: C review Dec 25; remaining software/Digits/literature Dec
+  26; matched hardware Dec 27; audit/freeze Dec 28. Full energy evidence is
+  uncertain: local hardware commands exist, `radiantc` not on PATH; historical
+  power-flow access not yet confirmed. This is a work plan, not a promised
+  hardware or energy result. Logical activity remains a proxy; novelty unverified.
+- Independent read-only Sol High launch review: no blockers; detached queue
+  alive, five runs at epoch 2 / three queued, warm-up/control equality and
+  config/source hashes verified. Final model-level review remains pending.

@@ -14,7 +14,7 @@ is preserved; **Dec28 1.1** is the new MNIST baseline.
 | Dec28 1.4–1.5 | Pending | New Digits hardware-anchor controls and the consolidated baseline quality gate remain open. |
 | Dec28 2.1–2.4 | **COMPLETE / independently verified** | [Penalty walkthrough](steps/dec28-2.1-2.4-switching-penalties.md); A/B/C implemented, frozen plan, λ=0 equivalence supports reusing discovery controls (`d2c972e`). |
 | Dec28 2.5 | **COMPLETE / independently verified** | [Sweep walkthrough](steps/dec28-2.5-2.6-penalty-sweep-and-confirmation.md); 24 seed-0 discovery runs, frozen-rule selection (`3d84426`). |
-| Dec28 2.6 | **PARTIAL** | A/B confirmation verified (`63888d6`), paired seeds 1–4. Method C: eight runs pending the λ 1.0 stress-test decision; frozen selected λ_max remains 0.3. See [Dec 25 continuation audit](reviews/dec28-2.6-continuation-audit.md). |
+| Dec28 2.6 | **RUNNING / partial** | A/B confirmation verified (`63888d6`). C λ_max=0.3, both datasets × seeds 1–4, launched Dec 25 at 11:16 Pacific: five running, three queued. Optional λ 1.0 stress tests deferred. Results and independent verification pending. See [launch record](reviews/dec28-2.6-C-launch-debug.md) and [continuation audit](reviews/dec28-2.6-continuation-audit.md). |
 | Dec28 2.7 | Partial | A/B outcome labels recorded in the [confirmation summary](../results/research_dec28/03_confirmatory/confirmatory_summary_v1.md); complete three-method comparison awaits C. |
 | Dec28 3.1–5.5 | Pending | Literature, remaining interpretation/figures, final selection, held-out evaluation and new matched hardware work remain open. Official test sets stay locked. |
 
