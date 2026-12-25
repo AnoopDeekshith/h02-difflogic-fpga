@@ -1,12 +1,12 @@
 # Project learning notes
 
-Current continuation: [Dec28 Step 1.2 — Fashion-MNIST baseline](dec28-1.2-fashion-mnist-baseline.md), following the verified [Step 1.1 MNIST baseline](dec28-1.1-mnist-baseline.md).
+Current continuation: [Dec28 Steps 2.5–2.6 — discovery sweep and confirmation](dec28-2.5-2.6-penalty-sweep-and-confirmation.md), following [Steps 2.1–2.4 — switching penalties](dec28-2.1-2.4-switching-penalties.md) and the verified [Step 1.1](dec28-1.1-mnist-baseline.md) and [Step 1.2](dec28-1.2-fashion-mnist-baseline.md) baselines.
 This belongs to the [December execution plan](../DLGN_Research_Execution_Plan_Dec28.md),
 whose numbering is separate from the historical Digits steps below. The
 MNIST Step 1.1 and Fashion-MNIST Step 1.2 are complete and independently
 verified within their one-seed software discovery-baseline scopes. Official
 test data stayed locked; no Fashion RTL, hardware energy or novelty claim is
-implied. Step 1.3 has not started and needs separate authorization.
+implied. Step 1.3 (CIFAR-10) was deferred by Anoop on Dec 23.
 
 Start at step 1.1 and follow the previous/next links, or jump to a topic below.
 These notes explain completed work and remaining limitations;
@@ -21,6 +21,9 @@ A completed learning note does not imply hardware deployment or energy reduction
 |---|---|
 | 1.1 | [MNIST baseline](dec28-1.1-mnist-baseline.md) — verified software discovery baseline |
 | 1.2 | [Fashion-MNIST baseline](dec28-1.2-fashion-mnist-baseline.md) — verified fixed epoch-60 software baseline |
+| 1.3 | CIFAR-10 — deferred (compute/deadline); see `results/research_dec28/limitations.md` |
+| 2.1–2.4 | [Switching penalties A/B/C](dec28-2.1-2.4-switching-penalties.md) — implemented and verified; λ=0 bit-identical to controls |
+| 2.5–2.6 | [Discovery sweep and confirmation](dec28-2.5-2.6-penalty-sweep-and-confirmation.md) — discovery and A/B confirmation verified; C pending |
 
 | Step | Read this note |
 |---|---|

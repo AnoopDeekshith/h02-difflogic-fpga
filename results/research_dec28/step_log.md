@@ -144,6 +144,8 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
   `discovery_candidates_v1.json`. 0 problems.
 - Selected (validation, seed 0; logical switching, not energy):
 
+  Signs below are changes vs control (accuracy pp, toggles %); +0.18 pp = accuracy gain.
+
   | Dataset | A batch-mean | B direct | C gradual (λ_max) |
   |---|---|---|---|
   | MNIST | 0.1: −0.64 pp, −27.49% | 0.03: −0.84 pp, −27.60% | 0.3: −0.02 pp, −9.61% |
