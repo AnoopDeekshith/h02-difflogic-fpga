@@ -10,6 +10,12 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec 25 workflow update:** this shell handles development and initial
+checks; Anoop launches the independent verification agent in a second shell.
+Use the [shared handoff](AGENT_HANDOFF.md) for readiness, scope, evidence and
+the report destination. No automatic sub-agent delegation under this
+arrangement. “Ready for verification” is not a completed/verified step.
+
 **Dec 25, 11:16 Pacific: Method C confirmation launched.** Anoop requested
 the next step and a deadline assessment. Continue the frozen λ_max=0.3 on
 MNIST/Fashion seeds 1–4; defer optional λ_max=1.0 stress tests. Five jobs are

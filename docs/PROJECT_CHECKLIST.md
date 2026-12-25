@@ -6,6 +6,10 @@ The [Dec28 execution plan](DLGN_Research_Execution_Plan_Dec28.md) supersedes the
 historical execution order for new research. The old completed Digits 1.1 below
 is preserved; **Dec28 1.1** is the new MNIST baseline.
 
+Development/review coordination: [shared two-shell handoff](AGENT_HANDOFF.md).
+An entry becomes verified only after the separately launched reviewer accepts
+its evidence and any corrections.
+
 | Step | Status | Evidence and next action |
 |---|---|---|
 | Dec28 1.1 | **COMPLETE / independently verified** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): seed-0 final epoch scores 97.12% soft / 97.03% hard on validation; all 10,000 hard scores/classes and activity independently checked. Official test locked. One seed only; no MNIST RTL, hardware power/energy or novelty evidence. |

@@ -10,9 +10,10 @@ Use `docs/PROJECT_CHECKLIST.md` to identify the current numbered step.
   reproduction steps, root cause, fix, verification results and prevention.
   If the cause remains uncertain, say so. Keep the independent verifier required
   below; a debugging report does not replace that review.
-- For every completed numbered step, use an independent verification sub-agent
-  to review the code, methodology and results. Fix blocking findings and have
-  the verifier check the corrections before calling the work verified.
+- For every completed numbered step, use an independent verifier to review
+  the code, methodology and results. Under the two-shell workflow below,
+  Anoop launches that verifier separately. Fix blocking findings and have the
+  verifier check the corrections before calling the work verified.
 - Include a bounded research-direction assessment: distinguish tested correctness,
   measurement proxies, actual power/energy evidence and unverified novelty.
 - Create or update a numbered Markdown walkthrough in `docs/steps/`, explaining
@@ -43,6 +44,27 @@ Use `docs/PROJECT_CHECKLIST.md` to identify the current numbered step.
   long output.
 
 ## Model routing and credit use
+
+### Current two-shell workflow (agreed Dec 25, 2026)
+
+- Keep `docs/DLGN_Research_Execution_Plan_Dec28.md` as the research plan;
+  use `docs/AGENT_HANDOFF.md` for the current development/review handoff.
+- This agent develops, runs initial checks and prepares evidence. Say
+  **READY FOR INDEPENDENT VERIFICATION** when that bounded work is ready;
+  this does not mean the numbered step is complete or verified.
+- Anoop launches a second agent in another shell for independent verification.
+  Do not automatically spawn reviewers or documentation sub-agents under this
+  workflow unless Anoop asks. This manual arrangement takes precedence over
+  automatic delegation preferences below.
+- The reviewer runs tests and independent evidence checks, writes only its
+  designated review report, and does not edit implementation/configuration,
+  launch duplicate training, alter active jobs, commit or push. The developer
+  fixes findings; the reviewer checks corrections before acceptance.
+- Both agents read the shared handoff. Review only its stated scope and
+  snapshot; preserve unrelated user files. Do not edit training sources or
+  frozen configs while the corresponding runs are active.
+- Record the review report and disposition of findings. Only then mark the
+  step verified and commit under the rules above. No silent self-approval.
 
 - Anoop prefers Sol High for the main implementation work. Use `gpt-6-sol`
   with high reasoning when explicitly selecting a Sol sub-agent.

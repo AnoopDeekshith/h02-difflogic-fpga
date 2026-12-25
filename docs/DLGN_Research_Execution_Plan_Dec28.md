@@ -645,6 +645,16 @@ A Markdown plan does not itself change the active Codex session's model. The use
 
 ### Step 9.3 — Conserve the included usage allowance
 
+**Dec 25 operating update — two shells:** Anoop will launch an independent
+verification agent manually. The development agent implements, runs initial
+checks, and marks a bounded handoff **READY FOR INDEPENDENT VERIFICATION** in
+[`docs/AGENT_HANDOFF.md`](AGENT_HANDOFF.md). The reviewer checks that snapshot
+and writes the designated review report; the developer fixes findings and
+requests a recheck. The numbered step is complete/verified only after review,
+then committed on `main`. Do not automatically spawn agents under this
+arrangement. Keep this document as the research plan; the handoff supplies
+current files, run IDs, commands and evidence without duplicating the plan.
+
 - Check Settings → Usage in ChatGPT or the Codex usage display where available. Anoop should check remaining usage and reset times after Step 1.1 and before larger sweeps/final audit. Record actual displayed usage, not guessed quotas.
 - Use Standard speed by default; avoid Fast or more expensive speed settings unnecessarily.
 - Work one numbered step at a time. Use targeted code/log excerpts rather than repeatedly reading the entire repository, past report, raw waveforms or huge training logs.
