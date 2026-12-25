@@ -187,3 +187,26 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
   data order. Non-blocking fix applied: candidate run_id checked against its
   expected name (+1 test). Suite: 406 passed.
 - Pending: Method C confirmation (8 runs) and the λ 1.0 stress-test decision.
+
+### Step 2.6 — continuation audit and C config preparation (Dec 25)
+
+- Status: **PARTIAL**, A/B results unchanged; no new training launched.
+- Resumption checks: full suite **406 passed in 19.29 s**; in-memory
+  recomputation of the tracked confirmation JSON is exactly equal, zero
+  protocol problems. All 50 penalty status files complete; six older blocked
+  registry rows retained alongside 55 complete rows.
+- Corrected the checklist preface, which still described the Step 1.2 stopping
+  point. Current next work is C confirmation, not baseline retraining.
+- Ran `scripts/make_penalty_configs.py --candidates
+  results/research_dec28/02_penalty_sweeps/discovery_candidates_v1.json`:
+  eight new C λ_max=0.3 configs, MNIST/Fashion, seeds 1–4; existing A/B
+  configs unchanged. Validated all configs against their matched controls.
+- Pending user decision: confirm frozen C λ_max=0.3 next, or first run two
+  separate seed-0 λ_max=1.0 stress tests. The stress points would not enter
+  frozen selection. No new run registry entries before launch.
+- Scope: test health and summary/config integrity only; no new accuracy,
+  switching, power/energy or novelty result. See
+  [continuation audit](../../docs/reviews/dec28-2.6-continuation-audit.md).
+- Independent read-only Sol High review: no blocking findings; reproduced
+  the summary, status counts and config checks, including C schedule endpoints.
+  Documentation correction and config preparation verified; Step 2.6 partial.

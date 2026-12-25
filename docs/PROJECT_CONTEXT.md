@@ -1,7 +1,7 @@
 # H02 Project Context
 
 Background for anyone (or any AI assistant) working in this repo.
-Last updated: Dec 23, 2026 (December research continuation below).
+Last updated: Dec 25, 2026 (December research continuation below).
 
 ## Current execution plan — December 28 freeze
 
@@ -9,6 +9,16 @@ The [December execution plan](DLGN_Research_Execution_Plan_Dec28.md) now governs
 new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 are the current software-baseline continuation;
 software and hardware results target a December 28, 2026 Pacific freeze.
+
+**Dec 25 continuation audit:** resumed at Dec28 Step 2.6. All 50 penalty-run
+status files are complete; recomputing the A/B confirmation summary matches
+the tracked JSON exactly, with zero matching/protocol problems. Fresh full
+suite: **406 passed in 19.29 s**. The checklist's obsolete “1.3–5.5 not
+started” row was corrected against the completed-step ledger and reviews.
+Method C's eight confirmation runs remain pending a choice between confirming
+the frozen λ_max=0.3 and first running separate λ_max=1.0 stress tests. No new
+training or test evaluation was launched by this audit. See the
+[audit record](reviews/dec28-2.6-continuation-audit.md).
 
 **Dec 23 status: Dec28 Step 1.1 discovery baseline complete and independently
 verified.** Frozen seed-0 run `mnist-s0-baseline01` reached 97.12% soft and

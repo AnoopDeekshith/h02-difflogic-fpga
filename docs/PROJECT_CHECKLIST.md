@@ -10,7 +10,13 @@ is preserved; **Dec28 1.1** is the new MNIST baseline.
 |---|---|---|
 | Dec28 1.1 | **COMPLETE / independently verified** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): seed-0 final epoch scores 97.12% soft / 97.03% hard on validation; all 10,000 hard scores/classes and activity independently checked. Official test locked. One seed only; no MNIST RTL, hardware power/energy or novelty evidence. |
 | Dec28 1.2 | **COMPLETE / independently verified** | [Fashion walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md): fixed epoch-60 scores 84.71% soft / 83.97% hard; all 10,000 hard scores/classes, data/split/order, checkpoint, hashes and activity independently checked. One seed; official test locked; no Fashion RTL, hardware power/energy or novelty evidence. |
-| Dec28 1.3–5.5 | Not started | Further work needs separate authorization; Step 1.2 remains a one-seed software discovery baseline. |
+| Dec28 1.3 | **DEFERRED** | CIFAR-10 deferred by Anoop on Dec 23 for compute/deadline reasons; no CIFAR result. |
+| Dec28 1.4–1.5 | Pending | New Digits hardware-anchor controls and the consolidated baseline quality gate remain open. |
+| Dec28 2.1–2.4 | **COMPLETE / independently verified** | [Penalty walkthrough](steps/dec28-2.1-2.4-switching-penalties.md); A/B/C implemented, frozen plan, λ=0 equivalence supports reusing discovery controls (`d2c972e`). |
+| Dec28 2.5 | **COMPLETE / independently verified** | [Sweep walkthrough](steps/dec28-2.5-2.6-penalty-sweep-and-confirmation.md); 24 seed-0 discovery runs, frozen-rule selection (`3d84426`). |
+| Dec28 2.6 | **PARTIAL** | A/B confirmation verified (`63888d6`), paired seeds 1–4. Method C: eight runs pending the λ 1.0 stress-test decision; frozen selected λ_max remains 0.3. See [Dec 25 continuation audit](reviews/dec28-2.6-continuation-audit.md). |
+| Dec28 2.7 | Partial | A/B outcome labels recorded in the [confirmation summary](../results/research_dec28/03_confirmatory/confirmatory_summary_v1.md); complete three-method comparison awaits C. |
+| Dec28 3.1–5.5 | Pending | Literature, remaining interpretation/figures, final selection, held-out evaluation and new matched hardware work remain open. Official test sets stay locked. |
 
 Historical checklist follows unchanged except for this current-status preface.
 

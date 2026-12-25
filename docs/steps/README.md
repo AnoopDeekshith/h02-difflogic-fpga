@@ -25,6 +25,10 @@ A completed learning note does not imply hardware deployment or energy reduction
 | 2.1–2.4 | [Switching penalties A/B/C](dec28-2.1-2.4-switching-penalties.md) — implemented and verified; λ=0 bit-identical to controls |
 | 2.5–2.6 | [Discovery sweep and confirmation](dec28-2.5-2.6-penalty-sweep-and-confirmation.md) — discovery and A/B confirmation verified; C pending |
 
+Dec 25 [continuation audit](../reviews/dec28-2.6-continuation-audit.md): 406
+tests pass; A/B summary reproduces exactly; current pending work is Method C
+confirmation, not a restart of the standard-dataset baselines.
+
 | Step | Read this note |
 |---|---|
 | 1.1 | [Prepare the digits data](1.1-prepare-the-digits-data.md) |
