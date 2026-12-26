@@ -435,3 +435,71 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
   User authorized continuing the simulation-based path; physical board and
   electrical measurements remain optional. Next bounded work: new matched
   Digits controls/runner, then validation-selected hardware candidates.
+
+## Step 1.4 — new Digits controls and runner (Dec 25)
+
+- Status: **PARTIAL / BASELINE SCOPE READY FOR INDEPENDENT VERIFICATION**.
+  Accepted three-method presentation committed as `2e7f711`; user requested
+  acceleration and continuation on the tool-based FPGA path.
+- Question: establish reproducible matched Digits controls before new penalty/
+  hardware comparisons; retain historical exploratory evidence separately.
+- Freeze: `dec28-digits-penalty-v1`, 192 bits via strict thermometer thresholds
+  .25/.5/.75, DLGN 4×1,000, τ10, Adam 0.01, batch 100, CPU one thread, 60 epochs;
+  model seeds 0–4 with partition/split seed 0. Data: 1,077 train /270 validation /450 reserved;
+  reserved historically exposed and not evaluated. No official test access.
+- Configs/plan: `configs/research_dec28/digits_v1/`; source/config hashes frozen
+  before experiments in `01_benchmarks/digits_baseline/protocol_freeze_v1.json`.
+- Code: `scripts/run_digits_penalty_training.py`,
+  `scripts/check_digits_baselines.py`, `tests/test_digits_anchor.py`. Existing
+  historical/MNIST/Fashion sources unchanged. Penalty functions are available,
+  but only controls run here; no meaningful penalty result yet.
+- Pilot: `digits-s0-pilot01` versus actual fresh `digits-s0-legacy-pilot01`;
+  model/Adam/order/input/scores/classes/loss exact. Global RNG identity not
+  claimed beyond the equivalent order stream. Pilot is not a final result or
+  another independent seed. Baseline0 epoch1 matches new pilot except time.
+- Baselines: `digits-s{0..4}-baseline01`, all complete 60 epochs; five workers,
+  about 33.35–33.64 s each. Soft/hard correct: s0 249/249, s1 247/248,
+  s2 251/253, s3 251/248, s4 251/249 out of 270. Hard total toggles:
+  373910,379602,377280,376560,379777 over 1,076,000 opportunities each.
+- Seeds 1–4 mean ± sample SD hard accuracy 92.407 ±0.882%, soft 92.593 ±0.741%,
+  logical rate 0.351584 ±0.001512; seed 0 excluded from these means. Matching old
+  corrected-protocol values is reproducibility, not additional independent
+  evidence or a new pristine test result.
+- Developer checks: all 1,350 final score rows/classes, per-layer/total activity,
+  seed initialization/wiring, complete data orders, split/config/source hashes,
+  checkpoint contents/history/gates, and soft/hard inference match. Eleven
+  focused tests; full suite **466 passed in 18.22 s**. Logs/audits under
+  `runs/research_dec28/audit/digits_*`.
+- Metadata correction retained: auxiliary legacy row initially inherited the
+  new pilot's clocks; clear unknown start/end, preserve actual train_seconds
+  and separate file-time bounds. No result changed. All 69 earlier registry
+  rows/cells and blocked provenance unchanged; exactly 7 execution rows added.
+  See [notes](../../docs/reviews/dec28-1.4-digits-developer-notes.md).
+- Outputs: `01_benchmarks/digits_baseline/{pilot_equivalence_v1.json,baselines_v1/}`
+  and [walkthrough](../../docs/steps/dec28-1.4-digits-anchor-baselines.md).
+- Scope: software controls/initial implementation, not penalty benefit, RTL
+  equivalence, fit/timing, glitches, power/energy or novelty. Next gate: user-
+  launched independent baseline review, fix/recheck blockers, then commit and
+  begin validation-only Digits coefficient discovery under a separate freeze.
+
+## Step 1.4 — external baseline acceptance (Dec 25)
+
+- **VERIFIED for baseline/runner scope, no blockers**; report
+  `docs/reviews/dec28-1.4-digits-baselines-external-review.md`.
+- All 296 snapshot hashes/diff match. Independent raw evaluator reproduces
+  1,350 score rows/classes, all counts/toggles, split/encoder and pilot.
+  All five checkpoints, Adam state (660 steps), wiring/init and 60 orders/seed
+  match; pilot/legacy model/Adam/order/loss/output equivalence is exact.
+- Independent tests: 11 focused; **466 passed in 17.68 s**. Checker files
+  reproduce byte-for-byte. All 69 old registry rows preserved; seven appended.
+- Five model JSON files and validation inputs exactly reproduce historical
+  corrected-protocol step 4.3/4.5 controls. No extra independent seeds claimed.
+- Non-blockers: no pilot-JSON generator (all claims independently reproduced);
+  permissive equal-value Python types (shipped configs valid; frozen sources
+  retained; future launches enforce frozen types). Spacing corrected in docs.
+  Presentation excluded. Acceptance saved separately; original artifacts intact.
+- Step 1.4 baseline gate accepted. Step 1.5 quality table, Step 3.1 literature,
+  Digits Step 2 discovery/confirmation, final selection/test and all new
+  hardware stages remain open. No penalty, energy or novelty result yet.
+- Closure full-suite check before next-step development: **466 passed in 19.93 s**;
+  log `runs/research_dec28/audit/digits_baseline_closure_pytest.log`.

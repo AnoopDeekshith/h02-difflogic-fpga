@@ -1,68 +1,65 @@
 # Shared development and verification handoff
 
 Research plan: [December plan](DLGN_Research_Execution_Plan_Dec28.md).
-Rules: [AGENTS.md](../AGENTS.md). **No new READY review scope.**
-Three-method software presentation is accepted. Next development: Step 1.4
-matched Digits baseline for tool-based FPGA analysis; physical board optional.
+Rules: [AGENTS.md](../AGENTS.md). **No new READY scope.**
+Step 1.4 Digits baseline/runner is independently VERIFIED; closure commit follows.
+Next development: frozen validation-only Digits A/B/C discovery (Step 2.5).
 
 ## Workflow
 
-This shell develops/tests and records evidence. Anoop launches the independent
-verifier in a second shell after READY FOR INDEPENDENT VERIFICATION is stated.
-No automatic sub-agents. Reviewer writes only the designated report and audit
-scripts/logs under `runs/research_dec28/audit/`; no source/config edits, Git
-mutations, training/job control or official-test access. Preserve user files.
-Blockers return to the developer and require recheck. Commit only accepted
-scopes on main; never push without Anoop asking.
+Developer implements/tests and prepares evidence. Anoop launches the independent
+verifier in another shell only after READY FOR INDEPENDENT VERIFICATION.
+No automatic sub-agents. Reviewer writes only its report and audit scripts/logs;
+no source/config/result/registry or Git changes, duplicate training, job control
+or official-test access. Blockers require developer correction and recheck.
+Commit accepted scopes on main; never push unless Anoop asks. Preserve user files.
 
 ## Accepted scopes
 
 | Scope | Evidence |
 |---|---|
 | Workflow | `826f170`; [report](reviews/dec25-two-shell-workflow-review.md) |
-| A/B presentation | `f64bb67`; [report](reviews/dec28-3.2-ab-diagnostics-external-review.md) |
-| C confirmation | `199b1d9`; [report](reviews/dec28-2.6-C-external-review.md), sixteen checkpoints checked |
-| Three-method software matrix/figures | [Report](reviews/dec28-3.2-three-method-analysis-external-review.md), VERIFIED with no blockers; closure commit follows |
+| A/B software presentation | `f64bb67`; [report](reviews/dec28-3.2-ab-diagnostics-external-review.md) |
+| C confirmation | `199b1d9`; [report](reviews/dec28-2.6-C-external-review.md) |
+| Three-method software presentation | `2e7f711`; [report](reviews/dec28-3.2-three-method-analysis-external-review.md) |
+| Digits baseline/runner | [Report](reviews/dec28-1.4-digits-baselines-external-review.md), VERIFIED with no blockers; closure commit follows |
 
-The latest reviewer authored none of the new scripts/tests/bundle; it was the
-same session that reviewed C and disclosed this. It independently rebuilt all
-32 models, matched 320,000 score rows/classes, layer transitions and explicit/
-observed constant/rule counts, including controls and C. Eight shared controls
-count once; all 24 pairs, six groups, CSVs and tables match. All three budget
-failures and six observed accuracy gains remain. Twelve images/data reproduce
-byte-for-byte. Independent suite: **455 passed in 18.99 s**, seventeen focused.
+## Latest acceptance: Digits controls
 
-Latest acceptance manifest:
-`results/research_dec28/figures/abc_analysis_v1/review_acceptance.json`.
-Original code/data/images/status/hash manifests remain unchanged; only closure
-metadata records this acceptance. The old A/B-only main summary is archived.
+Five 60-epoch controls, actual pilot/legacy equivalence, six frozen configs,
+runner/checker/tests and seven registry rows accepted. All 296 snapshot hashes
+and scoped diff matched before/after. Independent raw evaluator matches 1,350
+score rows/classes and every layer toggle count, split and encoder. Checkpoints,
+Adam state, all 60 orders and initialization/wiring match; no test inference.
+Eleven focused tests; **466 passed in 17.68 s** independently.
 
-## Limits and deferred notes
+Seeds 1–4: hard accuracy 92.407 ±0.882%, logical activity
+0.351584 ±0.001512 (sample SD); seed 0 separate. All five model JSON files
+and validation inputs are byte-identical to historical corrected-protocol
+step4.3/4.5 controls. These are reproducibility checks, never extra seeds.
+Reserved Digits images were inspected historically and are not pristine tests.
 
-Validation-only logical switching, n=4: no final method selection, held-out,
-hardware, energy, significance, causal gain or novelty claim. Observed constants
-apply to the saved workload, not all inputs or physical pruning. Soft gaps reuse
-archived soft accuracy. Fixed closing prose is valid for this immutable bundle
-and must be reconsidered if inputs change. Marker overlap is presentation-only;
-exact values remain in the tables. Future hardware-chain figures keep full
-Step 3.2 open.
+Acceptance: `results/research_dec28/01_benchmarks/digits_baseline/review_acceptance.json`.
+Original reviewed code/config/data/status preserved. Minor notes retained:
+pilot JSON has no generator but every claim was independently reproduced;
+config equality accepts some alternate equal Python types, while shipped
+configs are correct. Future launches must check frozen types explicitly.
+Spacing/historical-identity wording corrected in closure docs only.
+The unrelated presentation and user PDFs/notebook are excluded from the commit.
 
-## Next development: Step 1.4 Digits anchor
+## Current development and gates
 
-Preserve the historical 192-bit encoder, 4×1,000 architecture and 1,077/270/450
-train/validation/reserved split. New controls/candidates need their own frozen
-protocol, provenance, deterministic order, scores/activity and seed matching.
-Do not reuse historical exploratory metrics as new matched results. The 450
-reserved Digits images were previously inspected and are not pristine test data.
-MNIST/Fashion official tests stay locked.
+Next freeze the four-coefficient seed-0 grid separately for A/B/C, reuse the
+accepted seed-0 control, train all meaningful runs for 60 epochs and preserve
+all outcomes. Select lowest hard switching under ≤1 pp loss; ties: higher
+accuracy, then smaller coefficient. With 270 images, at most two lost correct
+predictions pass. Do not retune on confirmation seeds or official tests.
+Review discovery before the next confirmation gate; seeds 1–4 remain separate.
+No final hardware pair is chosen. Physical board is optional.
 
-The developer will prepare/test the runner and frozen controls, run a short
-pilot/equivalence check, then feasible baselines. No sweep, final method or
-hardware pair is selected in this closed software-presentation scope.
-A new handoff must specify exact files/hashes, commands, artifacts, initial
-checks/limitations and report destination before review. Do not launch a
-verifier for a merely planned scope.
-
-Full remaining-paper path: [checklist](PROJECT_CHECKLIST.md#remaining-path-to-the-new-paper-december-plan).
-Simulation/synthesis/routing/vendor power estimates run on a computer; physical
-board/electrical measurement are optional and never implied by proxy results.
+Do not skip Step 1.5 baseline-quality table, Step 3.1 literature, final software
+selection/hash freeze and held-out evaluation, RTL/mapped/routed/timed checks,
+power-estimator availability, same-pair figures/provenance or final independent
+audit. Existing CIFAR deferral remains explicit. Current software switching is
+not energy evidence; novelty, significance and causal gains remain unestablished.
+See [full checklist](PROJECT_CHECKLIST.md#remaining-path-to-the-new-paper-december-plan).

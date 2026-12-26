@@ -15,10 +15,10 @@ its evidence and any corrections.
 | Dec28 1.1 | **COMPLETE / independently verified** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): seed-0 final epoch scores 97.12% soft / 97.03% hard on validation; all 10,000 hard scores/classes and activity independently checked. Official test locked. One seed only; no MNIST RTL, hardware power/energy or novelty evidence. |
 | Dec28 1.2 | **COMPLETE / independently verified** | [Fashion walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md): fixed epoch-60 scores 84.71% soft / 83.97% hard; all 10,000 hard scores/classes, data/split/order, checkpoint, hashes and activity independently checked. One seed; official test locked; no Fashion RTL, hardware power/energy or novelty evidence. |
 | Dec28 1.3 | **DEFERRED** | CIFAR-10 deferred by Anoop on Dec 23 for compute/deadline reasons; no CIFAR result. |
-| Dec28 1.4 | Pending | Train/select matched Digits controls/candidates for the new hardware anchor; retain the historical Digits experiment separately. |
+| Dec28 1.4 | **COMPLETE / baseline scope independently verified** | [New Digits controls](steps/dec28-1.4-digits-anchor-baselines.md): [External review](reviews/dec28-1.4-digits-baselines-external-review.md) accepts pilot/legacy equivalence and five 60-epoch controls; 466 tests passed in 17.68 s. Historical controls reproduced exactly, not extra seeds. Digits penalty experiments are the Step 2 extension; hardware pair is Step 5.1. |
 | Dec28 1.5 | Pending | Consolidate baseline quality/protocol tables, including new Digits and published-reference differences. |
 | Dec28 2.1–2.4 | **COMPLETE / independently verified** | [Penalty walkthrough](steps/dec28-2.1-2.4-switching-penalties.md); A/B/C implemented, frozen plan, λ=0 equivalence supports reusing discovery controls (`d2c972e`). |
-| Dec28 2.5 | **COMPLETE / independently verified** | [Sweep walkthrough](steps/dec28-2.5-2.6-penalty-sweep-and-confirmation.md); 24 seed-0 discovery runs, frozen-rule selection (`3d84426`). |
+| Dec28 2.5 | **COMPLETE for MNIST/Fashion; Digits pending** | [Sweep walkthrough](steps/dec28-2.5-2.6-penalty-sweep-and-confirmation.md); 24 seed-0 discovery runs, frozen-rule selection (`3d84426`). |
 | Dec28 2.6 | **COMPLETE / independently verified for MNIST/Fashion** | A/B confirmation verified (`63888d6`); eight C λ_max=0.3 runs now independently verified, including all sixteen C/control checkpoints. C: MNIST 10.179% reduction / 0.105 pp loss; Fashion 7.744% / −0.150 pp; each 4/4 within 1 pp. [C walkthrough](steps/dec28-2.6-method-c-confirmation.md), [accepted report](reviews/dec28-2.6-C-external-review.md). Independent suite 438 passed in 19.40 s. Validation logical switching only. |
 | Dec28 2.7 | **COMPLETE for MNIST/Fashion / independently verified** | [Three-method matrix](steps/dec28-3.2-three-method-analysis.md) accepted: six groups, 24 pairs, failures/negative losses retained. Final selection is Step 4.1 and is not performed here. Digits remains a separate anchor. |
 | Dec28 3.1 | Pending | Focused literature comparison remains open. |
@@ -34,8 +34,10 @@ its evidence and any corrections.
 ## Remaining path to the new paper (December plan)
 
 Current position: MNIST/Fashion baseline/discovery/four-seed A/B/C confirmation
-are independently verified. Official test data remain locked. The new software
-figures/interpretation are now independently accepted for software validation.
+are independently verified. Official test data remain locked. Software
+figures/interpretation are independently accepted (`2e7f711`); new Digits
+controls are independently accepted. Next is frozen Digits coefficient discovery
+and confirmation; no penalty candidate or hardware pair is selected yet.
 
 Execution order: matched Digits
 anchor and baseline gate → validation selection/hash freeze → held-out
@@ -44,8 +46,8 @@ Literature work can run alongside these steps.
 
 | Remaining stage | Required finish |
 |---|---|
-| Steps 2.7/3.2 | Verify full three-method figures, outcome matrix and bounded interpretation; later add same-pair hardware-chain figure |
-| Steps 1.4–1.5 | New Digits matched models/validation choices, baseline-quality table and protocol differences |
+| Steps 2.5–2.7 / 3.2 | MNIST/Fashion software accepted; complete Digits discovery/confirmation/outcomes, then add same-pair hardware-chain figure |
+| Step 1.5 | Baselines accepted; consolidate baseline-quality table and protocol differences |
 | Step 3.1 | Primary-source literature/benchmark review, verified references and cautious novelty assessment |
 | Steps 4.1–4.2 | Freeze validation-selected checkpoints/configs, then final held-out evaluation |
 | Steps 5.1–5.5 | Matched Digits RTL/mapping/routing/activity/power comparison; board functional checks where available |

@@ -10,6 +10,24 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec 25 — Digits baseline/runner independently VERIFIED, no blockers.**
+[External review](reviews/dec28-1.4-digits-baselines-external-review.md):
+all 296 snapshot hashes/diff match, independent split/encoder and all five hard
+models match 1,350 score rows/classes and per-layer activity. All checkpoints,
+Adam states, 60 orders/seed, initialization/wiring and pilot equivalence pass.
+Independent suite **466 passed in 17.68 s**. Seeds 1–4 hard accuracy
+92.407 ±0.882%, activity 0.351584 ±0.001512 (sample SD); seed 0 separate.
+All five model JSON files and validation inputs are byte-identical to historical
+step4.3/4.5 corrected-protocol controls: reproducibility, not extra seeds.
+Original code/config/numeric outputs preserved; acceptance recorded separately.
+No Digits penalty result, RTL or energy evidence yet. Reserved images remain
+historically exposed; official MNIST/Fashion tests locked. Next: frozen Digits
+validation-only coefficient discovery, then reviewed selection/confirmation.
+Baseline quality table, literature, final held-out tests, FPGA tools and final
+audit remain required; no new step is silently omitted. See
+[walkthrough](steps/dec28-1.4-digits-anchor-baselines.md) and
+[current handoff](AGENT_HANDOFF.md).
+
 **Dec 25 — three-method software presentation independently accepted.** New
 Step 2.7/3.2 A/B/C figures combine 32 unique accepted models (shared controls
 counted once), 24 pairs and six method/dataset groups. All three failed-budget

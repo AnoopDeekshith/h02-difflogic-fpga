@@ -1,0 +1,80 @@
+{
+  "status": "VERIFIED",
+  "scope": "Dec28 Step1.4 Digits baseline/runner only",
+  "recorded_at": "2026-12-25T18:05:36.086228-08:00",
+  "review_report": "docs/reviews/dec28-1.4-digits-baselines-external-review.md",
+  "review_report_sha256": "b29babeceed1ffe9570dc50a89a261010690c7cca714783d6cb01c23bdc7f265",
+  "original_review_snapshot": "runs/research_dec28/audit/digits_anchor_review_snapshot.json",
+  "original_review_snapshot_sha256": "966fdc205cc3ba8835c6eb5e2ba9d0dde21a4a5dad7add8083c6009cc9624aa6",
+  "reviewed_base_head": "2e7f711883b3860e6d40e9319808385273982b9b",
+  "reviewed_files_sha256": {
+    "configs/research_dec28/digits_v1/digits-s0-baseline01.json": "ed9977166ca56a1fc8a5c8ce57e4144ac0b43486374b227e1617390fdbc7b2f0",
+    "configs/research_dec28/digits_v1/digits-s0-pilot01.json": "4ab26f7c00a6fbd18942eb6746667414d980b71ca1c6bf2409d9619ca21d0dce",
+    "configs/research_dec28/digits_v1/digits-s1-baseline01.json": "fedbfdfcd4e57b8259325f6f7c96bac45d7b0b77ca49789c86c133e21c70e3c2",
+    "configs/research_dec28/digits_v1/digits-s2-baseline01.json": "ca15f89d87ffd41611461dfc7ce866b9d9a60c8de4efbd760210ecfb9b00784e",
+    "configs/research_dec28/digits_v1/digits-s3-baseline01.json": "0b5de8dd0f5ec1e0ab79cbc7617670004b47ccff9929c60b2b84fa2e5c3852f3",
+    "configs/research_dec28/digits_v1/digits-s4-baseline01.json": "1caceace24c8011a2e7b0d1df6f158af01f0513e928e9f45fe9e0a454d17fedf",
+    "docs/AGENT_HANDOFF.md": "2f48876e493dc42ae454c1bf4171418bfc4e84ae80707d151d7737eb1c384c23",
+    "docs/PROJECT_CHECKLIST.md": "b31db59c88a662c83c997535633f660ccd9f196512b34b3809654fa566eba58d",
+    "docs/PROJECT_CONTEXT.md": "cdaaa1b9895e0a2bd94b340f1a07df9bad42d1529fad0687dbf2c7fe331232a4",
+    "docs/reviews/dec28-1.4-digits-developer-notes.md": "5d987867f880939430f1a09338786290af1940346fae97cbeaa23d51a38138a1",
+    "docs/steps/README.md": "612fd6d7691139620247f1816525b0310954285f94b3291d89d43a5bd8863ccf",
+    "docs/steps/dec28-1.4-digits-anchor-baselines.md": "5d0127bb9ee44e16821d76be6b8a3914a374d2174d11b785ab810a8c2f17c521",
+    "results/research_dec28/01_benchmarks/digits_baseline/README.md": "2f27ee7b617e4330fa0fe0c3a5f580b5e285d00e93fbc3419f4e24aee306df58",
+    "results/research_dec28/01_benchmarks/digits_baseline/baselines_v1/status.json": "bd8b13676082f2ebc8407cccf7243238a7934cec476a71af5b1dab72f92ae8d5",
+    "results/research_dec28/01_benchmarks/digits_baseline/baselines_v1/summary.json": "4c7bd267f42872f646df699b16d058ab97d7306c983ec6be81267cf04723568f",
+    "results/research_dec28/01_benchmarks/digits_baseline/baselines_v1/summary.md": "ad889d9e10182d1c2963bc769f6a41009f4e7e3c93caae809fc9c9e08bc8ba21",
+    "results/research_dec28/01_benchmarks/digits_baseline/pilot_equivalence_v1.json": "ce70c9b0ee899fb74e9170f346e9ae422f3df1bb93d3a5a2758a9b91ebcaa7fc",
+    "results/research_dec28/01_benchmarks/digits_baseline/protocol_freeze_v1.json": "cb8a7908500f9d353d34c2d8a0d35336b8a98395ba07f463b0045d040b05e02b",
+    "results/research_dec28/main_summary_validation.md": "45bbd40b034f7f2ffae50c73099bac9f99815b671b0057960ac50e0de0d536f5",
+    "results/research_dec28/run_registry.csv": "a7251137692f88656d1e4ac2bab75692e2cd6bf4d0a67445f35efdd5b49d9695",
+    "results/research_dec28/step_log.md": "3e88ad01b7f976a0d9b488dae3552325d3e247cdf1fda2ab5144b0555bd75394",
+    "scripts/check_digits_baselines.py": "3ceaef37791368fb15b3beff6ac87471bf6e4a46d9f9edb185f64f2fa4cd2869",
+    "scripts/run_digits_penalty_training.py": "b276fb85c52a3a64c515da86fe17211c7f78eff0d3733f010383d6b42b9a41af",
+    "tests/test_digits_anchor.py": "bb902525157cc07c354c53ed609695d5ea030b003cb4db6211ac031b8b6428c6"
+  },
+  "protected_code_config_results_sha256": {
+    "configs/research_dec28/digits_v1/digits-s0-baseline01.json": "ed9977166ca56a1fc8a5c8ce57e4144ac0b43486374b227e1617390fdbc7b2f0",
+    "configs/research_dec28/digits_v1/digits-s0-pilot01.json": "4ab26f7c00a6fbd18942eb6746667414d980b71ca1c6bf2409d9619ca21d0dce",
+    "configs/research_dec28/digits_v1/digits-s1-baseline01.json": "fedbfdfcd4e57b8259325f6f7c96bac45d7b0b77ca49789c86c133e21c70e3c2",
+    "configs/research_dec28/digits_v1/digits-s2-baseline01.json": "ca15f89d87ffd41611461dfc7ce866b9d9a60c8de4efbd760210ecfb9b00784e",
+    "configs/research_dec28/digits_v1/digits-s3-baseline01.json": "0b5de8dd0f5ec1e0ab79cbc7617670004b47ccff9929c60b2b84fa2e5c3852f3",
+    "configs/research_dec28/digits_v1/digits-s4-baseline01.json": "1caceace24c8011a2e7b0d1df6f158af01f0513e928e9f45fe9e0a454d17fedf",
+    "results/research_dec28/01_benchmarks/digits_baseline/baselines_v1/status.json": "bd8b13676082f2ebc8407cccf7243238a7934cec476a71af5b1dab72f92ae8d5",
+    "results/research_dec28/01_benchmarks/digits_baseline/baselines_v1/summary.json": "4c7bd267f42872f646df699b16d058ab97d7306c983ec6be81267cf04723568f",
+    "results/research_dec28/01_benchmarks/digits_baseline/baselines_v1/summary.md": "ad889d9e10182d1c2963bc769f6a41009f4e7e3c93caae809fc9c9e08bc8ba21",
+    "results/research_dec28/01_benchmarks/digits_baseline/pilot_equivalence_v1.json": "ce70c9b0ee899fb74e9170f346e9ae422f3df1bb93d3a5a2758a9b91ebcaa7fc",
+    "results/research_dec28/01_benchmarks/digits_baseline/protocol_freeze_v1.json": "cb8a7908500f9d353d34c2d8a0d35336b8a98395ba07f463b0045d040b05e02b",
+    "scripts/check_digits_baselines.py": "3ceaef37791368fb15b3beff6ac87471bf6e4a46d9f9edb185f64f2fa4cd2869",
+    "scripts/run_digits_penalty_training.py": "b276fb85c52a3a64c515da86fe17211c7f78eff0d3733f010383d6b42b9a41af",
+    "tests/test_digits_anchor.py": "bb902525157cc07c354c53ed609695d5ea030b003cb4db6211ac031b8b6428c6"
+  },
+  "external_suite": {
+    "passed": 466,
+    "seconds": 17.68,
+    "focused_passed": 11
+  },
+  "independently_checked_models": 5,
+  "independently_checked_score_rows": 1350,
+  "blocking_findings": [],
+  "historical_identity": "All five new model.json files and validation inputs are byte-identical to historical corrected-protocol step4.3/4.5 controls. Reproducibility only; never pool as extra seeds.",
+  "nonblocking_disposition": {
+    "pilot_report_generator": "No repository generator; every claim independently reproduced by reviewer. Preserve accepted report and audit scripts.",
+    "config_value_types": "Frozen-value equality accepts some equal alternate Python types. All six shipped configs valid and reviewed; sources preserved unchanged. Future configs require frozen value types before launch.",
+    "spacing": "Corrected in closure documentation only.",
+    "historical_identity": "Explicitly recorded in walkthrough/context/README.",
+    "unrelated_presentation": "Excluded from commit."
+  },
+  "not_in_scope": [
+    "Digits penalty benefit",
+    "RTL/mapped/routed equivalence",
+    "timing/power/energy",
+    "held-out evaluation",
+    "novelty"
+  ],
+  "developer_closure_suite": {
+    "passed": 466,
+    "seconds": 19.93,
+    "log": "runs/research_dec28/audit/digits_baseline_closure_pytest.log"
+  }
+}

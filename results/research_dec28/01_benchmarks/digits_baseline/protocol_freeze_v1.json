@@ -1,0 +1,72 @@
+{
+  "protocol_id": "dec28-digits-penalty-v1",
+  "frozen_at": "2026-12-25T17:27:03.719586-08:00",
+  "purpose": "New matched Digits hardware anchor; Step1.4 controls only",
+  "runs": [
+    {
+      "run_id": "digits-s0-pilot01",
+      "role": "pilot",
+      "config": "configs/research_dec28/digits_v1/digits-s0-pilot01.json",
+      "config_sha256": "4ab26f7c00a6fbd18942eb6746667414d980b71ca1c6bf2409d9619ca21d0dce"
+    },
+    {
+      "run_id": "digits-s0-baseline01",
+      "role": "baseline",
+      "config": "configs/research_dec28/digits_v1/digits-s0-baseline01.json",
+      "config_sha256": "ed9977166ca56a1fc8a5c8ce57e4144ac0b43486374b227e1617390fdbc7b2f0"
+    },
+    {
+      "run_id": "digits-s1-baseline01",
+      "role": "baseline",
+      "config": "configs/research_dec28/digits_v1/digits-s1-baseline01.json",
+      "config_sha256": "fedbfdfcd4e57b8259325f6f7c96bac45d7b0b77ca49789c86c133e21c70e3c2"
+    },
+    {
+      "run_id": "digits-s2-baseline01",
+      "role": "baseline",
+      "config": "configs/research_dec28/digits_v1/digits-s2-baseline01.json",
+      "config_sha256": "ca15f89d87ffd41611461dfc7ce866b9d9a60c8de4efbd760210ecfb9b00784e"
+    },
+    {
+      "run_id": "digits-s3-baseline01",
+      "role": "baseline",
+      "config": "configs/research_dec28/digits_v1/digits-s3-baseline01.json",
+      "config_sha256": "0b5de8dd0f5ec1e0ab79cbc7617670004b47ccff9929c60b2b84fa2e5c3852f3"
+    },
+    {
+      "run_id": "digits-s4-baseline01",
+      "role": "baseline",
+      "config": "configs/research_dec28/digits_v1/digits-s4-baseline01.json",
+      "config_sha256": "1caceace24c8011a2e7b0d1df6f158af01f0513e928e9f45fe9e0a454d17fedf"
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_penalty_training.py": "37e6d8ff2d15a778916132e206ba1c615752167768b0a3a25c391ca92f2db20e",
+    "dlgn/penalties.py": "5c4efef693364aee0a3771a5855161192390fcf141a8ed24f5524d5ea49953ba",
+    "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+    "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+    "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+    "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+    "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+    "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+    "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+    "scripts/run_digits_penalty_training.py": "b276fb85c52a3a64c515da86fe17211c7f78eff0d3733f010383d6b42b9a41af",
+    "scripts/train.py": "291341f75ee9ebf90f8ee778c551f0ac8754c653d00cb2f66bd39bf03dc40dae"
+  },
+  "model": "Historical DLGN class, 4x1000 gates, tau10, 192 thermometer bits",
+  "data": "sklearn bundled Digits; partition seed0:1077train/270validation/450reserved; reserved already historically inspected; not evaluated here",
+  "order": "Explicit CPU Torch generator seeded with model seed; verify zero-penalty model/optimizer/order identity against legacy one-epoch trainer before meaningful baseline launch",
+  "checkpoint": "Final epoch60, no early stopping or test selection; pilot epoch1 is mechanism only",
+  "baseline_acceptance": "All scores/classes must match NumPy; preserve all seeds/results. Independent external review required.",
+  "accuracy_budget": "Future matched candidate selection: <=1.0pp hard validation loss; 270 images means at most2 fewer correct,3 fails. Candidate grid is not launched/finalized by this control freeze.",
+  "hardware_controls": {
+    "target": "iCE40UP5K-SG48",
+    "clock_hz": 12000000,
+    "width": 1000,
+    "depth": 4,
+    "layer_pipeline": false,
+    "head_pipeline": true,
+    "physical_board_optional": true
+  },
+  "limits": "Distinct from historical exploratory Digits runs and standard-dataset protocols. Logical switching only, no energy/novelty claim. Official MNIST/Fashion tests locked."
+}

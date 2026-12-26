@@ -1,0 +1,20 @@
+{
+  "equivalent": true,
+  "checks": {
+    "model_state_equal": true,
+    "optimizer_state_equal": true,
+    "training_order_rng_equal": true,
+    "model_json_equal": true,
+    "x_validation_bits.npy": true,
+    "y_validation.npy": true,
+    "validation_scores.npy": true,
+    "validation_classes.npy": true,
+    "local_split_equal": true,
+    "train_loss_equal": true,
+    "validation_soft_correct_equal": true,
+    "reserved_not_evaluated": true
+  },
+  "new_run": "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-pilot01",
+  "legacy_run": "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-legacy-pilot01",
+  "note": "Model/Adam tensors, training-order RNG and saved inputs/scores/classes match exactly at epoch1. New order generator corresponds to legacy global data-order RNG; general/global Torch RNG states are not claimed identical. Legacy loader encodes reserved Digits pixels in memory but does not evaluate/save them. No official benchmark tests loaded."
+}
