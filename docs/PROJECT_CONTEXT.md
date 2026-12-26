@@ -10,6 +10,27 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec 25 — baseline quality/protocol table independently VERIFIED, no blockers.**
+[External report](reviews/dec28-1.5-baseline-quality-external-review.md)
+accepts property-selected15 controls, exact six-cohort statistics,24 damage
+probes on copies, three-file reproduction and all1,229 snapshot hashes.
+Independent focused15 /0.01 s; full507 /21.15 s. Original code/tests/outputs
+unchanged; separate acceptance record. Developer1136 protected artifacts are
+a subset of review1208. Fixed-list/Digits split-check limits and cosmetic
+halfway rounding retained explicitly. Step3.1 is next.
+Digits confirmation committed as `04dab9f`; developer closure492 /20.70 s.
+Step1.5 consolidates15 accepted controls in six discovery/paired-seed cohorts;
+CIFAR deferred, historical Digits duplicates counted once. Four-seed hard means:
+MNIST96.980 ±0.092%, Fashion83.998 ±0.136%, Digits92.407 ±0.882% (sample SD).
+All read metadata/frozen configs, count arithmetic, split/order and denominators
+checked; fresh JSON/Markdown/CSV reproduce byte-for-byte; five copied-metadata
+probes reject corruption. All1,136 earlier protected artifacts unchanged.
+Focused15 /0.02 s; full507 /21.11 s. No training or new inference/test access.
+Published context inherited from earlier reviewed notes; exact protocol mismatch
+and runtime concurrency limits explicit. Literature3.1, selection4.1/test4.2,
+new hardware5.1–5.5 and final audit remain open. No new energy/novelty evidence.
+See [walkthrough](steps/dec28-1.5-baseline-quality-table.md) and [handoff](AGENT_HANDOFF.md).
+
 **Dec 25 — Digits confirmation independently VERIFIED, no blockers.**
 [External review](reviews/dec28-2.6-digits-confirmation-external-review.md)
 accepts all six checks, independent evaluator and 1,170 before/after hashes.

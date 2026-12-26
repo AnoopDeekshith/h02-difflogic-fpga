@@ -617,3 +617,45 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
 Developer transition/debug review: `.venv/bin/python -m pytest tests -q`
 passed **492 tests in 20.70 s**; no failure to reproduce/isolate or fix.
 Log: `runs/research_dec28/audit/digits_confirmation_closure_pytest.log`.
+
+### Dec 25 — Step 1.5 baseline quality/protocol aggregation development
+
+- **READY FOR INDEPENDENT VERIFICATION; not complete/accepted.** Base04dab9f
+  accepted Digits confirmation; closure suite492 /20.70 s, no failure.
+- New metadata-only builder consolidates15 accepted unregularized controls,
+  six cohorts (seed0 separate from seeds1–4), no repeated A/B/C controls or
+  historical duplicate seeds. CIFAR explicitly deferred; unavailable is not zero.
+- Counts/rates/final history/registry/frozen configs/manifests and split/order
+  checked; JSON/CSV retain individual counts/denominators and input hashes.
+- Seeds1–4 hard accuracy:MNIST96.980 ±0.092%, Fashion83.998 ±0.136%,
+  Digits92.407 ±0.882%. Sample SD on shared validation inputs; not significance.
+- Fresh three-file rebuild byte-identical; separate NumPy registry arithmetic
+  matches all six cohorts; five copied-metadata integrity probes rejected.
+  All1,136 earlier protected artifacts unchanged. No original results edited.
+- Focused15 /0.02 s; full507 /21.11 s, no failures. Logs/audit under
+  runs/research_dec28/audit/baseline_quality_*.
+- Protocol/reference mismatch and wall-runtime/concurrency limits explicit;
+  existing reviewed reference context reused, no new literature audit.
+- No training/new inference, reserved/official-test access, selection, RTL,
+  mapped/routed/power/energy or novelty claim. Await manual independent review.
+
+### Dec 25 — Step 1.5 baseline quality/protocol acceptance
+
+- Independent review VERIFIED, no blockers. All six checks accepted; all1,229
+  hashes, base04dab9f and scoped diff match before/after review.
+- Property-based selection independently finds the same15 controls; all seven
+  metrics across six cohorts agree under exact arithmetic.24 corruption probes
+  on copies rejected, three output files reproduce byte-for-byte.
+- Independent focused15 /0.01 s; full507 /21.15 s. Reviewer authored none of
+  builder/tests/outputs; same Digits review session, relied on previous accepted
+  MNIST/Fashion reviews, metadata-only/no inference.
+- Clarified developer1136 is a subset of review1208 protected files. Fixed ID
+  list, Digits registry split-check and cosmetic rounding are retained limits.
+- Separate review_acceptance.json preserves original builder/test/output hashes.
+  User presentation/rubric/notebook/study-plan files excluded.
+- Next: focused primary-source literature3.1; selection4.1/tests4.2 and matched
+  hardware5.1–5.5 remain open. No new energy or novelty claim.
+
+Developer closure/transition debug review: `.venv/bin/python -m pytest tests -q`
+passed **507 tests in21.47 s**; no failure to reproduce/isolate or fix.
+Log: `runs/research_dec28/audit/baseline_quality_closure_pytest.log`.

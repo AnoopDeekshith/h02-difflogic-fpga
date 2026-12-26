@@ -1,0 +1,59 @@
+{
+  "status": "VERIFIED",
+  "scope": "Dec28 Step1.5 baseline quality/protocol aggregation only",
+  "recorded_at": "2026-12-26T04:16:40.500464+00:00",
+  "review_report": "docs/reviews/dec28-1.5-baseline-quality-external-review.md",
+  "review_report_sha256": "246237063aa5532e7d17c9d1f886dc666a349497e423f75c5586480f340e7289",
+  "original_review_snapshot": "runs/research_dec28/audit/baseline_quality_review_snapshot.json",
+  "original_review_snapshot_sha256": "4c47b85c23e15c306e0b4dcc124ce5bc1008aa0ae1ce32fb7761ec243fd72607",
+  "reviewed_base_head": "04dab9ff2e20be43911a30d4d2c9a3752b835fb7",
+  "reviewed_files_sha256": {
+    "docs/AGENT_HANDOFF.md": "6ae94e6b7cab15c2c8c86222dd4bc3ec1c1920b4c09673afe63d19998ed7a59f",
+    "docs/PROJECT_CHECKLIST.md": "79e4d876fa1a922daa198b5db646937df3c7c1eb7d763747c04a068bb2783c2f",
+    "docs/PROJECT_CONTEXT.md": "678511d37c347cd82b54e63f136b5161a590dda7af79ce8099585022a8d04385",
+    "docs/steps/README.md": "b7bb222609b18ac111284956acc28913053a2e9821f6b6b748764150490d8361",
+    "docs/steps/dec28-1.5-baseline-quality-table.md": "f81f8cda638f2dcdc4f21ba26710f7429c39cf3e777db377b4994a15797ba102",
+    "results/research_dec28/01_benchmarks/baseline_quality_v1/controls.csv": "2b4d95a4c0cfc6f285a374d4b93090a75f1b7bc00004bbc8005bd71fc9024b9e",
+    "results/research_dec28/01_benchmarks/baseline_quality_v1/summary.json": "63e91090cb19dc322ade338eec677cf17d786d337aac9f78413856ca3eac3b5f",
+    "results/research_dec28/01_benchmarks/baseline_quality_v1/summary.md": "9202800566dba5c592635217551d1146af6b1a7dbf633821172d67be6cc89781",
+    "results/research_dec28/step_log.md": "e043a8af72b7dcd2bbc22cc1844610ce8d58665dc730208c562cb8a1318da793",
+    "scripts/build_baseline_quality_table.py": "5bd799eebae53a5b241e8c06131b01f7cc617f6be71b0f85cf25c865f0adbb73",
+    "tests/test_baseline_quality_table.py": "0fe0fc0c6b9bf24f9b3cb448c39cd8b4cafd55a27e97462b89d049a0cb0df6c0"
+  },
+  "protected_code_config_results_sha256": {
+    "results/research_dec28/01_benchmarks/baseline_quality_v1/controls.csv": "2b4d95a4c0cfc6f285a374d4b93090a75f1b7bc00004bbc8005bd71fc9024b9e",
+    "results/research_dec28/01_benchmarks/baseline_quality_v1/summary.json": "63e91090cb19dc322ade338eec677cf17d786d337aac9f78413856ca3eac3b5f",
+    "results/research_dec28/01_benchmarks/baseline_quality_v1/summary.md": "9202800566dba5c592635217551d1146af6b1a7dbf633821172d67be6cc89781",
+    "scripts/build_baseline_quality_table.py": "5bd799eebae53a5b241e8c06131b01f7cc617f6be71b0f85cf25c865f0adbb73",
+    "tests/test_baseline_quality_table.py": "0fe0fc0c6b9bf24f9b3cb448c39cd8b4cafd55a27e97462b89d049a0cb0df6c0"
+  },
+  "external_suite": {
+    "passed": 507,
+    "seconds": 21.15,
+    "focused_passed": 15,
+    "focused_seconds": 0.01
+  },
+  "blocking_findings": [],
+  "nonblocking_disposition": {
+    "fixed_id_list": "Complete today under independent property-based selection. Future registry expansion requires an explicit builder/scope update.",
+    "digits_split_check": "Builder checks registry; reviewer reconciles run metadata independently. No content change to reviewed builder.",
+    "protected_count": "Walkthrough clarified: developer1136 is a strict subset of review snapshot1208.",
+    "rounding": "Cosmetic binary floating-point formatting retained; full-precision JSON unchanged.",
+    "unrelated_files": "Presentation/rubric/notebook/study-plan files excluded."
+  },
+  "not_in_scope": [
+    "new model correctness audit",
+    "new inference/training",
+    "fresh paper audit",
+    "final selection",
+    "held-out",
+    "new RTL/mapped/routed/power/energy",
+    "verified novelty"
+  ],
+  "developer_closure_suite": {
+    "passed": 507,
+    "seconds": 21.47,
+    "log": "runs/research_dec28/audit/baseline_quality_closure_pytest.log",
+    "debug_review": "Expected all tests pass; actual507 passed, no failure to isolate or fix."
+  }
+}

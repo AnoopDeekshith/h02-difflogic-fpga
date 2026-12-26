@@ -3,32 +3,32 @@
 Plan: [December execution plan](DLGN_Research_Execution_Plan_Dec28.md).
 Rules: [AGENTS.md](../AGENTS.md).
 
-**Dec28 Step 2.6 Digits independently VERIFIED; no blocking findings.**
-[External review](reviews/dec28-2.6-digits-confirmation-external-review.md):
-all six checks accepted; 1,170 hashes and scoped diff match before/after review
-at base `dba8258`. Independent focused16 /0.52 s; full492 /20.31 s.
-Acceptance: `results/research_dec28/03_confirmatory/digits_v1/review_acceptance.json`.
-Original plan/config/numeric artifacts and protected readiness labels preserved.
-
-C:3.856 ±0.404% learned-gate reduction, loss−0.185 ±0.642 pp,4/4 budget.
-A:16.715% /1.481 pp,1/4; B:1.620% /0.093 pp,3/4. All failures/gains retained.
-C loses +1,+1,−2,−2 predictions out of270; budget coarse, no significance.
-A/control reproduce historical step4.5; never pool as extra seeds.
-README restoration accepted; original hashes and discovery acceptance intact.
+**Dec28 Step1.5 independently VERIFIED; no blocking findings.**
+[External report](reviews/dec28-1.5-baseline-quality-external-review.md): six
+checks accepted,15 controls,24 copied-metadata probes, exact six-cohort stats,
+three-file reproduction; all1,229 snapshot hashes and scoped diff at04dab9f.
+Independent focused15 /0.01 s; full507 /21.15 s. Original code/tests/outputs
+preserved; acceptance recorded separately under baseline_quality_v1/.
+Developer1136 protected files are a subset of review1208; clarified walkthrough.
+Fixed control list, Digits registry split-check and cosmetic rounding retained.
 
 ## Next bounded work
 
-Step1.5 baseline-quality/protocol table from accepted controls only. Keep seed0
-discovery separate from paired seeds1–4; CIFAR explicitly deferred. No training,
-selection, reserved/official-test inference or hardware/energy claim here.
+Step3.1 primary-source literature comparison: original/convolutional DLGN,
+switching/energy-aware training, FPGA/LUT work, and identification of the
+Binh Nguyen /Jason Eshraghian reference. Record exact evidence and uncertainty;
+never guess the intended supervisor citation. No scientific manuscript prose:
+Anoop writes his own difference notes and manuscript.
 
-Developer implements and checks; Anoop launches reviewer in second shell.
-No automatic reviewers. Commit verified scope on main, never push unless asked.
-Preserve unrelated presentation/rubric/notebook/study-plan files.
+Developer prepares evidence; Anoop launches reviewer separately. No automatic
+reviewers or documentation agents. No training, official/reserved-test inference
+or final selection here. Preserve unrelated presentation/rubric/notebook/plan
+files. Commit only independently accepted scope on main; no push unless asked.
 
-After Step1.5 review: primary literature3.1, validation selection/hash freeze4.1,
-locked official tests4.2, matched Digits hardware5.1–5.5, archive/final audit.
+After review: selection/hash freeze4.1, official held-out4.2, matched Digits
+RTL/mapped/routed/timing/glitch and supported power evidence5.1–5.5, archive
+and final independent audit/freeze. Novelty/actual energy remain unestablished.
 
-Developer transition/debug review: `.venv/bin/python -m pytest tests -q`
-passed **492 tests in 20.70 s**; no failure to reproduce/isolate or fix.
-Log: `runs/research_dec28/audit/digits_confirmation_closure_pytest.log`.
+Developer closure/transition debug review: `.venv/bin/python -m pytest tests -q`
+passed **507 tests in21.47 s**; no failure to reproduce/isolate or fix.
+Log: `runs/research_dec28/audit/baseline_quality_closure_pytest.log`.

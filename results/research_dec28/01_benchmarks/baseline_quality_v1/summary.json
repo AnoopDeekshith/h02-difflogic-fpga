@@ -1,0 +1,775 @@
+{
+  "step": "dec28:1.5",
+  "status": "READY FOR INDEPENDENT VERIFICATION",
+  "partition": "validation",
+  "uncertainty": "sample SD across model seeds; shared validation inputs, not independent datasets",
+  "runtime": "Recorded per-run wall seconds including overhead; concurrency differs, not a speed benchmark",
+  "correctness": "Inherited accepted model reviews plus metadata/denominator checks; no new inference",
+  "controls": [
+    {
+      "dataset": "MNIST",
+      "run_id": "mnist-s0-baseline01",
+      "seed": 0,
+      "source": "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01",
+      "protocol_id": "dec28-mnist-baseline-v1",
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 9703,
+      "soft_correct": 9712,
+      "soft_accuracy_pct": 97.12,
+      "hard_accuracy_pct": 97.03,
+      "hard_toggle_rate": 0.31930744116078275,
+      "hard_total_toggles": 153252245,
+      "toggles_per_pair": 15326.757175717572,
+      "soft_hard_gap_pp": 0.09,
+      "runtime_s": 1953.5600550416857
+    },
+    {
+      "dataset": "MNIST",
+      "run_id": "mnist-s1-ctrl-l0",
+      "seed": 1,
+      "source": "runs/research_dec28/02_penalty_sweeps/mnist-s1-ctrl-l0",
+      "protocol_id": "dec28-penalty-v1",
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 9687,
+      "soft_correct": 9704,
+      "soft_accuracy_pct": 97.04,
+      "hard_accuracy_pct": 96.87,
+      "hard_toggle_rate": 0.32440189852318563,
+      "hard_total_toggles": 155697340,
+      "toggles_per_pair": 15571.291129112911,
+      "soft_hard_gap_pp": 0.17,
+      "runtime_s": 4755.218316166662
+    },
+    {
+      "dataset": "MNIST",
+      "run_id": "mnist-s2-ctrl-l0",
+      "seed": 2,
+      "source": "runs/research_dec28/02_penalty_sweeps/mnist-s2-ctrl-l0",
+      "protocol_id": "dec28-penalty-v1",
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 9694,
+      "soft_correct": 9700,
+      "soft_accuracy_pct": 97.0,
+      "hard_accuracy_pct": 96.94,
+      "hard_toggle_rate": 0.32161160282694934,
+      "hard_total_toggles": 154358132,
+      "toggles_per_pair": 15437.35693569357,
+      "soft_hard_gap_pp": 0.06,
+      "runtime_s": 4741.354580832645
+    },
+    {
+      "dataset": "MNIST",
+      "run_id": "mnist-s3-ctrl-l0",
+      "seed": 3,
+      "source": "runs/research_dec28/02_penalty_sweeps/mnist-s3-ctrl-l0",
+      "protocol_id": "dec28-penalty-v1",
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 9704,
+      "soft_correct": 9709,
+      "soft_accuracy_pct": 97.09,
+      "hard_accuracy_pct": 97.04,
+      "hard_toggle_rate": 0.3221606785678568,
+      "hard_total_toggles": 154621662,
+      "toggles_per_pair": 15463.712571257125,
+      "soft_hard_gap_pp": 0.05,
+      "runtime_s": 4742.325653374195
+    },
+    {
+      "dataset": "MNIST",
+      "run_id": "mnist-s4-ctrl-l0",
+      "seed": 4,
+      "source": "runs/research_dec28/02_penalty_sweeps/mnist-s4-ctrl-l0",
+      "protocol_id": "dec28-penalty-v1",
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 9707,
+      "soft_correct": 9711,
+      "soft_accuracy_pct": 97.11,
+      "hard_accuracy_pct": 97.07000000000001,
+      "hard_toggle_rate": 0.32347619970330366,
+      "hard_total_toggles": 155253049,
+      "toggles_per_pair": 15526.857585758577,
+      "soft_hard_gap_pp": 0.04,
+      "runtime_s": 8301.796748166904
+    },
+    {
+      "dataset": "Fashion-MNIST",
+      "run_id": "fashion-s0-baseline01",
+      "seed": 0,
+      "source": "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01",
+      "protocol_id": "dec28-fashion-mnist-baseline-v1",
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 8397,
+      "soft_correct": 8471,
+      "soft_accuracy_pct": 84.71,
+      "hard_accuracy_pct": 83.97,
+      "hard_toggle_rate": 0.3671565906590659,
+      "hard_total_toggles": 176217540,
+      "toggles_per_pair": 17623.516351635164,
+      "soft_hard_gap_pp": 0.74,
+      "runtime_s": 1964.1128927506506
+    },
+    {
+      "dataset": "Fashion-MNIST",
+      "run_id": "fashion-s1-ctrl-l0",
+      "seed": 1,
+      "source": "runs/research_dec28/02_penalty_sweeps/fashion-s1-ctrl-l0",
+      "protocol_id": "dec28-penalty-v1",
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 8413,
+      "soft_correct": 8466,
+      "soft_accuracy_pct": 84.66,
+      "hard_accuracy_pct": 84.13000000000001,
+      "hard_toggle_rate": 0.3680162516251625,
+      "hard_total_toggles": 176630136,
+      "toggles_per_pair": 17664.7800780078,
+      "soft_hard_gap_pp": 0.53,
+      "runtime_s": 8328.776749457233
+    },
+    {
+      "dataset": "Fashion-MNIST",
+      "run_id": "fashion-s2-ctrl-l0",
+      "seed": 2,
+      "source": "runs/research_dec28/02_penalty_sweeps/fashion-s2-ctrl-l0",
+      "protocol_id": "dec28-penalty-v1",
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 8410,
+      "soft_correct": 8448,
+      "soft_accuracy_pct": 84.48,
+      "hard_accuracy_pct": 84.1,
+      "hard_toggle_rate": 0.3689968288495516,
+      "hard_total_toggles": 177100766,
+      "toggles_per_pair": 17711.847784778478,
+      "soft_hard_gap_pp": 0.38,
+      "runtime_s": 8323.13416699972
+    },
+    {
+      "dataset": "Fashion-MNIST",
+      "run_id": "fashion-s3-ctrl-l0",
+      "seed": 3,
+      "source": "runs/research_dec28/02_penalty_sweeps/fashion-s3-ctrl-l0",
+      "protocol_id": "dec28-penalty-v1",
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 8388,
+      "soft_correct": 8482,
+      "soft_accuracy_pct": 84.82,
+      "hard_accuracy_pct": 83.88,
+      "hard_toggle_rate": 0.36858164358102474,
+      "hard_total_toggles": 176901497,
+      "toggles_per_pair": 17691.91889188919,
+      "soft_hard_gap_pp": 0.94,
+      "runtime_s": 8333.757418874651
+    },
+    {
+      "dataset": "Fashion-MNIST",
+      "run_id": "fashion-s4-ctrl-l0",
+      "seed": 4,
+      "source": "runs/research_dec28/02_penalty_sweeps/fashion-s4-ctrl-l0",
+      "protocol_id": "dec28-penalty-v1",
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "num_gates": 48000,
+      "opportunities": 479952000,
+      "correct": 8388,
+      "soft_correct": 8431,
+      "soft_accuracy_pct": 84.31,
+      "hard_accuracy_pct": 83.88,
+      "hard_toggle_rate": 0.36795670192019203,
+      "hard_total_toggles": 176601555,
+      "toggles_per_pair": 17661.921692169217,
+      "soft_hard_gap_pp": 0.43,
+      "runtime_s": 8173.54557433445
+    },
+    {
+      "dataset": "Digits-sklearn-bundled",
+      "run_id": "digits-s0-baseline01",
+      "seed": 0,
+      "source": "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-baseline01",
+      "protocol_id": "dec28-digits-penalty-v1",
+      "split_id": "32cda77fef5b43f60b516578467380c704249082c8619a4948f17f6faed3a38a",
+      "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+      "train_n": 1077,
+      "eval_n": 270,
+      "architecture": "4x1000; tau10",
+      "encoding": "192 thermometer bits; raw pixel >4, >8, >12",
+      "num_gates": 4000,
+      "opportunities": 1076000,
+      "correct": 249,
+      "soft_correct": 249,
+      "soft_accuracy_pct": 92.22222222222223,
+      "hard_accuracy_pct": 92.22222222222223,
+      "hard_toggle_rate": 0.3475,
+      "hard_total_toggles": 373910,
+      "toggles_per_pair": 1390.0,
+      "soft_hard_gap_pp": 0.0,
+      "runtime_s": 33.535671750083566
+    },
+    {
+      "dataset": "Digits-sklearn-bundled",
+      "run_id": "digits-s1-baseline01",
+      "seed": 1,
+      "source": "runs/research_dec28/01_benchmarks/digits_baseline/digits-s1-baseline01",
+      "protocol_id": "dec28-digits-penalty-v1",
+      "split_id": "32cda77fef5b43f60b516578467380c704249082c8619a4948f17f6faed3a38a",
+      "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+      "train_n": 1077,
+      "eval_n": 270,
+      "architecture": "4x1000; tau10",
+      "encoding": "192 thermometer bits; raw pixel >4, >8, >12",
+      "num_gates": 4000,
+      "opportunities": 1076000,
+      "correct": 248,
+      "soft_correct": 247,
+      "soft_accuracy_pct": 91.48148148148148,
+      "hard_accuracy_pct": 91.85185185185185,
+      "hard_toggle_rate": 0.3527899628252788,
+      "hard_total_toggles": 379602,
+      "toggles_per_pair": 1411.1598513011152,
+      "soft_hard_gap_pp": -0.37037037037037035,
+      "runtime_s": 33.351505500264466
+    },
+    {
+      "dataset": "Digits-sklearn-bundled",
+      "run_id": "digits-s2-baseline01",
+      "seed": 2,
+      "source": "runs/research_dec28/01_benchmarks/digits_baseline/digits-s2-baseline01",
+      "protocol_id": "dec28-digits-penalty-v1",
+      "split_id": "32cda77fef5b43f60b516578467380c704249082c8619a4948f17f6faed3a38a",
+      "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+      "train_n": 1077,
+      "eval_n": 270,
+      "architecture": "4x1000; tau10",
+      "encoding": "192 thermometer bits; raw pixel >4, >8, >12",
+      "num_gates": 4000,
+      "opportunities": 1076000,
+      "correct": 253,
+      "soft_correct": 251,
+      "soft_accuracy_pct": 92.96296296296296,
+      "hard_accuracy_pct": 93.7037037037037,
+      "hard_toggle_rate": 0.350631970260223,
+      "hard_total_toggles": 377280,
+      "toggles_per_pair": 1402.5278810408922,
+      "soft_hard_gap_pp": -0.7407407407407407,
+      "runtime_s": 33.64245249982923
+    },
+    {
+      "dataset": "Digits-sklearn-bundled",
+      "run_id": "digits-s3-baseline01",
+      "seed": 3,
+      "source": "runs/research_dec28/01_benchmarks/digits_baseline/digits-s3-baseline01",
+      "protocol_id": "dec28-digits-penalty-v1",
+      "split_id": "32cda77fef5b43f60b516578467380c704249082c8619a4948f17f6faed3a38a",
+      "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+      "train_n": 1077,
+      "eval_n": 270,
+      "architecture": "4x1000; tau10",
+      "encoding": "192 thermometer bits; raw pixel >4, >8, >12",
+      "num_gates": 4000,
+      "opportunities": 1076000,
+      "correct": 248,
+      "soft_correct": 251,
+      "soft_accuracy_pct": 92.96296296296296,
+      "hard_accuracy_pct": 91.85185185185185,
+      "hard_toggle_rate": 0.3499628252788104,
+      "hard_total_toggles": 376560,
+      "toggles_per_pair": 1399.8513011152415,
+      "soft_hard_gap_pp": 1.1111111111111112,
+      "runtime_s": 33.63186766766012
+    },
+    {
+      "dataset": "Digits-sklearn-bundled",
+      "run_id": "digits-s4-baseline01",
+      "seed": 4,
+      "source": "runs/research_dec28/01_benchmarks/digits_baseline/digits-s4-baseline01",
+      "protocol_id": "dec28-digits-penalty-v1",
+      "split_id": "32cda77fef5b43f60b516578467380c704249082c8619a4948f17f6faed3a38a",
+      "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+      "train_n": 1077,
+      "eval_n": 270,
+      "architecture": "4x1000; tau10",
+      "encoding": "192 thermometer bits; raw pixel >4, >8, >12",
+      "num_gates": 4000,
+      "opportunities": 1076000,
+      "correct": 249,
+      "soft_correct": 251,
+      "soft_accuracy_pct": 92.96296296296296,
+      "hard_accuracy_pct": 92.22222222222223,
+      "hard_toggle_rate": 0.35295260223048325,
+      "hard_total_toggles": 379777,
+      "toggles_per_pair": 1411.810408921933,
+      "soft_hard_gap_pp": 0.7407407407407407,
+      "runtime_s": 33.41765549965203
+    }
+  ],
+  "cohorts": [
+    {
+      "dataset": "MNIST",
+      "role": "discovery",
+      "seeds": [
+        0
+      ],
+      "n": 1,
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "published_protocol_match": "Petersen2022 MNIST small: 97.69% +/-0.11% in published test context; architecture/tau match only; encoding, split, budget, connectivity and reporting differ",
+      "stats": {
+        "soft_accuracy_pct": {
+          "mean": 97.12,
+          "sd": null
+        },
+        "hard_accuracy_pct": {
+          "mean": 97.03,
+          "sd": null
+        },
+        "soft_hard_gap_pp": {
+          "mean": 0.09,
+          "sd": null
+        },
+        "hard_toggle_rate": {
+          "mean": 0.31930744116078275,
+          "sd": null
+        },
+        "hard_total_toggles": {
+          "mean": 153252245,
+          "sd": null
+        },
+        "toggles_per_pair": {
+          "mean": 15326.757175717572,
+          "sd": null
+        },
+        "runtime_s": {
+          "mean": 1953.5600550416857,
+          "sd": null
+        }
+      }
+    },
+    {
+      "dataset": "MNIST",
+      "role": "paired controls",
+      "seeds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "n": 4,
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "published_protocol_match": "Petersen2022 MNIST small: 97.69% +/-0.11% in published test context; architecture/tau match only; encoding, split, budget, connectivity and reporting differ",
+      "stats": {
+        "soft_accuracy_pct": {
+          "mean": 97.06,
+          "sd": 0.04966554808583746
+        },
+        "hard_accuracy_pct": {
+          "mean": 96.98,
+          "sd": 0.09201449161228402
+        },
+        "soft_hard_gap_pp": {
+          "mean": 0.08,
+          "sd": 0.06055300708194984
+        },
+        "hard_toggle_rate": {
+          "mean": 0.32291259490532387,
+          "sd": 0.0012640720181257
+        },
+        "hard_total_toggles": {
+          "mean": 154982545.75,
+          "sd": 606693.8932434681
+        },
+        "toggles_per_pair": {
+          "mean": 15499.804555455547,
+          "sd": 60.67545687003395
+        },
+        "runtime_s": {
+          "mean": 5635.1738246351015,
+          "sd": 1777.7598460520276
+        }
+      }
+    },
+    {
+      "dataset": "Fashion-MNIST",
+      "role": "discovery",
+      "seeds": [
+        0
+      ],
+      "n": 1,
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "published_protocol_match": "Matched local MNIST transfer; no matched published numerical Fashion reference established",
+      "stats": {
+        "soft_accuracy_pct": {
+          "mean": 84.71,
+          "sd": null
+        },
+        "hard_accuracy_pct": {
+          "mean": 83.97,
+          "sd": null
+        },
+        "soft_hard_gap_pp": {
+          "mean": 0.74,
+          "sd": null
+        },
+        "hard_toggle_rate": {
+          "mean": 0.3671565906590659,
+          "sd": null
+        },
+        "hard_total_toggles": {
+          "mean": 176217540,
+          "sd": null
+        },
+        "toggles_per_pair": {
+          "mean": 17623.516351635164,
+          "sd": null
+        },
+        "runtime_s": {
+          "mean": 1964.1128927506506,
+          "sd": null
+        }
+      }
+    },
+    {
+      "dataset": "Fashion-MNIST",
+      "role": "paired controls",
+      "seeds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "n": 4,
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "architecture": "6x8000; tau10",
+      "encoding": "784 binary bits; uint8 pixel >=128",
+      "train_n": 50000,
+      "eval_n": 10000,
+      "published_protocol_match": "Matched local MNIST transfer; no matched published numerical Fashion reference established",
+      "stats": {
+        "soft_accuracy_pct": {
+          "mean": 84.5675,
+          "sd": 0.22081289213569788
+        },
+        "hard_accuracy_pct": {
+          "mean": 83.9975,
+          "sd": 0.13622897391280062
+        },
+        "soft_hard_gap_pp": {
+          "mean": 0.57,
+          "sd": 0.25442746183015175
+        },
+        "hard_toggle_rate": {
+          "mean": 0.3683878564939827,
+          "sd": 0.0004940935167836364
+        },
+        "hard_total_toggles": {
+          "mean": 176808488.5,
+          "sd": 237141.1715673458
+        },
+        "toggles_per_pair": {
+          "mean": 17682.61711171117,
+          "sd": 23.716488805615466
+        },
+        "runtime_s": {
+          "mean": 8289.803477416513,
+          "sd": 77.62667024589729
+        }
+      }
+    },
+    {
+      "dataset": "Digits-sklearn-bundled",
+      "role": "discovery",
+      "seeds": [
+        0
+      ],
+      "n": 1,
+      "split_id": "32cda77fef5b43f60b516578467380c704249082c8619a4948f17f6faed3a38a",
+      "architecture": "4x1000; tau10",
+      "encoding": "192 thermometer bits; raw pixel >4, >8, >12",
+      "train_n": 1077,
+      "eval_n": 270,
+      "published_protocol_match": "Historical corrected-protocol controls reproduced exactly; not additional independent seeds",
+      "stats": {
+        "soft_accuracy_pct": {
+          "mean": 92.22222222222223,
+          "sd": null
+        },
+        "hard_accuracy_pct": {
+          "mean": 92.22222222222223,
+          "sd": null
+        },
+        "soft_hard_gap_pp": {
+          "mean": 0.0,
+          "sd": null
+        },
+        "hard_toggle_rate": {
+          "mean": 0.3475,
+          "sd": null
+        },
+        "hard_total_toggles": {
+          "mean": 373910,
+          "sd": null
+        },
+        "toggles_per_pair": {
+          "mean": 1390.0,
+          "sd": null
+        },
+        "runtime_s": {
+          "mean": 33.535671750083566,
+          "sd": null
+        }
+      }
+    },
+    {
+      "dataset": "Digits-sklearn-bundled",
+      "role": "paired controls",
+      "seeds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "n": 4,
+      "split_id": "32cda77fef5b43f60b516578467380c704249082c8619a4948f17f6faed3a38a",
+      "architecture": "4x1000; tau10",
+      "encoding": "192 thermometer bits; raw pixel >4, >8, >12",
+      "train_n": 1077,
+      "eval_n": 270,
+      "published_protocol_match": "Historical corrected-protocol controls reproduced exactly; not additional independent seeds",
+      "stats": {
+        "soft_accuracy_pct": {
+          "mean": 92.5925925925926,
+          "sd": 0.7407407407407405
+        },
+        "hard_accuracy_pct": {
+          "mean": 92.4074074074074,
+          "sd": 0.8816578306842997
+        },
+        "soft_hard_gap_pp": {
+          "mean": 0.1851851851851852,
+          "sd": 0.8816578306843025
+        },
+        "hard_toggle_rate": {
+          "mean": 0.3515843401486989,
+          "sd": 0.0015123917085726178
+        },
+        "hard_total_toggles": {
+          "mean": 378304.75,
+          "sd": 1627.3334784241367
+        },
+        "toggles_per_pair": {
+          "mean": 1406.3373605947954,
+          "sd": 6.049566834290454
+        },
+        "runtime_s": {
+          "mean": 33.51087029185146,
+          "sd": 0.14836933273786354
+        }
+      }
+    }
+  ],
+  "deferred": [
+    {
+      "dataset": "CIFAR-10",
+      "status": "DEFERRED",
+      "seed_count": 0,
+      "metrics": null,
+      "reason": "User deferred Dec23 for compute/deadline; no experiment"
+    }
+  ],
+  "input_sha256": {
+    "configs/research_dec28/digits_v1/digits-s0-baseline01.json": "ed9977166ca56a1fc8a5c8ce57e4144ac0b43486374b227e1617390fdbc7b2f0",
+    "configs/research_dec28/digits_v1/digits-s1-baseline01.json": "fedbfdfcd4e57b8259325f6f7c96bac45d7b0b77ca49789c86c133e21c70e3c2",
+    "configs/research_dec28/digits_v1/digits-s2-baseline01.json": "ca15f89d87ffd41611461dfc7ce866b9d9a60c8de4efbd760210ecfb9b00784e",
+    "configs/research_dec28/digits_v1/digits-s3-baseline01.json": "0b5de8dd0f5ec1e0ab79cbc7617670004b47ccff9929c60b2b84fa2e5c3852f3",
+    "configs/research_dec28/digits_v1/digits-s4-baseline01.json": "1caceace24c8011a2e7b0d1df6f158af01f0513e928e9f45fe9e0a454d17fedf",
+    "configs/research_dec28/fashion_mnist_baseline_v1.json": "895cd96509ca2693999d79f47510b4175d768da2834a5354397b19cf637a5cef",
+    "configs/research_dec28/mnist_baseline_v1.json": "3b526b42f0abed256444e2b70053b5bc2731261b0739a28dd18b4896b4592db4",
+    "configs/research_dec28/penalty_v1/fashion-s1-ctrl-l0.json": "a4dc850c3998220f548c04c36b0a2b8ed1bac8d148bf6aa07f7de15d855df7c9",
+    "configs/research_dec28/penalty_v1/fashion-s2-ctrl-l0.json": "7a29c32474cee69c8166a350ab40851cf15594d80acef2a09669e2b871b94f8f",
+    "configs/research_dec28/penalty_v1/fashion-s3-ctrl-l0.json": "bf86ce587fda3e361461b579a420f2db074212eb655daae4736c273027103e00",
+    "configs/research_dec28/penalty_v1/fashion-s4-ctrl-l0.json": "4cac7d3cc689e93efe48794e18b50c51159b11740ed7862a5186df515a22815a",
+    "configs/research_dec28/penalty_v1/mnist-s1-ctrl-l0.json": "be90252ad8bbc75555435c497bb5c3ada2f305269b7025398f9501061f55b4ca",
+    "configs/research_dec28/penalty_v1/mnist-s2-ctrl-l0.json": "662e0f9b2f8a1c6494f8d3dbaee0633b330e6699c731ebaacdc01d83075283f1",
+    "configs/research_dec28/penalty_v1/mnist-s3-ctrl-l0.json": "52bd396eaa6e7737bde649d6693eb519c3ede3fbc6bc6c31753b7619fd4d329d",
+    "configs/research_dec28/penalty_v1/mnist-s4-ctrl-l0.json": "d34913a96d5539e12374372c8a85bdb8987a3f77c428288a0f129ab23f921181",
+    "docs/reviews/dec28-1.1-realdata-review.md": "e74c0872c0c1b3ccfebd36b854ac403497b1df9aadf8302a5f0ffa301eb8bda4",
+    "docs/reviews/dec28-1.2-debug-review.md": "aaef81da1afdf8c5ee46fb6aa6cdbd602dc06988a1b1bcd133bca8174b12654d",
+    "docs/reviews/dec28-1.2-independent-review.md": "252df561492f1bee7bd749317d634d389bb69e349755f3792d5768b6f3935781",
+    "docs/reviews/dec28-1.4-digits-baselines-external-review.md": "b29babeceed1ffe9570dc50a89a261010690c7cca714783d6cb01c23bdc7f265",
+    "docs/reviews/dec28-2-independent-reviews.md": "7d6d57d80db5a8c71a154dbebed0d549a95de943861caa5564338bd9e107fc9b",
+    "docs/reviews/dec28-3.2-ab-diagnostics-external-review.md": "95d3f42cd6cf50bb38242a6fc8a15e9303e47e6dcedaa0a6937fc129c520b3fd",
+    "docs/reviews/dec28-3.2-three-method-analysis-external-review.md": "032d53861ec61c2e00ceba1d1390b4e647a65fabc1b07fce3d9b5c7626746019",
+    "docs/steps/dec28-1.2-fashion-mnist-baseline.md": "6be7f294df9cf52a33a06912c1ed532db035fbe5acc0a466cfd1d60a43a50f0f",
+    "docs/steps/dec28-1.4-digits-anchor-baselines.md": "622e47f67b4ccfafef0b4542a9ad3c2c5642f63d3584821fa68f821e6651b09d",
+    "results/research_dec28/01_benchmarks/digits_baseline/review_acceptance.json": "3b94003478d3c04b6828eeadcd0855e94ba2de9a6a57642b587129607828141a",
+    "results/research_dec28/01_benchmarks/fashion_mnist_baseline/benchmark_context.md": "70276fa402d757e97084076b951931085883af5a804004bd88f3b0367fcc4bf0",
+    "results/research_dec28/01_benchmarks/mnist_baseline/benchmark_context.md": "3517426d743dd2f3da2b8ec9802ade55b06513377a5e1d6ecefa6054ee30cf40",
+    "results/research_dec28/limitations.md": "73893af0d6d748d60803aa5dc45c6a4f5317b009f7c9680cf30771b30b116ee9",
+    "results/research_dec28/run_registry.csv": "63f124cf3500283ddabdeb6a55d99e6994f0f6e6f212baeae2d0272425783854",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-baseline01/config.json": "ed9977166ca56a1fc8a5c8ce57e4144ac0b43486374b227e1617390fdbc7b2f0",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-baseline01/dataset.json": "e1310916ab69fb9671cbe636141d7314bd9b74389bf9cb5f9e2f4bde0ec69322",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-baseline01/history.json": "e4fc82710445f20d4ec7efc487999bf2bd53bf5738c9b1a159edca3f32016e13",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-baseline01/manifest.json": "a9951af3e8e29a27728196640194dc20b80167759d56d14f19f2cb5bfa0b81c8",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-baseline01/metrics.json": "d617f0f4bb3c2ee00647d0473e9775bdceb1d65c05c0f2da4798b2191d235c00",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-baseline01/status.json": "d1df1a6d43acde4c8eb6d2294bbd14cbdb77db81468fc89552a226ab595c0ad8",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s1-baseline01/config.json": "fedbfdfcd4e57b8259325f6f7c96bac45d7b0b77ca49789c86c133e21c70e3c2",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s1-baseline01/dataset.json": "e1310916ab69fb9671cbe636141d7314bd9b74389bf9cb5f9e2f4bde0ec69322",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s1-baseline01/history.json": "53d0491ca74bfe002722665b18d174bd57dab6f335bb4a447d1dd7d04b00c7b0",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s1-baseline01/manifest.json": "2daa420fcc7da1e191008f0024e13ef8188004e8a371a9888336f0547ca0a34f",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s1-baseline01/metrics.json": "082f88b1ddbdbc7803bd146eb16fd9c450f0ab882d02dc2432b7fec0a15a6fd6",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s1-baseline01/status.json": "29e1d58660f9790e6ab1dc4005e10985435a310b994b7fc0b02d5730ebc24957",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s2-baseline01/config.json": "ca15f89d87ffd41611461dfc7ce866b9d9a60c8de4efbd760210ecfb9b00784e",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s2-baseline01/dataset.json": "e1310916ab69fb9671cbe636141d7314bd9b74389bf9cb5f9e2f4bde0ec69322",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s2-baseline01/history.json": "d099658ea197ffa30bdc08ef979cded766e2df705c19f48ccb31ca53216320aa",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s2-baseline01/manifest.json": "d117fb640ea01fb640e55d2f7807038b2cdd39fcc397737682bd6af455508a36",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s2-baseline01/metrics.json": "e732d6f89aaa93a63570da85c9dbac38fd4a37f513da60edd99c8c0d42d430a3",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s2-baseline01/status.json": "5771062058a2da321e2774f347b64e047b47384512bc081a936055e80a055591",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s3-baseline01/config.json": "0b5de8dd0f5ec1e0ab79cbc7617670004b47ccff9929c60b2b84fa2e5c3852f3",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s3-baseline01/dataset.json": "e1310916ab69fb9671cbe636141d7314bd9b74389bf9cb5f9e2f4bde0ec69322",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s3-baseline01/history.json": "60c4c54044bc7fb6f5e584adc6458572c2d9068ec952a82839dba9567583d677",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s3-baseline01/manifest.json": "21173c925c058d63a4d35aa65f29f7aa108d12d77eb28437dffaf16c5adf0eea",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s3-baseline01/metrics.json": "69fa1870b755fbf68159ac1bbfae980f70ed2224ab3652c4510860654e814def",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s3-baseline01/status.json": "9e26526932f159ef36272664dc0003297cec5ef8ab1057b4da3f6cfc5c3a8938",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s4-baseline01/config.json": "1caceace24c8011a2e7b0d1df6f158af01f0513e928e9f45fe9e0a454d17fedf",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s4-baseline01/dataset.json": "e1310916ab69fb9671cbe636141d7314bd9b74389bf9cb5f9e2f4bde0ec69322",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s4-baseline01/history.json": "e9a7cfe686ee620edc6bb2a0fdff29a7a55a98b475186463a479086ca3820a5b",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s4-baseline01/manifest.json": "6ce2a1db524dc8610b8f32cff3b4d4744aedd93e53d7e09d758c571224f391d5",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s4-baseline01/metrics.json": "d4672ca5e18a3de4754c9ba43193d9b768c8175d0644cda859e0cde2a0ecf280",
+    "runs/research_dec28/01_benchmarks/digits_baseline/digits-s4-baseline01/status.json": "811f8639c8b91a5d225ff582abd87b671da2d548fdc953d90c2943b123c81213",
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01/config.json": "895cd96509ca2693999d79f47510b4175d768da2834a5354397b19cf637a5cef",
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01/dataset.json": "9b72e562855e5ea4dba60df71a56bb61dac540f08c1c313768d18331cb3df9ec",
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01/history.json": "2be60622b2b76391031b1237b895d07462e78cb1afe50274bcdb014de2c2d9bd",
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01/manifest.json": "f7d9e3282814fed56e72d7b96fe838367f71b83f984ba6e41ebd65084d9ae3d2",
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01/metrics.json": "a21cc0c2bf79f233584060df4b4d427443539f35515c4d711d65e8579a5931d4",
+    "runs/research_dec28/01_benchmarks/fashion_mnist_baseline/fashion-s0-baseline01/status.json": "19901d43330a36c30b59915a7832d9a2f1d0a4bb2ad0bad94375da64eeedc6d8",
+    "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01/config.json": "3b526b42f0abed256444e2b70053b5bc2731261b0739a28dd18b4896b4592db4",
+    "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01/dataset.json": "b547891ce7ceaf970ab3115d15d80578b8a204bc5dbce531d206ad5a1b702a12",
+    "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01/history.json": "5235d17a303bfa7e57944dd2b9c9803f4eeec86125d55b267c334bc5c262490f",
+    "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01/manifest.json": "f9cea33e0f0c259cf5d6c83e0830f3e2e72b357eb399ecf67a94a17a1b9756a5",
+    "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01/metrics.json": "ade810da9a843a4311fb642f0e41e2f8c0ce9a04acd7cfa0cbc0aa51e36f743b",
+    "runs/research_dec28/01_benchmarks/mnist_baseline/mnist-s0-baseline01/status.json": "d9cd21fbe8584286e6d150d68de1f62ee3d90d0e9195d33fa60439f57301ac8b",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s1-ctrl-l0/config.json": "a4dc850c3998220f548c04c36b0a2b8ed1bac8d148bf6aa07f7de15d855df7c9",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s1-ctrl-l0/dataset.json": "6eed5beb72c1613390aab9494661905ce04921b6e967bec73ca76636eec1f011",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s1-ctrl-l0/history.json": "1ebec44dd97623575a0aab88dbc3295e6c3847e8f55de121784ed65dcbf6b0cf",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s1-ctrl-l0/manifest.json": "45c28c654137354b82fe35306ccfadaae77e6aa78b4fd71c31f9ea8fada3e00f",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s1-ctrl-l0/metrics.json": "de93c1fa05949fff4640163469e01bda46b0576e1c24069bad1c673ea4a8ac66",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s1-ctrl-l0/status.json": "e8f270a8928172aba454cbe2fe3a07b7574719189cce8a7b51b03599cf455961",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s2-ctrl-l0/config.json": "7a29c32474cee69c8166a350ab40851cf15594d80acef2a09669e2b871b94f8f",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s2-ctrl-l0/dataset.json": "6eed5beb72c1613390aab9494661905ce04921b6e967bec73ca76636eec1f011",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s2-ctrl-l0/history.json": "b8f3698f637ec9ac4fdb1b778f9aae2cd39d170b4835b6e79ea867c6423a60fd",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s2-ctrl-l0/manifest.json": "75c6c94ac925932a7f42051b3e9868bc1db98874ac6ce16d4e2b9e95c07d0d01",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s2-ctrl-l0/metrics.json": "e30e0586f0fad6e85e19a96a021b10dddf01078e825c4bf43782474710554113",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s2-ctrl-l0/status.json": "c3c9f06b802d742875c6ab691f101ac59d8486ca447c0ee6caf9dc3a63729fbe",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s3-ctrl-l0/config.json": "bf86ce587fda3e361461b579a420f2db074212eb655daae4736c273027103e00",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s3-ctrl-l0/dataset.json": "6eed5beb72c1613390aab9494661905ce04921b6e967bec73ca76636eec1f011",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s3-ctrl-l0/history.json": "995af0e86656216c765b574b2a9cc082f99dc10d1157a5dc59ee577d78a42437",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s3-ctrl-l0/manifest.json": "58c57e3fa3e44a4c6223d006ad6a697cde477ffcba8df9b1f7c4fdbc12393c68",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s3-ctrl-l0/metrics.json": "22a54eb073a682995493bf7cb26f092b9aebf53e4bd4a43cf659905ec22b5f51",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s3-ctrl-l0/status.json": "38e04bd1b74b1b62c5d731d96270d09220dd9b0c8e144696588f3a782abe8a6b",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s4-ctrl-l0/config.json": "4cac7d3cc689e93efe48794e18b50c51159b11740ed7862a5186df515a22815a",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s4-ctrl-l0/dataset.json": "6eed5beb72c1613390aab9494661905ce04921b6e967bec73ca76636eec1f011",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s4-ctrl-l0/history.json": "604be29819204e9c7efa79e204b29043c60a2a0c8bb4742f4e0552bd709d95b4",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s4-ctrl-l0/manifest.json": "7c61d3de6221bbe80aaf2b03ee060fafb2b423c4c04fd91b321c550595f1191a",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s4-ctrl-l0/metrics.json": "51fab93eebe872a0947a553f6c25b110a4eca8da78a2ae9ecaca05bd21d1cac9",
+    "runs/research_dec28/02_penalty_sweeps/fashion-s4-ctrl-l0/status.json": "25e2d799965d84c598be65651f6120009f329a668611a16929dfb673aadc6dc2",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s1-ctrl-l0/config.json": "be90252ad8bbc75555435c497bb5c3ada2f305269b7025398f9501061f55b4ca",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s1-ctrl-l0/dataset.json": "91257dbdcbc65f033e06a46f88c8d0bd9865eb97cd2e6cf9bf3dc15dca2d1e34",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s1-ctrl-l0/history.json": "115d1c270518d554c9d64c3967eeda78d02553566f96561af19c76bb05230476",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s1-ctrl-l0/manifest.json": "9b9c1da985a2af4024cd4dd600b29c2fc717b96c703d4d2f4a3b51ae6fa61e5c",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s1-ctrl-l0/metrics.json": "8074349eb1158c31ca310a8e9ed50c21d40f4486e13b5ecfa782441cf3c59226",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s1-ctrl-l0/status.json": "fb09a152860d7e52f98a5dd4c27e0e4ed735a836bb1f0aa10feda9ee52aec8c9",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s2-ctrl-l0/config.json": "662e0f9b2f8a1c6494f8d3dbaee0633b330e6699c731ebaacdc01d83075283f1",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s2-ctrl-l0/dataset.json": "91257dbdcbc65f033e06a46f88c8d0bd9865eb97cd2e6cf9bf3dc15dca2d1e34",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s2-ctrl-l0/history.json": "bd4e7e578e2c70303db240bb63ef613966821e3c997d27c9dd26838ac0b129c3",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s2-ctrl-l0/manifest.json": "b44af8d55d2c94d00999c1e72110b92055bc65ae2b14c356c6fbdde3b2ddf5d9",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s2-ctrl-l0/metrics.json": "968e8126adaf1a799178aaa23e500c92abff4697fe58d3528fbe3c7bda03ef0e",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s2-ctrl-l0/status.json": "b7d209ae119918eaaf39d642c570b08de1d7c82554b21e54a143b883e3e9b25d",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s3-ctrl-l0/config.json": "52bd396eaa6e7737bde649d6693eb519c3ede3fbc6bc6c31753b7619fd4d329d",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s3-ctrl-l0/dataset.json": "91257dbdcbc65f033e06a46f88c8d0bd9865eb97cd2e6cf9bf3dc15dca2d1e34",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s3-ctrl-l0/history.json": "e945819473b53d30750829cae625685c4c9f5f9eb7541bf1b0b4aca829f4272b",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s3-ctrl-l0/manifest.json": "67e5553949767cde580e66823dce52d943a40c0afe580258a93ec20d1a287088",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s3-ctrl-l0/metrics.json": "c6da48b13555aefb763acc4295082217875d0a07e35dbe251bcc3db7f68104c5",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s3-ctrl-l0/status.json": "4f4291822dbd728d77849b8e700dcd165e2f888ab36340d23cb0818be0b39c06",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s4-ctrl-l0/config.json": "d34913a96d5539e12374372c8a85bdb8987a3f77c428288a0f129ab23f921181",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s4-ctrl-l0/dataset.json": "91257dbdcbc65f033e06a46f88c8d0bd9865eb97cd2e6cf9bf3dc15dca2d1e34",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s4-ctrl-l0/history.json": "3b93c997559ae0837148a17b7913d0129d8d697d10421535460ee68832dba2f2",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s4-ctrl-l0/manifest.json": "0ebf417c2f0a86b4f533797fe52f61f2e77356c2fb4fb687366902aac21fd8f8",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s4-ctrl-l0/metrics.json": "0143622c4a368d0e84462903df57eda91d9ff1e34845899085ba6d887ada79fe",
+    "runs/research_dec28/02_penalty_sweeps/mnist-s4-ctrl-l0/status.json": "f26f9b625035f7fca430a2fc5b3ea2ba99dac08a19fb1a7afc91909c912b36f1"
+  }
+}
