@@ -1,0 +1,50 @@
+{
+  "schema": "dec28_step51_review_acceptance_v1",
+  "step": "Dec28 5.1",
+  "status": "accepted",
+  "scope": "Fixed 270-vector validation workload, frozen Digits seed1 control/C RTL simulation",
+  "base_head": "8d783b5d399dc356a3d997c3d028f7aa8326b4bb",
+  "review_report": "docs/reviews/dec28-5.1-digits-seed1-rtl-external-review.md",
+  "review_report_sha256": "4f1770f03cadb766f31e21e4b06ffded8356353a030c62527e0303f1c45e5f3b",
+  "original_snapshot": {
+    "path": "runs/research_dec28/audit/step51_review_snapshot.json",
+    "sha256": "3c32f2f9a3e9f39781419d7e4a02d37d486ce98c5d5d940b8f5516330c511eac",
+    "files": 45
+  },
+  "correction_snapshot": {
+    "path": "runs/research_dec28/audit/step51_correction_review_snapshot.json",
+    "sha256": "8f9eb67092c35ef29e72ab406a563c250c2b7897d989cf2344e30c6c59e26ede",
+    "files": 5,
+    "all_hashes_match": true,
+    "blocking_findings_remaining": 0
+  },
+  "review_results": {
+    "models": 2,
+    "vectors_per_model": 270,
+    "simulators": ["Icarus 13.0", "Verilator 5.49 reviewer run"],
+    "simulator_result": "Both models passed all 270 score/class rows in both simulators",
+    "independent_scalar_oracle_mismatches": 0,
+    "gate_expressions_checked_per_model": 4000,
+    "gate_expression_mismatches": 0,
+    "deliberately_broken_scratch_copies_rejected": 4,
+    "full_test_suite": {
+      "passed": 542,
+      "seconds": 19.64
+    }
+  },
+  "corrections": {
+    "project_context_restored_from_head": true,
+    "project_context_added_lines": 13,
+    "project_context_deleted_lines": 0,
+    "step51_note_occurrences": 1,
+    "evidence_export_path_matches_simulator_logs": true,
+    "developer_verilator_executable_path": "not captured; disclosed"
+  },
+  "limitations": [
+    "Bit-exactness is accepted for the fixed 270-vector workload only, not all possible inputs",
+    "Simulation uses 8 clocks per UART bit; hardware uses 104",
+    "No synthesis, mapped activity, place-and-route, timing, board programming, power, or energy measurement",
+    "No significance or novelty claim"
+  ],
+  "next_step": "Dec28 5.2: matched synthesis, mapped activity, and resource counts"
+}

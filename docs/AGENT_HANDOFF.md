@@ -106,6 +106,51 @@ sub-agents. After review, record findings/dispositions and commit on main;
 never push unless asked. No official-test inference replay or --prepare/
 --acquire/--run reset under the completed4.2 claim.
 
+## Dec28 Step5.1 — accepted; next numbered step is5.2
+
+Fixed hardware pair is unchanged: `digits-s1-C-l0.3` vs
+`digits-s1-baseline01`, seed1, iCE40UP5K-SG48 at12MHz, head pipeline only,
+all270 ordered validation vectors. Both frozen source model/config/checkpoint
+and input/label hashes pass. `scripts/export_frozen_digits_pair.py` regenerates
+the export to a new `runs/` path and refuses overwrite. Both control and C pass
+270/270 scores/classes under Icarus13.0 and Verilator (developer logs5.38;
+reviewer used5.49); independently
+regenerated NumPy score/class vectors match the expected RTL files. Control
+has1 tied row and C5; lowest class wins. No held-out/reserved image was opened.
+
+Evidence summary: `results/research_dec28/05_hardware/step51_export_evidence.json`.
+Walkthrough: `steps/dec28-5.1-digits-seed1-rtl.md`. Independent full suite542 /19.64 s.
+Simulator logs point to `step51_digits_seed1`; evidence paths/hash inventory now
+match that export. Reviewer confirms relevant RTL/vector files equal repro02.
+The developer Verilator executable path was not captured. Raw outputs/logs are
+under `runs/research_dec28/05_hardware/` and `runs/research_dec28/audit/step51_*`.
+Tool availability checked: Icarus,
+Verilator, Yosys, nextpnr-ice40 and icepack present; Radiant absent. The
+independent reviewer accepted every RTL score/class and hash after correction
+recheck. Acceptance record:
+`results/research_dec28/05_hardware/step51_review_acceptance.json`. No mapped
+activity, timing, board, power or energy measurement has been made here.
+
+Review report:
+`docs/reviews/dec28-5.1-digits-seed1-rtl-external-review.md`.
+The independent reviewer checked sources/config/checkpoints/270-input order,
+RTL+expected vectors for both models, simulator PASS logs and score/class ties.
+Do not retrain or open held-out/reserved data; acceptance does not include
+mapping, routing, timing, board tests or physical power/energy.
+
+Read-only reproduction:
+
+```bash
+.venv/bin/python -m pytest tests -q
+.venv/bin/python scripts/export_frozen_digits_pair.py \
+  --out runs/research_dec28/05_hardware/step51_digits_seed1_external01
+SIM=iverilog bash sim/run_sim.sh runs/research_dec28/05_hardware/step51_digits_seed1_external01/digits-s1-baseline01/rtl_head
+SIM=iverilog bash sim/run_sim.sh runs/research_dec28/05_hardware/step51_digits_seed1_external01/digits-s1-C-l0.3/rtl_head
+```
+
+Use an unused export path. These are validation-only vectors. The historical
+selection freeze and4.2 test acceptance stay unchanged.
+
 ## Bounded direction and remaining work
 
 Accepted4.2 evidence concerns software held-out accuracy and saved ordered

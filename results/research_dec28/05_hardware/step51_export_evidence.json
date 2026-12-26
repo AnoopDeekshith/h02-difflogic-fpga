@@ -1,0 +1,188 @@
+{
+  "schema": "dec28_step51_rtl_export_evidence_v1",
+  "status": "READY FOR INDEPENDENT VERIFICATION",
+  "selection_sha256": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242",
+  "hardware_pair": {
+    "candidate_run_id": "digits-s1-C-l0.3",
+    "control_run_id": "digits-s1-baseline01",
+    "seed": 1,
+    "method": "gradual_batch_mean",
+    "accepted_by_validation_rule": true,
+    "target": "iCE40UP5K-SG48",
+    "clock_hz": 12000000,
+    "head_pipeline": true,
+    "layer_pipeline": false,
+    "placement_seeds": [
+      1,
+      2,
+      3
+    ],
+    "workload": "All270 ordered validation inputs; no reserved images",
+    "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+    "input_sha256": "5f48bc1d38f0a8d325e1ef5e7b1ea5c1ef3ce5727006d510092b7f6b10c15131",
+    "fallback": "No automatic best-seed fallback; preserve failures and require a documented separately reviewed change",
+    "scope": "Matched export/implementation plan only; no new RTL or energy evidence"
+  },
+  "target": "iCE40UP5K-SG48",
+  "clock_hz": 12000000,
+  "head_pipeline": true,
+  "layer_pipeline": false,
+  "workload": "all270 ordered validation images; reserved450 not read",
+  "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+  "models": {
+    "digits-s1-baseline01": {
+      "source_directory": "runs/research_dec28/01_benchmarks/digits_baseline/digits-s1-baseline01",
+      "config_id": "configs/research_dec28/digits_v1/digits-s1-baseline01.json",
+      "checkpoint_sha256": "fe8b731478fc65e373624f02d6b8b7b3deab613a4e0cc190cc40f12762141cdb",
+      "model_sha256": "f4cf5d74c9cb2505418093d7e6d6b74b4ed05367295d94e259f155af9a4fe105",
+      "config_sha256": "fedbfdfcd4e57b8259325f6f7c96bac45d7b0b77ca49789c86c133e21c70e3c2",
+      "input_sha256": "5f48bc1d38f0a8d325e1ef5e7b1ea5c1ef3ce5727006d510092b7f6b10c15131",
+      "label_sha256": "80dfd1ac88fa62b71bc3b31f0040dc6d8dd3578e26f44031cb993ad63a41bcf8",
+      "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+      "width": 1000,
+      "depth": 4,
+      "num_validation": 270,
+      "correct": 248,
+      "hard_tied_rows": 1,
+      "rtl_params": {
+        "IN": 192,
+        "K": 10,
+        "SW": 7,
+        "CW": 4,
+        "LAT": 3,
+        "W": 1000,
+        "D": 4,
+        "G": 100,
+        "head_pipeline": true,
+        "clock_hz": 12000000,
+        "baud_requested": 115200,
+        "hardware_clks_per_bit": 104,
+        "sim_clks_per_bit": 8,
+        "input_bytes": 24,
+        "reply_bytes": 13
+      },
+      "export_files_sha256": {
+        "board_top.sv": "7c357ad045a0eff5805a226c19311dfc50882576cee099dc563041e2f365935a",
+        "build.log": "0c75f33251f9b5d38ccd2ba0e5f84ac3b9ed3e3602f3ce29e3a051211d7326a6",
+        "dlgn_top.sv": "8b094c34eb907d8e861a4f76087dcbf6b09d3857cd063aba77f8d2054fed891d",
+        "dlgn_uart.sv": "365bc7c3ed87321d8030eafe147118da5441a437f719b899e7db4753155e53b4",
+        "exp_class.hex": "fec92a327255ce93338ef78345232b03021fad188659a5a1cea05895454878d4",
+        "exp_scores.hex": "b57db8470426c76b03d09aaf75168efa5f897a79ec19b6fe5affaeca50d73629",
+        "expected_classes.npy": "700c56e262175d1b99b32fd5efc20734337841cecc974eadbbaaadc67cabb33d",
+        "expected_scores.npy": "6a70c69aa3fda18dc65d4c38bfd4a55bb87a1f655d4f8ad2fb694fdf956a60f8",
+        "icebreaker_uart.pcf": "4a2a32e2a0c6ea08db293027b4742f73a70b0e7fbcc31b5ec2ba19986f066e2a",
+        "inputs.npy": "5f48bc1d38f0a8d325e1ef5e7b1ea5c1ef3ce5727006d510092b7f6b10c15131",
+        "labels.npy": "80dfd1ac88fa62b71bc3b31f0040dc6d8dd3578e26f44031cb993ad63a41bcf8",
+        "params.json": "a0da844c15ce9e6d70dedb1a89d0458c5bb34301988f002c10ec4950bed539fd",
+        "sim.log": "6f926ec9ede1b96cd5d4dbfa67fd4f5294a84524374296a33e9c44722abd1913",
+        "simv": "217d9260cfd52c2b9fd0283ac416bf7e400c5511a11033ec02857b6fc9a54662",
+        "tb_dlgn.sv": "c83c5bd9876e4a4cf6550f80f03cb9c9ce2e48677b2ce7d0c66c482f4d04b2cc",
+        "uart.sv": "dec4cff65fe3871f5cf1c068e2148745ed6145c71913f319ae253cee52f53a1d",
+        "uart_params.svh": "ffcbdf3d3be624a74b0f79e8b8347d4341a7e6e5ec9f14228f2a6b9d3876243f",
+        "x.hex": "619fff9f3c09fe5a459e032ed1934af20d773bc46a0257aaeba06d5588bb84fa"
+      },
+      "export_path": "runs/research_dec28/05_hardware/step51_digits_seed1/digits-s1-baseline01/rtl_head",
+      "simulator_logs": {
+        "iverilog": {
+          "path": "runs/research_dec28/audit/step51_digits-s1-baseline01_sim_iverilog.log",
+          "sha256": "d25a1b8577411708d00eb020a4c14b4734f3c27fd0493954809152407c0992a5"
+        },
+        "verilator": {
+          "path": "runs/research_dec28/audit/step51_digits-s1-baseline01_sim_verilator.log",
+          "sha256": "2cddbee4910c41e9a296623825f54800d7ec68262e6b2854707727327b7ad96c"
+        }
+      },
+      "simulation_path_disposition": "Simulator logs were captured from this step51_digits_seed1 export. Reviewer confirmed simulation source/vector files are byte-identical to repro02; compiled simv binaries differ."
+    },
+    "digits-s1-C-l0.3": {
+      "source_directory": "runs/research_dec28/03_confirmatory/digits_v1/digits-s1-C-l0.3",
+      "config_id": "configs/research_dec28/digits_v1/confirmation/digits-s1-C-l0.3.json",
+      "checkpoint_sha256": "0566a51fe548fbdc74d4b9543e265ed79516bac76e645b3fe7645700fd607535",
+      "model_sha256": "8362c057619b88142800c7215e290b90379bf0b3fe8866aa0a181d3e9153e604",
+      "config_sha256": "6446d99d11204e92088f2f600818cee0f60ab3fa74b5657026dac72923882722",
+      "input_sha256": "5f48bc1d38f0a8d325e1ef5e7b1ea5c1ef3ce5727006d510092b7f6b10c15131",
+      "label_sha256": "80dfd1ac88fa62b71bc3b31f0040dc6d8dd3578e26f44031cb993ad63a41bcf8",
+      "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+      "width": 1000,
+      "depth": 4,
+      "num_validation": 270,
+      "correct": 247,
+      "hard_tied_rows": 5,
+      "rtl_params": {
+        "IN": 192,
+        "K": 10,
+        "SW": 7,
+        "CW": 4,
+        "LAT": 3,
+        "W": 1000,
+        "D": 4,
+        "G": 100,
+        "head_pipeline": true,
+        "clock_hz": 12000000,
+        "baud_requested": 115200,
+        "hardware_clks_per_bit": 104,
+        "sim_clks_per_bit": 8,
+        "input_bytes": 24,
+        "reply_bytes": 13
+      },
+      "export_files_sha256": {
+        "board_top.sv": "7c357ad045a0eff5805a226c19311dfc50882576cee099dc563041e2f365935a",
+        "build.log": "859b812b536129b4e99cfa43d08537d3804a5b9f1863168b9a4a9b702481652a",
+        "dlgn_top.sv": "4f8a483580419ab4306a50c288ca1362bbe7d244c762144915ff389e0611bc6f",
+        "dlgn_uart.sv": "365bc7c3ed87321d8030eafe147118da5441a437f719b899e7db4753155e53b4",
+        "exp_class.hex": "5ee8b7e6f4758961ec54559ae49dee03abff1339e59dc4cab7c729dd713f7898",
+        "exp_scores.hex": "637a7697c27c5cd31a081640f86cc2c4f43ea7796deb123e527fea5a7b7cf6ff",
+        "expected_classes.npy": "d4476892c24e726064ac351abcabf4be5245057b68adb8722d5abbba057818d2",
+        "expected_scores.npy": "dfbd3498f0c6643774d034dea60994d7b7820045c19189102a84f4bc964a6b98",
+        "icebreaker_uart.pcf": "4a2a32e2a0c6ea08db293027b4742f73a70b0e7fbcc31b5ec2ba19986f066e2a",
+        "inputs.npy": "5f48bc1d38f0a8d325e1ef5e7b1ea5c1ef3ce5727006d510092b7f6b10c15131",
+        "labels.npy": "80dfd1ac88fa62b71bc3b31f0040dc6d8dd3578e26f44031cb993ad63a41bcf8",
+        "params.json": "a0da844c15ce9e6d70dedb1a89d0458c5bb34301988f002c10ec4950bed539fd",
+        "sim.log": "a6c4f05dbeb1874839587812d42634e3ee4f590bf074ccfb610abc92597146c8",
+        "simv": "eb2009189517a6819e9e3da496836e0a06fd174006cbd3872fcd6927be633dc9",
+        "tb_dlgn.sv": "c83c5bd9876e4a4cf6550f80f03cb9c9ce2e48677b2ce7d0c66c482f4d04b2cc",
+        "uart.sv": "dec4cff65fe3871f5cf1c068e2148745ed6145c71913f319ae253cee52f53a1d",
+        "uart_params.svh": "ffcbdf3d3be624a74b0f79e8b8347d4341a7e6e5ec9f14228f2a6b9d3876243f",
+        "x.hex": "619fff9f3c09fe5a459e032ed1934af20d773bc46a0257aaeba06d5588bb84fa"
+      },
+      "export_path": "runs/research_dec28/05_hardware/step51_digits_seed1/digits-s1-C-l0.3/rtl_head",
+      "simulator_logs": {
+        "iverilog": {
+          "path": "runs/research_dec28/audit/step51_digits-s1-C-l0.3_sim_iverilog.log",
+          "sha256": "9709d9ca5e6e909a1d7764d040905b800265c323ec644a16abecc0fc2e9c24c2"
+        },
+        "verilator": {
+          "path": "runs/research_dec28/audit/step51_digits-s1-C-l0.3_sim_verilator.log",
+          "sha256": "73cb1ba1a8c6de6c8f31ec2264178df79f5f140e934531c0ad79321d9ede99e4"
+        }
+      },
+      "simulation_path_disposition": "Simulator logs were captured from this step51_digits_seed1 export. Reviewer confirmed simulation source/vector files are byte-identical to repro02; compiled simv binaries differ."
+    }
+  },
+  "tool_availability": {
+    "iverilog": "/opt/homebrew/bin/iverilog",
+    "vvp": "/opt/homebrew/bin/vvp",
+    "verilator": {
+      "executable": "verilator-cli",
+      "path": "not captured for original developer invocation",
+      "reported_version": "5.38 from simulation output",
+      "note": "Reviewer later reported 5.49 from two PATH installations; exact reviewer executable path is not asserted here."
+    },
+    "yosys": "/opt/homebrew/bin/yosys",
+    "nextpnr-ice40": "/opt/homebrew/bin/nextpnr-ice40",
+    "icepack": "/opt/homebrew/bin/icepack",
+    "radiantc": null
+  },
+  "limitations": [
+    "No board was programmed",
+    "No mapped activity, place-and-route, timing, power or energy measurement in Step5.1",
+    "Simulation checks prove bit-exact RTL behavior for the fixed workload; physical benefit is unmeasured"
+  ],
+  "test_suite": {
+    "passed": 542,
+    "seconds": 18.8,
+    "log": "runs/research_dec28/audit/step51_full_suite.log",
+    "sha256": "5318201fae620c9f0a1fd8e1679aaccfb4e92eb7cde6f73ab2b87d31d0fd3c0d"
+  },
+  "reviewer_provenance_disposition": "Developer logs refer to step51_digits_seed1. The reviewer confirmed relevant simulation source/vector files are byte-identical to repro02. Exact original Verilator executable path was not recorded."
+}

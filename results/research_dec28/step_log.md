@@ -869,3 +869,28 @@ strict checks pass for all other files, and a command-local CR-at-EOL check
 passes for the CSV only. Default csv.DictWriter dialect explains the flags.
 Pinned CSV/hash preserved; no global Git option, source or data changed. Debug:
 `runs/research_dec28/audit/official_test_closure_csv_debug.json`.
+
+## Dec28 Step5.1 — fixed Digits pair RTL export independently accepted
+
+- Frozen selection a80bf515…6242 fixes seed1 control `digits-s1-baseline01`
+  and candidate `digits-s1-C-l0.3`, UP5K-SG48 /12MHz /head-only pipeline,
+  all270 ordered validation inputs. Config/checkpoint/model/input/label hashes
+  match; no training or reserved450 read.
+- Export script checks frozen hashes and NumPy baseline vectors, exports into a
+  new path and refuses overwrite. Expected RTL vectors exactly match NumPy for
+  all270×10 scores/classes in each model. Icarus13.0 and Verilator5.38 each
+  report270/270 for both; control has1 tied row, C5, lowest index wins.
+- Full suite542 passed in20.57 s. Tool versions/availability recorded. Radiant
+  is absent; Yosys/nextpnr/icepack available later. No synthesis, routing,
+  timing, board or energy result in5.1.
+- Independent reviewer accepted the RTL export and correction recheck with no
+  blocking findings. Report:
+  `docs/reviews/dec28-5.1-digits-seed1-rtl-external-review.md`. The review
+  independently rebuilt a scalar oracle (zero mismatches), checked all4,000
+  gate expressions per model, ran both models under Icarus and Verilator
+  (270/270 each), tested four broken scratch copies, and passed the full suite
+  (542 tests in19.64 s). Reviewer correction snapshot has five matching hashes;
+  original 45-file snapshot changed only in four intended docs/evidence files.
+- **COMPLETE / independently verified for fixed270-vector simulation workload.**
+  Not a proof over all inputs. No synthesis, routing, timing, board, power or
+  energy result. Next: Step5.2 mapped synthesis/activity/resources.

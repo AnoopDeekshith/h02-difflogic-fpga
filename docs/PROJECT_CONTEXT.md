@@ -10,6 +10,19 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec26 — Step5.1 Digits seed1 RTL export COMPLETE / independently verified
+within the fixed validation-workload scope.** The fixed control and C exports each
+pass270/270 ordered validation score/class rows in Icarus13.0 and Verilator
+(5.38 developer,5.49 reviewer); separate scalar oracle reports zero row
+mismatches and all4,000 gate expressions per model match. Control correct248/270,
+C247/270; tied rows choose lowest class. Full suite542 passed (reviewer19.64 s).
+The reviewer accepted the correction: this context file was restored from the 1,127-line HEAD version and this note appears once. Evidence export path points
+to the simulated files; the developer Verilator executable path was not
+captured. No synthesis/routing/board/power/energy result. The fixed-workload
+limit is not a proof over all inputs or physical energy evidence.
+See [walkthrough](steps/dec28-5.1-digits-seed1-rtl.md), [review](reviews/dec28-5.1-digits-seed1-rtl-external-review.md)
+and [handoff](AGENT_HANDOFF.md).
+
 **Dec25 — Step4.2 official evaluation COMPLETE / independently VERIFIED
 within its saved-output and methodology scope; no blockers.**
 [Fresh external review](reviews/dec28-4.2-official-test-external-review.md)
