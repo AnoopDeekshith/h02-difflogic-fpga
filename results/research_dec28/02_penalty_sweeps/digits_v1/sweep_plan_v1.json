@@ -1,0 +1,159 @@
+{
+  "protocol_id": "dec28-digits-penalty-v1",
+  "scope": "Dec28 Step2.5 Digits discovery only",
+  "frozen_at": "2026-12-26T02:08:24.369157+00:00",
+  "grid": [
+    0.01,
+    0.03,
+    0.1,
+    0.3
+  ],
+  "methods": {
+    "A": "batch_mean",
+    "B": "direct",
+    "C": "gradual_batch_mean"
+  },
+  "seed": 0,
+  "epochs": 60,
+  "baseline_run_id": "digits-s0-baseline01",
+  "baseline_folder": "runs/research_dec28/01_benchmarks/digits_baseline/digits-s0-baseline01",
+  "output_root": "runs/research_dec28/02_penalty_sweeps/digits_v1",
+  "runs": [
+    {
+      "run_id": "digits-s0-A-l0.01",
+      "method": "batch_mean",
+      "coefficient": 0.01,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-A-l0.01.json",
+      "config_sha256": "0e2787da8d1df4460ef726921c187646d00114130e64954be685e5f587f1f304"
+    },
+    {
+      "run_id": "digits-s0-A-l0.03",
+      "method": "batch_mean",
+      "coefficient": 0.03,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-A-l0.03.json",
+      "config_sha256": "5e35c2ba11aff201d1bcc1587d89f23d464fd35ac802978285ea100253aab77b"
+    },
+    {
+      "run_id": "digits-s0-A-l0.1",
+      "method": "batch_mean",
+      "coefficient": 0.1,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-A-l0.1.json",
+      "config_sha256": "0d3e792d4849a955f5ec96e0386b97130e015841a0f2679c5bc34a04e59ed9a3"
+    },
+    {
+      "run_id": "digits-s0-A-l0.3",
+      "method": "batch_mean",
+      "coefficient": 0.3,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-A-l0.3.json",
+      "config_sha256": "c1a28cdf0e772581fae64dbcd41d20d91559470998530bdcec6fbf542d8c792d"
+    },
+    {
+      "run_id": "digits-s0-B-l0.01",
+      "method": "direct",
+      "coefficient": 0.01,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-B-l0.01.json",
+      "config_sha256": "3afc62f5c151685d2fcc43be4374abfabc46b6ca2a02375ac034ec67f800593b"
+    },
+    {
+      "run_id": "digits-s0-B-l0.03",
+      "method": "direct",
+      "coefficient": 0.03,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-B-l0.03.json",
+      "config_sha256": "913c85f72f9d12b596d5955689d703e059e374d64866245ed29e29ef620ad1fc"
+    },
+    {
+      "run_id": "digits-s0-B-l0.1",
+      "method": "direct",
+      "coefficient": 0.1,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-B-l0.1.json",
+      "config_sha256": "d097aed05e8b1066e8d646aedbfe02fb0287fe7134ef331864c6781aad5f8b53"
+    },
+    {
+      "run_id": "digits-s0-B-l0.3",
+      "method": "direct",
+      "coefficient": 0.3,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-B-l0.3.json",
+      "config_sha256": "162c9bd86e1da370e4bdc1bac6f95c6645c8195edaaad8c85f92aba23e3b8439"
+    },
+    {
+      "run_id": "digits-s0-C-l0.01",
+      "method": "gradual_batch_mean",
+      "coefficient": 0.01,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-C-l0.01.json",
+      "config_sha256": "9f35e2929cabedd120c6619d971a6704003a4e570b27dcd7d735326cf68f29c1"
+    },
+    {
+      "run_id": "digits-s0-C-l0.03",
+      "method": "gradual_batch_mean",
+      "coefficient": 0.03,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-C-l0.03.json",
+      "config_sha256": "23228b46d53372a7448e3d4179b836483f966c76991b23e01a78a5447c37dbf6"
+    },
+    {
+      "run_id": "digits-s0-C-l0.1",
+      "method": "gradual_batch_mean",
+      "coefficient": 0.1,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-C-l0.1.json",
+      "config_sha256": "8018e2765b2c5ef0b8e2c98377fcfab14306d6735c34ce814bea01af7e4dfc9e"
+    },
+    {
+      "run_id": "digits-s0-C-l0.3",
+      "method": "gradual_batch_mean",
+      "coefficient": 0.3,
+      "config": "configs/research_dec28/digits_v1/discovery/digits-s0-C-l0.3.json",
+      "config_sha256": "cbaa49ab9943a885df656e72404c550816e067163400ade1b79bad303c63dcc0"
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_penalty_training.py": "37e6d8ff2d15a778916132e206ba1c615752167768b0a3a25c391ca92f2db20e",
+    "dlgn/penalties.py": "5c4efef693364aee0a3771a5855161192390fcf141a8ed24f5524d5ea49953ba",
+    "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+    "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+    "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+    "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+    "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+    "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+    "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+    "scripts/run_digits_penalty_training.py": "b276fb85c52a3a64c515da86fe17211c7f78eff0d3733f010383d6b42b9a41af",
+    "scripts/train.py": "291341f75ee9ebf90f8ee778c551f0ac8754c653d00cb2f66bd39bf03dc40dae"
+  },
+  "preparation_source_sha256": "b495e2280796447bbe1b2870c649f08bbd56ac4d25263f399c643d1407f4568a",
+  "control_files_sha256": {
+    "metrics.json": "d617f0f4bb3c2ee00647d0473e9775bdceb1d65c05c0f2da4798b2191d235c00",
+    "registry_row.json": "f2601589d088174482782b28e628c6272dbbf9b99c32a44dff73620a043b79c1",
+    "model.json": "57700d8bd020084fc3e57011b6971d067836dfa71ce710ce7649f57c79971b3f",
+    "validation_scores.npy": "7a390e13dee246b3e2229cfff8cf90af854d34d245156d0d973fff97f5746dac",
+    "provenance.json": "c1d24aa4a4c7f38a7bd8a43aeb35603c9a4a50c60504861aa6c86cb748908b6f",
+    "split_indices.npz": "58827e73d920b2ba2e266d9d6c1ed559fa8a3d82148bd74c80800774c1c7a693",
+    "validation_classes.npy": "e28cbdff15c376d26d0ac55e77b3c24ede9c56303cdbfe255ca0601fca9810d8",
+    "config.json": "ed9977166ca56a1fc8a5c8ce57e4144ac0b43486374b227e1617390fdbc7b2f0",
+    "history.json": "e4fc82710445f20d4ec7efc487999bf2bd53bf5738c9b1a159edca3f32016e13",
+    "x_validation_bits.npy": "5f48bc1d38f0a8d325e1ef5e7b1ea5c1ef3ce5727006d510092b7f6b10c15131",
+    "y_validation.npy": "80dfd1ac88fa62b71bc3b31f0040dc6d8dd3578e26f44031cb993ad63a41bcf8",
+    "checkpoint.pt": "c954d914c25ca7c323d1bd42feabc41568cfbea9547a0c09e3c7f30256e016f0",
+    "manifest.json": "a9951af3e8e29a27728196640194dc20b80167759d56d14f19f2cb5bfa0b81c8",
+    "checkpoint_manifest.json": "7de9986cda248fd137e91ae9ec62b2cec835248e9bd51c2da09d67adbe424c83",
+    "status.json": "d1df1a6d43acde4c8eb6d2294bbd14cbdb77db81468fc89552a226ab595c0ad8",
+    "environment.json": "d1212908c80b0f6ddcf9200e525c7d097a663eb33ab001b50af8ef9b00222d94",
+    "dataset.json": "e1310916ab69fb9671cbe636141d7314bd9b74389bf9cb5f9e2f4bde0ec69322"
+  },
+  "baseline_acceptance_sha256": "3b94003478d3c04b6828eeadcd0855e94ba2de9a6a57642b587129607828141a",
+  "selection_rule": "Per method: lowest hard total toggles with <=1.0pp loss vs seed0 control; ties: higher correct count, then smaller coefficient. If none qualifies retain control. Discovery is not final hardware selection.",
+  "conditional_extension": "If coefficient0.01 fails the 1pp rule, run0.003 and0.001 for that method only before final discovery selection. No lambda1.0 stress test in this scope.",
+  "extension_grid": [
+    0.003,
+    0.001
+  ],
+  "descriptive_thresholds_pp": [
+    0.5,
+    0.0
+  ],
+  "confirmation_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "max_workers": 4,
+  "limits": "Validation only; reserved historically exposed; no reserved inference or official test access. All outcomes retained. Existing controls are reproducibility checks, not extra independent seeds. No RTL/power/energy/novelty result."
+}

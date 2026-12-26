@@ -503,3 +503,62 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
   hardware stages remain open. No penalty, energy or novelty result yet.
 - Closure full-suite check before next-step development: **466 passed in 19.93 s**;
   log `runs/research_dec28/audit/digits_baseline_closure_pytest.log`.
+
+## Step 2.5 — Digits A/B/C discovery (Dec 25)
+
+- **READY FOR INDEPENDENT VERIFICATION, discovery only**. Baselines accepted
+  and committed as `94d6bad`; closure suite 466 passed in 19.93 s before transition.
+  User asked to accelerate without omitting agreed steps or discussion points.
+- Question: select Digits coefficients on its own validation workload, before
+  independent seeds 1–4 confirmation and any final hardware choice.
+- Freeze: `02_penalty_sweeps/digits_v1/sweep_plan_v1.json`, before all launches:
+  methods A/B/C × coefficients 0.01/0.03/0.1/0.3, discovery seed 0, 60 epochs,
+  shared accepted zero-penalty control; source/config/control hashes frozen.
+  Same 192-bit encoder, 4×1,000 architecture, τ10, Adam 0.01, batch100,
+  CPU one thread, initialization/wiring, 1,077/270/450 split and all orders.
+- Code: `scripts/prepare_digits_discovery.py`, `scripts/check_digits_discovery.py`,
+  `scripts/run_digits_job.py`, `tests/test_digits_discovery.py`.
+  Eleven accepted training sources unchanged; new launch adapter changes only
+  invocation-log allocation and its hash is recorded before retry.
+- Actual runs: twelve fixed-budget models complete; 21.69–35.35 s each. Four
+  workers initially. Original batch has one pre-training C0.03 log collision,
+  remains failed; its no-metrics registry row/log retained. Same frozen config
+  retried for all 60 epochs via atomic unique logs, exit 0; no successful reruns.
+  [Debug record](../../docs/reviews/dec28-2.5-digits-launch-debug.md) gives exact
+  reproduction, diagnosis, correction and prevention tests.
+- All twelve points saved; four fail 1 pp (A0.1, B0.03/B0.1/B0.3), one negative
+  loss retained (C0.03). Integer budget allows at most two lost correct of 270.
+  Provisional choices: A0.3 correct 247, loss 0.741 pp, switching−17.173%;
+  B0.01 correct 249, loss 0 pp, switching−2.344%; C0.3 correct 249, loss 0 pp,
+  switching−3.764%. Control 249/270, 373910 transitions, 1076000 opportunities.
+- Frozen weaker-grid condition not triggered: smallest 0.01 passes all methods.
+  No optional λ1.0/width sweep; no step silently skipped or constraints relaxed.
+- Developer audit: all 3,240 candidate score rows/classes plus 270 control rows,
+  per-layer/total activity, checkpoints/Adam 660 steps, split/input/source hashes,
+  every order/schedule, raw/weighted/objective consistency and C first 12 epochs
+  exactly match control except time. Two checker outputs byte-identical.
+  Ten focused tests; final full suite **476 passed in 19.17 s**.
+- Registry: all 76 prior rows/cells unchanged, thirteen execution rows added:
+  twelve complete models plus one pre-training failure. Derived loss/reduction/
+  budget columns filled only in twelve new rows; original raw rows preserved.
+  `digits_discovery_registry_*` audits retain pre/post identities.
+- Evidence/limitations: [walkthrough](../../docs/steps/dec28-2.5-digits-discovery.md),
+  tracked plan/summary under `02_penalty_sweeps/digits_v1/`; raw runs/manifests
+  under `runs/research_dec28/02_penalty_sweeps/digits_v1/`.
+  One discovery seed, validation logical activity only; no causal accuracy,
+  held-out, new RTL/mapped/routed, power/energy or novelty claim.
+- Next gate: independent discovery review/corrections/acceptance/commit, then
+  frozen seeds 1–4 confirmation. Baseline quality table 1.5, literature 3.1,
+  final software selection/tests, all FPGA tool stages, provenance and final
+  audit remain open. Official tests locked; physical board optional.
+
+### Dec 25 — Step 2.5 Digits discovery acceptance
+
+- External report accepts the frozen snapshot with no blockers: 476 tests in
+  19.03 s; all 3,240 candidate score rows, gradients, checkpoints, orders,
+  schedules, selection and thirteen-row registry/failure provenance verified.
+- Developer closure snapshot matches all 527 listed hashes and scoped diff.
+- A historical identity and prior exposure explicitly recorded for Step2.6:
+  A reruns are reproducibility only; preserve frozen rule, never pool extra seeds.
+- Original source/config/numeric outputs preserved; separate acceptance record.
+- No confirmation, hardware, held-out, power/energy or novelty acceptance.

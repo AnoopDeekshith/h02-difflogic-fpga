@@ -23,7 +23,7 @@ Discovery seed 0 is separate. Method C uses warm-up/ramp/hold; numeric coefficie
 | Remaining coverage | Status |
 |---|---|
 | CIFAR-10 A/B/C | Deferred for compute/deadline; no result |
-| New Digits A/B/C hardware anchor | Five controls/pilot equivalence independently verified (Step 1.4); historical controls reproduced exactly, not extra seeds. Penalty candidates pending |
+| New Digits A/B/C hardware anchor | Controls independently verified; twelve-point Digits discovery READY for review, confirmation pending. Historical control duplicates are not extra seeds |
 | Held-out test | Locked until validation selection/hash freeze (Step 4) |
 | New mapped/routed/power/energy pair | Pending Step 5 |
 

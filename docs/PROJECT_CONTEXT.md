@@ -10,6 +10,20 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec 25 — Digits discovery independently VERIFIED, no blockers.**
+[External review](reviews/dec28-2.5-digits-discovery-external-review.md) accepts
+all twelve seed-0 models, frozen choices A0.3/B0.01/C0.3, penalty gradients,
+3,240 candidate score rows plus control, checkpoints/orders/schedules, retry
+provenance and thirteen registry rows. Independent suite: **476 passed in
+19.03 s**. Original numerical artifacts remain unchanged; acceptance is separate.
+All four A discovery models exactly reproduce historical step4.3/4.4; A0.3
+seeds1–4 were already exposed in step4.5 (only 1/4 passed). Their next-stage
+reruns are reproducibility checks, not blind confirmation or extra seeds.
+Keep the 1 pp rule and all failures. B/C have no historical counterparts.
+Step1.5 quality table, Step3.1 literature, confirmation, selection/held-out and
+new FPGA work remain open. Logical switching is not energy or novelty.
+See [walkthrough](steps/dec28-2.5-digits-discovery.md) and [handoff](AGENT_HANDOFF.md).
+
 **Dec 25 — Digits baseline/runner independently VERIFIED, no blockers.**
 [External review](reviews/dec28-1.4-digits-baselines-external-review.md):
 all 296 snapshot hashes/diff match, independent split/encoder and all five hard

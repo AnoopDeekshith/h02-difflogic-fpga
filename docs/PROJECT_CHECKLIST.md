@@ -18,7 +18,7 @@ its evidence and any corrections.
 | Dec28 1.4 | **COMPLETE / baseline scope independently verified** | [New Digits controls](steps/dec28-1.4-digits-anchor-baselines.md): [External review](reviews/dec28-1.4-digits-baselines-external-review.md) accepts pilot/legacy equivalence and five 60-epoch controls; 466 tests passed in 17.68 s. Historical controls reproduced exactly, not extra seeds. Digits penalty experiments are the Step 2 extension; hardware pair is Step 5.1. |
 | Dec28 1.5 | Pending | Consolidate baseline quality/protocol tables, including new Digits and published-reference differences. |
 | Dec28 2.1–2.4 | **COMPLETE / independently verified** | [Penalty walkthrough](steps/dec28-2.1-2.4-switching-penalties.md); A/B/C implemented, frozen plan, λ=0 equivalence supports reusing discovery controls (`d2c972e`). |
-| Dec28 2.5 | **COMPLETE for MNIST/Fashion; Digits pending** | [Sweep walkthrough](steps/dec28-2.5-2.6-penalty-sweep-and-confirmation.md); 24 seed-0 discovery runs, frozen-rule selection (`3d84426`). |
+| Dec28 2.5 | **COMPLETE / independently verified for MNIST/Fashion and Digits discovery** | [Sweep walkthrough](steps/dec28-2.5-2.6-penalty-sweep-and-confirmation.md); 24 MNIST/Fashion seed-0 runs and frozen selection (`3d84426`). [Digits discovery](steps/dec28-2.5-digits-discovery.md): twelve 60-epoch models and A0.3/B0.01/C0.3 choices independently accepted; external suite 476 passed, no blockers. A reproduces historical discovery; its confirmation is already exposed and will be labeled reproducibility. |
 | Dec28 2.6 | **COMPLETE / independently verified for MNIST/Fashion** | A/B confirmation verified (`63888d6`); eight C λ_max=0.3 runs now independently verified, including all sixteen C/control checkpoints. C: MNIST 10.179% reduction / 0.105 pp loss; Fashion 7.744% / −0.150 pp; each 4/4 within 1 pp. [C walkthrough](steps/dec28-2.6-method-c-confirmation.md), [accepted report](reviews/dec28-2.6-C-external-review.md). Independent suite 438 passed in 19.40 s. Validation logical switching only. |
 | Dec28 2.7 | **COMPLETE for MNIST/Fashion / independently verified** | [Three-method matrix](steps/dec28-3.2-three-method-analysis.md) accepted: six groups, 24 pairs, failures/negative losses retained. Final selection is Step 4.1 and is not performed here. Digits remains a separate anchor. |
 | Dec28 3.1 | Pending | Focused literature comparison remains open. |
@@ -36,8 +36,9 @@ its evidence and any corrections.
 Current position: MNIST/Fashion baseline/discovery/four-seed A/B/C confirmation
 are independently verified. Official test data remain locked. Software
 figures/interpretation are independently accepted (`2e7f711`); new Digits
-controls are independently accepted. Next is frozen Digits coefficient discovery
-and confirmation; no penalty candidate or hardware pair is selected yet.
+controls are independently accepted (`94d6bad`). The twelve-point Digits
+discovery grid is independently accepted; fixed per-method choices are
+A0.3/B0.01/C0.3. A confirmation is a historically exposed reproducibility check. Confirmation and final hardware-pair selection remain open.
 
 Execution order: matched Digits
 anchor and baseline gate → validation selection/hash freeze → held-out

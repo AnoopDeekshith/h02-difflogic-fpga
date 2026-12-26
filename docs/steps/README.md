@@ -23,6 +23,7 @@ A completed learning note does not imply hardware deployment or energy reduction
 | 1.2 | [Fashion-MNIST baseline](dec28-1.2-fashion-mnist-baseline.md) — verified fixed epoch-60 software baseline |
 | 1.3 | CIFAR-10 — deferred (compute/deadline); see `results/research_dec28/limitations.md` |
 | 1.4 | [New Digits baseline controls](dec28-1.4-digits-anchor-baselines.md) — five controls/pilot equivalence independently verified; historical controls reproduced exactly, no penalty/hardware result |
+| 2.5 Digits | [Digits A/B/C discovery](dec28-2.5-digits-discovery.md) — twelve models, choices and launch-retry debug independently accepted; A historical identity/exposure recorded |
 | 2.1–2.4 | [Switching penalties A/B/C](dec28-2.1-2.4-switching-penalties.md) — implemented and verified; λ=0 bit-identical to controls |
 | 2.5–2.6 | [Discovery/A-B confirmation](dec28-2.5-2.6-penalty-sweep-and-confirmation.md) and [C confirmation](dec28-2.6-method-c-confirmation.md) independently verified for MNIST/Fashion; C checkpoints also checked |
 | 3.2 | [A/B subset](dec28-3.2-ab-plots-and-diagnostics.md) verified (`f64bb67`); [full A/B/C software presentation](dec28-3.2-three-method-analysis.md) independently accepted, including C constants/rules; hardware-chain figure remains open |
