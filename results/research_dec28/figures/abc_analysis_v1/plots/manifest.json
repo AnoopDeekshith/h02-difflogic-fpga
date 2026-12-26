@@ -1,0 +1,20 @@
+{
+  "status": "ready_for_independent_verification",
+  "data_sha256": "7d1cb0f1ef8eca19bb85f93acb0fb087ffde10b28c0dd0d39771809ec6ceba48",
+  "renderer_sha256": "e8e04561b4b0e033a77595a30424e8b2e718a336a1d15a4e4eef92db8435bdec",
+  "matplotlib": "3.11.2",
+  "files_sha256": {
+    "confirmation_accuracy_switching.png": "c45de983bd79e0124e30e8f54f18fe33282843e2b105d280487648ed8f461f23",
+    "confirmation_accuracy_switching.svg": "0765e04245ee949c28d891a3477c3a3e6d0fcb0c3945259c3d58c44be357a376",
+    "confirmation_tradeoffs.png": "f7444415c4ce1edf74ba2a8228caca62e983fb01af4d690a4f05720c7d2de935",
+    "confirmation_tradeoffs.svg": "bb64601a92e292527aeafa14dc28e86b4138bb1cbc81ae655b0201fd1fee5564",
+    "constant_gates.png": "504d75ef5fc4d3c00862ed872d5408b9bc6bbf81bd89e98ac30686920495775b",
+    "constant_gates.svg": "eb4f327a2c8b99386afd6fa87db4e3e1ac9d91cbad21cee3ad3185a27353f007",
+    "gate_rules.png": "9834b1beeb22936f916bede0c486c733d6382d5cb99579a1d42bb856333af0d0",
+    "gate_rules.svg": "6442b087123218aacce56af81ccafd891b604467a99b74eb18385911977a166b",
+    "layer_activity.png": "d7a933318f5c159e4e6850a0b30b63803419f3c98acc42a13bfe2f8322f5b3ef",
+    "layer_activity.svg": "d920d50bd89d8d6eeb12eff4dbc80b196f620c2a793c5b9ce2803d0f36347d30",
+    "method_overview.png": "40ca3b194eaffecdb21b0b22f0f95ed4c4f8635d08ce5d0b6888d3f9ad9b659b",
+    "method_overview.svg": "74835d86fd5e8cd73801d435cf958a89f01dcb308f0ec24d4b5af056968ccd00"
+  }
+}

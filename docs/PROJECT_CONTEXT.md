@@ -10,6 +10,20 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec 25 — three-method software presentation independently accepted.** New
+Step 2.7/3.2 A/B/C figures combine 32 unique accepted models (shared controls
+counted once), 24 pairs and six method/dataset groups. All three failed-budget
+seeds remain. Six PNG/SVG pairs, CSV/JSON and current validation summary are
+prepared; independent suite **455 passed in 18.99 s**, twelve images reproduce
+byte-for-byte. The reviewer independently rebuilt all 32 models, explicitly
+verified C constants/rules, and accepted the aggregation, matrix and figures
+with no blockers; no new training or test access. Existing accepted artifacts are
+unchanged. See [walkthrough](steps/dec28-3.2-three-method-analysis.md),
+[handoff](AGENT_HANDOFF.md), and the
+[remaining paper path](PROJECT_CHECKLIST.md#remaining-path-to-the-new-paper-december-plan).
+Next: matched Digits anchor, validation selection, held-out tests
+and new hardware comparison, with literature alongside. Energy remains open.
+
 **Dec 25 — A/B figures and Method C confirmation independently accepted.**
 The external verifier accepted the Step 3.2 A/B subset with no blockers:
 all 24 models independently recomputed, ten images reproduced byte-for-byte,

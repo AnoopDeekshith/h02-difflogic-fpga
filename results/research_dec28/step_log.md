@@ -373,3 +373,65 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
   out, significance, energy or novelty claim. Final selection not performed.
 - Next: C figures/full Step 3.2 and remaining planned software/hardware work;
   no new READY review scope until its development handoff is prepared.
+
+## Steps 2.7/3.2 — three-method software presentation (Dec 25)
+
+- Status: **READY FOR INDEPENDENT VERIFICATION**, software presentation only.
+  User requested all remaining paper steps before continuing; the current
+  checklist now enumerates those stages and deferred scope.
+- Question: compare all three frozen methods fairly and show layer/constant/
+  rule diagnostics, individual seeds and failures alongside aggregate results.
+- Protocol unchanged: accepted MNIST/Fashion confirmation inputs, seeds 1–4,
+  A=0.1, B=0.03, C λ_max=0.3. No training, raw inference, test access or final
+  method selection. Shared controls deduplicated: 24 A/B + 16 C − 8 = 32 models.
+- Code: `scripts/combine_confirmation_analysis.py`,
+  `scripts/plot_three_method_analysis.py`; seventeen focused tests.
+- Outputs: `results/research_dec28/figures/abc_analysis_v1/` has 32 model rows,
+  24 pairs, six method/dataset groups, 192 layer CSV rows, six PNG/SVG pairs,
+  comparison text and provenance. Original seed-0 discovery remains separate.
+- All paired statistics reproduce the accepted full summary. A/C meet all
+  four MNIST budgets; C meets all four Fashion budgets. MNIST B s2, Fashion A
+  s1 and Fashion B s1 are retained as failures. No acceptance rule relaxed.
+- New C constant/rule plots reuse supporting golden fields; those fields
+  require explicit raw-model independent checks in this new review.
+- Current main summary repaired (old one still said C pending). Historical
+  A/B table preserved byte-for-byte at
+  `results/research_dec28/archive/main_summary_validation_AB_v1.md`; see
+  [development notes](../../docs/reviews/dec28-3.2-three-method-dev-notes.md).
+- Developer full suite: **455 passed in 19.36 s**. All six PNGs inspected;
+  fresh render reproduces all twelve image files byte-for-byte. Logs:
+  `runs/research_dec28/audit/abc_analysis_*`. No test failure occurred.
+- Scope/limits: post-processing accepted validation counts, no new learning
+  result, significance, causal mechanism, held-out, hardware/energy or novelty
+  claim. Controls' absolute constant populations retained; workload constants
+  do not establish physical pruning. SD is descriptive, not a CI.
+- Walkthrough/reproduction:
+  [three-method analysis](../../docs/steps/dec28-3.2-three-method-analysis.md).
+  User's external verifier must accept the bounded scope before commit;
+  no verifier is automatically launched. Next after review: Digits anchor,
+  selection/hash freeze, test evaluation and new hardware work; literature
+  alongside. Manuscript remains Anoop's independent writing.
+
+### Steps 2.7/3.2 — three-method software presentation accepted (Dec 25)
+
+- Status: **VERIFIED**, no blockers in the
+  [external report](../../docs/reviews/dec28-3.2-three-method-analysis-external-review.md).
+  This accepts the MNIST/Fashion matrix/software figures, not final selection
+  or the future hardware-chain figure.
+- All 69 recorded hashes/diff matched. The reviewer authored none of the new
+  code; its prior C review role is disclosed. Raw independent recomputation of
+  all 32 models matches 320,000 score rows/classes, layer activity, every rule
+  histogram and explicit/observed constants. This closes the C diagnostic gap.
+- Eight controls count once; all 24 pairs, six groups, 24/192 CSV rows and
+  current summary match. Three failing seeds and six negative losses retained.
+- Data and twelve images reproduce byte-for-byte. Independent tests:
+  **17 focused; 455 full-suite passed in 18.99 s**.
+- Original code/numerical data/images/manifests and earlier accepted artifacts
+  preserved. Acceptance recorded separately; documentation labels updated.
+- Non-blockers recorded: fixed closing prose is valid for this immutable
+  bundle; reconsider if inputs change. Marker overlap/exact CSVs, workload-
+  specific constants and archived soft accuracy limitations retained.
+- No held-out, significance, causality, hardware/energy or novelty claim.
+  User authorized continuing the simulation-based path; physical board and
+  electrical measurements remain optional. Next bounded work: new matched
+  Digits controls/runner, then validation-selected hardware candidates.

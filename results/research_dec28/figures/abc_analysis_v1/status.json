@@ -1,0 +1,9 @@
+{
+  "status": "ready_for_independent_verification",
+  "files_sha256": {
+    "comparison.md": "40526dc0eddb52f2693b295862f1df645b34b6345c24bd1e0aa95ae2f2ff5b79",
+    "layer_diagnostics.csv": "428eb5824174f1af727e451dcd86fae10341c14e96517ab1807dfa23fcd3ae9a",
+    "paired_comparisons.csv": "761665c8eec29d43baf0f954c0e145e2c927967877a86d0ba47aba8170e70629",
+    "combined_data.json": "7d1cb0f1ef8eca19bb85f93acb0fb087ffde10b28c0dd0d39771809ec6ceba48"
+  }
+}

@@ -1,96 +1,68 @@
 # Shared development and verification handoff
 
 Research plan: [December plan](DLGN_Research_Execution_Plan_Dec28.md).
-Rules: [AGENTS.md](../AGENTS.md). **No new READY verification scope.**
-Step 2.6 MNIST/Fashion confirmation is accepted. Step 3.2 C figures remain open.
+Rules: [AGENTS.md](../AGENTS.md). **No new READY review scope.**
+Three-method software presentation is accepted. Next development: Step 1.4
+matched Digits baseline for tool-based FPGA analysis; physical board optional.
 
-## Roles and states
+## Workflow
 
-This shell develops, runs initial checks, records evidence and fixes findings.
-Anoop launches a separate independent verifier only after a bounded scope is
-marked READY FOR INDEPENDENT VERIFICATION. No automatic sub-agents.
-
-The verifier reviews the exact snapshot and writes only the designated report
-and generated audit scripts/logs under `runs/research_dec28/audit/`. No edits
-to implementation/configs, no Git mutations, no training/job control, and no
-locked test access. Preserve unrelated personal files. States: DEVELOPING /
-RUNNING → READY → CHANGES REQUESTED or VERIFIED → COMMITTED. Initial tests do
-not replace independent review; blockers must be fixed and rechecked.
+This shell develops/tests and records evidence. Anoop launches the independent
+verifier in a second shell after READY FOR INDEPENDENT VERIFICATION is stated.
+No automatic sub-agents. Reviewer writes only the designated report and audit
+scripts/logs under `runs/research_dec28/audit/`; no source/config edits, Git
+mutations, training/job control or official-test access. Preserve user files.
+Blockers return to the developer and require recheck. Commit only accepted
+scopes on main; never push without Anoop asking.
 
 ## Accepted scopes
 
-| Scope | Acceptance and status |
+| Scope | Evidence |
 |---|---|
-| Two-shell workflow | [Report](reviews/dec25-two-shell-workflow-review.md), committed `826f170` |
-| Step 3.2 A/B plots and diagnostics only | [Report](reviews/dec28-3.2-ab-diagnostics-external-review.md), committed `f64bb67`; full Step 3.2 remains partial |
-| Step 2.6 Method C confirmation on MNIST/Fashion | [Fresh report](reviews/dec28-2.6-C-external-review.md), VERIFIED with no blockers; closing commit follows this metadata update |
+| Workflow | `826f170`; [report](reviews/dec25-two-shell-workflow-review.md) |
+| A/B presentation | `f64bb67`; [report](reviews/dec28-3.2-ab-diagnostics-external-review.md) |
+| C confirmation | `199b1d9`; [report](reviews/dec28-2.6-C-external-review.md), sixteen checkpoints checked |
+| Three-method software matrix/figures | [Report](reviews/dec28-3.2-three-method-analysis-external-review.md), VERIFIED with no blockers; closure commit follows |
 
-A/B acceptance: 24 models, 240,000 score rows/classes, exact activity/constant
-counts, pairing/statistics, ten byte-identical PNG/SVG reproductions. External
-suite: 426 passed in 72.34 s. Original code/data/images are preserved; their
-historical pending footer is superseded by
-`results/research_dec28/figures/ab_diagnostics_v1/review_acceptance.json`.
-Label overlap/optional rejection-path tests remain documented non-blockers.
+The latest reviewer authored none of the new scripts/tests/bundle; it was the
+same session that reviewed C and disclosed this. It independently rebuilt all
+32 models, matched 320,000 score rows/classes, layer transitions and explicit/
+observed constant/rule counts, including controls and C. Eight shared controls
+count once; all 24 pairs, six groups, CSVs and tables match. All three budget
+failures and six observed accuracy gains remain. Twelve images/data reproduce
+byte-for-byte. Independent suite: **455 passed in 18.99 s**, seventeen focused.
 
-C acceptance: eight C λ_max=0.3 runs and eight controls, MNIST/Fashion seeds
-1–4. All eight trainings completed 60 epochs, exit 0; last Dec 25 at 13:23:21
-Pacific. The independent evaluator matched 160,000 score vectors/classes,
-including actual ties; rebuilt the local training data and split; checked
-raw pairings, all 60 orders/schedule values and exact warm-up equality.
-All sixteen checkpoints were loaded and verified against saved models/configs/
-histories. Corrupted-gate/swapped-input negative controls were detected.
+Latest acceptance manifest:
+`results/research_dec28/figures/abc_analysis_v1/review_acceptance.json`.
+Original code/data/images/status/hash manifests remain unchanged; only closure
+metadata records this acceptance. The old A/B-only main summary is archived.
 
-| Dataset | Mean loss ± sample SD (pp) | Mean switching reduction ± sample SD (%) | Within 1 pp |
-|---|---:|---:|---:|
-| MNIST | 0.105 ± 0.130 | 10.179 ± 0.165 | 4/4 |
-| Fashion | −0.150 ± 0.260 | 7.744 ± 0.138 | 4/4 |
+## Limits and deferred notes
 
-Validation only, n=4. No significance, causal gain, held-out, mapped/routed,
-power/energy or novelty claim. No final method has been selected.
+Validation-only logical switching, n=4: no final method selection, held-out,
+hardware, energy, significance, causal gain or novelty claim. Observed constants
+apply to the saved workload, not all inputs or physical pruning. Soft gaps reuse
+archived soft accuracy. Fixed closing prose is valid for this immutable bundle
+and must be reconsidered if inputs change. Marker overlap is presentation-only;
+exact values remain in the tables. Future hardware-chain figures keep full
+Step 3.2 open.
 
-C review also confirmed the exact 24 intended registry cell changes, protected
-A/B hashes, byte-identical bundle reproduction, twelve focused tests and
-**438 full-suite tests in 19.40 s**. Reports/audit scripts remain preserved.
-Acceptance record:
-`results/research_dec28/03_confirmatory/method_C_v1/review_acceptance.json`.
-The original summary/model checks/status/hash artifacts are not rewritten.
+## Next development: Step 1.4 Digits anchor
 
-## Frozen historical review evidence
+Preserve the historical 192-bit encoder, 4×1,000 architecture and 1,077/270/450
+train/validation/reserved split. New controls/candidates need their own frozen
+protocol, provenance, deterministic order, scores/activity and seed matching.
+Do not reuse historical exploratory metrics as new matched results. The 450
+reserved Digits images were previously inspected and are not pristine test data.
+MNIST/Fashion official tests stay locked.
 
-- A/B snapshot: `runs/research_dec28/audit/ab_diagnostics_review_snapshot.json`.
-- C snapshot: `runs/research_dec28/audit/method_C_review_snapshot.json`, base
-  `f64bb67`; all 54 recorded hashes and scoped diff matched before closure.
-- C raw runs: `runs/research_dec28/02_penalty_sweeps/` with
-  `{mnist,fashion}-s{1,2,3,4}-C-l0.3/` and matched `-ctrl-l0/` folders.
-- C review bundle: `results/research_dec28/03_confirmatory/method_C_v1/`.
-- Original A/B table: `results/research_dec28/03_confirmatory/confirmatory_summary_v1.json`.
-  It remains unchanged; the separate C bundle contains the verified full A/B/C
-  table and supporting model checks.
-- C verifier logs/scripts: `runs/research_dec28/audit/dec28_26C_verifier_*`.
+The developer will prepare/test the runner and frozen controls, run a short
+pilot/equivalence check, then feasible baselines. No sweep, final method or
+hardware pair is selected in this closed software-presentation scope.
+A new handoff must specify exact files/hashes, commands, artifacts, initial
+checks/limitations and report destination before review. Do not launch a
+verifier for a merely planned scope.
 
-Those snapshots identify pre-acceptance documents; subsequent metadata updates
-record the actual verdict and checkpoint checks. Reviewed code, numerical data,
-images, original manifests and registry values remain unchanged after review.
-
-## Non-blocking dispositions
-
-- Pair/warm-up fault-injection test coverage is deferred, not a data failure.
-- MNIST 0.10 versus 0.105 pp is formatting precision; original values unchanged.
-- Fashion's negative mean loss is an observed difference, not a causal benefit.
-- Developer code does not deserialize checkpoints; the independent reviewer
-  did, and its report closes that limitation for this accepted bundle.
-- Report absolute control constant shares with penalty results. Do not infer
-  hardware pruning or energy from workload-constant gates.
-
-## Next development and next handoff
-
-Remaining: C plots/full three-method Step 3.2 analysis, consolidated Step 2.7
-interpretation, Digits anchor, final selection/held-out evaluation, literature
-and matched hardware work. Optional stress tests remain deferred.
-
-The developer must prepare the next bounded implementation, initial test logs,
-exact files/commit/diff hash, input/config/checkpoint/manifest references,
-known limitations and designated report destination before marking READY.
-No new ready scope is claimed here and no verification rerun is requested.
-Keep scientific scope and historical baselines separate. Preserve failures and
-source snapshots; never edit training sources/configs during active runs.
+Full remaining-paper path: [checklist](PROJECT_CHECKLIST.md#remaining-path-to-the-new-paper-december-plan).
+Simulation/synthesis/routing/vendor power estimates run on a computer; physical
+board/electrical measurement are optional and never implied by proxy results.

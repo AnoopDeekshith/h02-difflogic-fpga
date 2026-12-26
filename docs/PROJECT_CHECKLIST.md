@@ -15,14 +15,50 @@ its evidence and any corrections.
 | Dec28 1.1 | **COMPLETE / independently verified** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): seed-0 final epoch scores 97.12% soft / 97.03% hard on validation; all 10,000 hard scores/classes and activity independently checked. Official test locked. One seed only; no MNIST RTL, hardware power/energy or novelty evidence. |
 | Dec28 1.2 | **COMPLETE / independently verified** | [Fashion walkthrough](steps/dec28-1.2-fashion-mnist-baseline.md): fixed epoch-60 scores 84.71% soft / 83.97% hard; all 10,000 hard scores/classes, data/split/order, checkpoint, hashes and activity independently checked. One seed; official test locked; no Fashion RTL, hardware power/energy or novelty evidence. |
 | Dec28 1.3 | **DEFERRED** | CIFAR-10 deferred by Anoop on Dec 23 for compute/deadline reasons; no CIFAR result. |
-| Dec28 1.4–1.5 | Pending | New Digits hardware-anchor controls and the consolidated baseline quality gate remain open. |
+| Dec28 1.4 | Pending | Train/select matched Digits controls/candidates for the new hardware anchor; retain the historical Digits experiment separately. |
+| Dec28 1.5 | Pending | Consolidate baseline quality/protocol tables, including new Digits and published-reference differences. |
 | Dec28 2.1–2.4 | **COMPLETE / independently verified** | [Penalty walkthrough](steps/dec28-2.1-2.4-switching-penalties.md); A/B/C implemented, frozen plan, λ=0 equivalence supports reusing discovery controls (`d2c972e`). |
 | Dec28 2.5 | **COMPLETE / independently verified** | [Sweep walkthrough](steps/dec28-2.5-2.6-penalty-sweep-and-confirmation.md); 24 seed-0 discovery runs, frozen-rule selection (`3d84426`). |
 | Dec28 2.6 | **COMPLETE / independently verified for MNIST/Fashion** | A/B confirmation verified (`63888d6`); eight C λ_max=0.3 runs now independently verified, including all sixteen C/control checkpoints. C: MNIST 10.179% reduction / 0.105 pp loss; Fashion 7.744% / −0.150 pp; each 4/4 within 1 pp. [C walkthrough](steps/dec28-2.6-method-c-confirmation.md), [accepted report](reviews/dec28-2.6-C-external-review.md). Independent suite 438 passed in 19.40 s. Validation logical switching only. |
-| Dec28 2.7 | Partial | Full A/B/C outcome data are verified in the [C bundle](../results/research_dec28/03_confirmatory/method_C_v1/summary.md); consolidated interpretation and final selection remain separate work. |
+| Dec28 2.7 | **COMPLETE for MNIST/Fashion / independently verified** | [Three-method matrix](steps/dec28-3.2-three-method-analysis.md) accepted: six groups, 24 pairs, failures/negative losses retained. Final selection is Step 4.1 and is not performed here. Digits remains a separate anchor. |
 | Dec28 3.1 | Pending | Focused literature comparison remains open. |
-| Dec28 3.2 | **PARTIAL / A/B subset independently verified** | [A/B walkthrough](steps/dec28-3.2-ab-plots-and-diagnostics.md), [accepted review](reviews/dec28-3.2-ab-diagnostics-external-review.md), commit `f64bb67`: five figure pairs, 24 model diagnostics; independent suite 426 passed. C figures and remaining analysis open; no energy or causal claim. |
-| Dec28 4.1–5.5 | Pending | Final selection, held-out evaluation and new matched hardware work remain open. Official test sets stay locked. |
+| Dec28 3.2 | **PARTIAL / software presentation independently verified** | Six [three-method figures](steps/dec28-3.2-three-method-analysis.md), 32 unique models, C constants/rules and 24 pairs accepted in the [external report](reviews/dec28-3.2-three-method-analysis-external-review.md); independent suite 455 passed in 18.99 s. Future hardware-chain figure remains open. |
+| Dec28 4.1 | Pending | Select configurations on validation and freeze model/config/checkpoint hashes before opening official tests. |
+| Dec28 4.2 | Pending | Evaluate frozen choices once on locked official held-out MNIST/Fashion tests; report every loss/failure without retuning. |
+| Dec28 5.1 | Pending | Freeze matched Digits pair; export RTL and compare all scores/classes against NumPy. |
+| Dec28 5.2 | Pending | Synthesize and measure matched RTL/mapped activity and resource counts. |
+| Dec28 5.3 | Pending | Place/route at fixed target/clock; timing, paired placement repetitions and timed/glitch activity. |
+| Dec28 5.4 | Pending | Confirm Radiant access; matched scoped power/energy estimates and board verification where available. Electrical measurement optional. |
+| Dec28 5.5 | Pending | Consolidate accuracy/activity/resources/timing/energy for the same hardware pair, preserving negative/missing results. |
+
+## Remaining path to the new paper (December plan)
+
+Current position: MNIST/Fashion baseline/discovery/four-seed A/B/C confirmation
+are independently verified. Official test data remain locked. The new software
+figures/interpretation are now independently accepted for software validation.
+
+Execution order: matched Digits
+anchor and baseline gate → validation selection/hash freeze → held-out
+evaluation → new matched hardware comparison → final evidence freeze.
+Literature work can run alongside these steps.
+
+| Remaining stage | Required finish |
+|---|---|
+| Steps 2.7/3.2 | Verify full three-method figures, outcome matrix and bounded interpretation; later add same-pair hardware-chain figure |
+| Steps 1.4–1.5 | New Digits matched models/validation choices, baseline-quality table and protocol differences |
+| Step 3.1 | Primary-source literature/benchmark review, verified references and cautious novelty assessment |
+| Steps 4.1–4.2 | Freeze validation-selected checkpoints/configs, then final held-out evaluation |
+| Steps 5.1–5.5 | Matched Digits RTL/mapping/routing/activity/power comparison; board functional checks where available |
+| Step 6 (ongoing) | Final registry/tables, checkpoint/data/source provenance, reproducible artifact archive and limitations; supervisor-update notes for Anoop to review |
+| Step 7 | Independent final audit and experiment/hardware freeze by Dec 28; explicitly document omissions |
+| Step 8 | Anoop writes/revises the manuscript in his own words; technical/numerical audit, citations/figures, professor review, venue/template/deadline checks and submission preparation |
+
+The working plan reserves Dec 29–30 for manuscript work; actual venue
+requirements must be verified before submission. Sending to the professor or
+submitting requires Anoop's explicit authorization. CIFAR-10, extra stress/
+width sweeps and calibrated electrical energy measurements remain deferred
+or optional. The new hardware experiment and Radiant access are major risks.
+Historical Digits results are not a substitute for the new matched comparison.
 
 Historical checklist follows unchanged except for this current-status preface.
 

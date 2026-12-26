@@ -24,7 +24,7 @@ A completed learning note does not imply hardware deployment or energy reduction
 | 1.3 | CIFAR-10 — deferred (compute/deadline); see `results/research_dec28/limitations.md` |
 | 2.1–2.4 | [Switching penalties A/B/C](dec28-2.1-2.4-switching-penalties.md) — implemented and verified; λ=0 bit-identical to controls |
 | 2.5–2.6 | [Discovery/A-B confirmation](dec28-2.5-2.6-penalty-sweep-and-confirmation.md) and [C confirmation](dec28-2.6-method-c-confirmation.md) independently verified for MNIST/Fashion; C checkpoints also checked |
-| 3.2 | [A/B plots and model diagnostics](dec28-3.2-ab-plots-and-diagnostics.md) — A/B subset verified (`f64bb67`); C figures remain open, no energy claim |
+| 3.2 | [A/B subset](dec28-3.2-ab-plots-and-diagnostics.md) verified (`f64bb67`); [full A/B/C software presentation](dec28-3.2-three-method-analysis.md) independently accepted, including C constants/rules; hardware-chain figure remains open |
 
 Dec 25 [continuation audit](../reviews/dec28-2.6-continuation-audit.md): 406
 tests pass; A/B summary reproduces exactly; current pending work is Method C
