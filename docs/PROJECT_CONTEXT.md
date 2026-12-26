@@ -10,6 +10,27 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec 25 — Step3.1 source evidence independently VERIFIED, no blockers.**
+[External report](reviews/dec28-3.1-literature-external-review.md) accepts all ten
+primary papers and1,232 snapshot hashes; full507 /21.62 s. Reviewer archived
+ten v1 PDFs/abstract pages with hashes and visually confirmed the Silicon Aware
+conflict. Closure fixes Petersen2024 locator, adds archive/hash/publisher-DOI
+pointers and records additional source inconsistencies. All ten own-word notes
+remain PENDING: whole3.1 is not complete. Anoop explicitly requested proceeding
+to Step4.1 selection preparation while retaining that separate open requirement.
+Step1.5 accepted/committed as `19adf70`; closure507 /21.47 s. Ten primary-paper
+rows cover original/convolutional/learned-wiring DLGN, hardware-aware area loss,
+switching/power analysis, energy-aware learning and FPGA/LUT work. Exact intended
+Nguyen/Eshraghian arXiv2606.28600 link confirmed; public citation only tracked.
+Versioned URLs and section/table locators, metric/protocol boundaries, screened
+leads and claim ledger prepared. Silicon Aware table/prose energy conflict is
+unresolved and excluded from a single normalized benchmark; direct source
+archive blocked by DNS, primary text accessible, no invented source hash or
+visual verification. Whole3.1 remains partial pending
+Anoop-authored difference notes. No training, held-out access, selection or new
+hardware/energy result. Novelty not established. See [walkthrough](steps/dec28-3.1-primary-source-literature.md),
+[source register](../literature/references.md) and [handoff](AGENT_HANDOFF.md).
+
 **Dec 25 — baseline quality/protocol table independently VERIFIED, no blockers.**
 [External report](reviews/dec28-1.5-baseline-quality-external-review.md)
 accepts property-selected15 controls, exact six-cohort statistics,24 damage

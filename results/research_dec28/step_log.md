@@ -659,3 +659,47 @@ Log: `runs/research_dec28/audit/digits_confirmation_closure_pytest.log`.
 Developer closure/transition debug review: `.venv/bin/python -m pytest tests -q`
 passed **507 tests in21.47 s**; no failure to reproduce/isolate or fix.
 Log: `runs/research_dec28/audit/baseline_quality_closure_pytest.log`.
+
+### Dec 25 — Step3.1 primary-source literature evidence development
+
+- **READY FOR INDEPENDENT VERIFICATION of source evidence only.** Whole3.1
+  remains partial pending independent acceptance and Anoop-authored notes.
+  Base19adf70 records accepted Step1.5; transition suite507 /21.47 s.
+- Ten primary-paper matrix rows, verified titles/authors/versioned URLs/DOIs,
+  method/dataset/protocol/objective/baseline/result/quantity/hardware/measurement
+  type/limits and source locators. Exact intended Nguyen/Eshraghian link found
+  in connected correspondence, then public primary paper inspected. No private
+  message text/headers/attachments copied or message sent.
+- Broad first-work claims unsupported; narrower same-model software-to-hardware
+  question remains testable, novelty unverified. Three additional primary leads
+  screened only, no quantitative values imported. Targeted/non-exhaustive search.
+- Missing local base-paper file handled by versioned public primary HTML.
+  Silicon Aware PDF archive: both sandbox/approved host curl attempts exit6 DNS;
+  cause below DNS uncertain. Primary PDF text accessible but no visual source
+  check/binary/hash claimed. Table/prose energy conflict retained, no single
+  normalized energy benchmark. Source-access debug record preserves limitations.
+- No training/new inference, reserved/official-test access, final selection,
+  code/config/numeric experiment change or new hardware/energy evidence.
+- Evidence in literature/; walkthrough/current review scope in docs; developer
+  audit under runs/research_dec28/audit/literature_*. Human note file remains
+  explicitly PENDING and user-owned, outside the immutable evidence snapshot.
+
+### Dec25 — Step3.1 bounded source evidence acceptance
+
+- Source evidence VERIFIED, no blockers. Ten papers independently checked;
+  all1,232 hashes and scoped diff at19adf70 match before/after review.
+  Independent suite507 /21.62 s. No code/model/held-out change.
+- Reviewer archived ten v1 PDFs/abstract pages with hashes; developer rechecked
+  all20 files. Source manifest now pins archive/audit; original DNS failures
+  remain historical and unexplained. Silicon Aware discrepancy visually confirmed.
+- Corrected Petersen2024 locator to5.1/Tables1–2 and5.2/Table3; added LUTNet
+  publisher DOI and reviewer-noted source conflicts/prior-art citation.
+- Original reviewed hashes/snapshot retained in separate acceptance record.
+- All ten Anoop-authored notes remain PENDING. Whole3.1 partial; accepting
+  evidence does not complete human-authored requirement or establish novelty.
+  Anoop requested next step: proceed to validation-only4.1 preparation with
+  notes explicitly open, before any held-out inference.
+
+Developer closure/transition debug review: `.venv/bin/python -m pytest tests -q`
+passed507 tests in19.77 s; no failure to isolate/fix. Log:
+`runs/research_dec28/audit/literature_closure_pytest.log`.

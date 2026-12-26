@@ -1,0 +1,171 @@
+{
+  "status": "SOURCE EVIDENCE VERIFIED; whole Step3.1 partial pending Anoop-authored notes",
+  "accessed_on": "2026-12-25",
+  "cutoff": "2026-12-25 America/Los_Angeles",
+  "source_method": "Primary arXiv HTML/PDF text and proceedings/metadata; not independently reproduced experiments",
+  "local_original_paper": "CLAUDE.md path docs/papers/petersen2022_difflogic.pdf absent; inspected public version instead",
+  "source_binary_archive_status": "Independent reviewer archived all ten v1 PDFs and arXiv abstract pages; hashes rechecked at developer closure. Earlier developer DNS failure remains unexplained.",
+  "sources": [
+    {
+      "id": "petersen2022",
+      "version": "2210.08277v1",
+      "primary_url": "https://arxiv.org/html/2210.08277v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.2210.08277",
+      "evidence_locator": "Sec3-4; Sec6.3/Table4; AppendixA.1/Table6; Table8",
+      "source_binary_sha256": "fa0722f9e70759ee036167471bc0f5ee6e942feb3f2cef40aa9c8650501d77ab",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/petersen2022v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/petersen2022_abs.html",
+      "abstract_sha256": "edaadf6ea36188ca8ebb1a70c01d6a0ad3491bcbb90d957f4379bc43903ab8d9"
+    },
+    {
+      "id": "petersen2024",
+      "version": "2411.04732v1",
+      "primary_url": "https://arxiv.org/html/2411.04732v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.2411.04732",
+      "evidence_locator": "Sec3; Sec5.1/Tables1-2 (CIFAR); Sec5.2/Table3 (MNIST); AppendixA.2",
+      "source_binary_sha256": "cf02235547bec3c555ccf50056610426b7d72424b15e7e335418178fca122357",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/petersen2024v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/petersen2024_abs.html",
+      "abstract_sha256": "702c20b463de9052900bf065a15da257e342158b985836cf8b700c6bb59bd789"
+    },
+    {
+      "id": "nguyen2026",
+      "version": "2606.28600v1",
+      "primary_url": "https://arxiv.org/html/2606.28600v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.2606.28600",
+      "evidence_locator": "Eqs6-8/Sec2.4-2.5; Sec2.7.3-2.7.4; Sec3.2/Fig4; Sec3.4/Fig6",
+      "source_binary_sha256": "2e2cfa0f8c3bd3fc067154dd67588e29bdf22b5860d16bb3167aa88eb4959094",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/nguyen2026v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/nguyen2026_abs.html",
+      "abstract_sha256": "1e449b1e0460a8714a1b3fe03a9045a045aac0efc937d193945a2386423054bf"
+    },
+    {
+      "id": "fieldhouse2026",
+      "version": "2604.19334v1",
+      "primary_url": "https://arxiv.org/pdf/2604.19334v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.2604.19334",
+      "evidence_locator": "SecIII.A/Eqs2-4; TableII; TableIII and SecIV.C (PDFp4); Conclusion",
+      "source_binary_sha256": "a49ce0bdb009becd03fd41fcd188556ffe7294eaf2d2e2dfdd631dfea18cbcca",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/fieldhouse2026v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/fieldhouse2026_abs.html",
+      "abstract_sha256": "e4a70057cf7e4594c316593b68d9bb0348f116c055ea9bcbd517a4785c512d71"
+    },
+    {
+      "id": "jacobson2026",
+      "version": "2608.03778v1",
+      "primary_url": "https://arxiv.org/html/2608.03778v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.2608.03778",
+      "evidence_locator": "SecII.A-B/Eqs1-2; SecV.A-B; SecV.D/Fig3",
+      "source_binary_sha256": "2d778d230a44f408ab0e89524ad13d109845590eb3279215e8e55ac8772b8525",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/jacobson2026v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/jacobson2026_abs.html",
+      "abstract_sha256": "6c311a7467aabef58e36f8e951a2849ca50b32bf305227ced1f3a24dc8803849"
+    },
+    {
+      "id": "wormald2026",
+      "version": "2605.04109v1",
+      "primary_url": "https://arxiv.org/html/2605.04109v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.2605.04109",
+      "evidence_locator": "SecII.A-B/TableI; SecIII.B-D/TableIII; SecIII.F; Conclusion",
+      "source_binary_sha256": "ced4f53992fc4f1ff1bbd6066f123f147884a60e5b4403f7a7f3d4d359bd0388",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/wormald2026v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/wormald2026_abs.html",
+      "abstract_sha256": "5a1da570e1a91b5c63cf34a96ebba10b3f5ec50b7b2c3e663cb377b0cfd6b205"
+    },
+    {
+      "id": "eliezer2022",
+      "version": "2202.02783v1",
+      "primary_url": "https://arxiv.org/html/2202.02783v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.2202.02783",
+      "evidence_locator": "Sec3/Table1; Sec5/Eq13; Sec6/Table2; AppendixA.1/A.8",
+      "source_binary_sha256": "3530075b36caecd246735249c55f82857bd74edfb5dbce1d9ed4c342dee95744",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/eliezer2022v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/eliezer2022_abs.html",
+      "abstract_sha256": "54c03e4be60f611036a8b26c2107bb0b301b41062e983705618831bf49f5c91e"
+    },
+    {
+      "id": "wang2019",
+      "version": "1904.00938v1",
+      "primary_url": "https://arxiv.org/html/1904.00938v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.1904.00938",
+      "evidence_locator": "SecV.A-C; SecV.D/Fig7; SecV.E/Fig8; SecVI",
+      "source_binary_sha256": "20dcacc658ee9ec8f860eea4ca097a6ef8a0d18b42fbf799b2bc299f64e4a33e",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/wang2019v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/wang2019_abs.html",
+      "abstract_sha256": "b865bdb81ed0802c1d695bd79917c0e8fa7f652ccb277c31fa3ef65a811967d3",
+      "publisher_doi_url": "https://doi.org/10.1109/FCCM.2019.00014"
+    },
+    {
+      "id": "umuroglu2020",
+      "version": "2004.03021v1",
+      "primary_url": "https://arxiv.org/html/2004.03021v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.2004.03021",
+      "evidence_locator": "SecIII-IV; SecV/TableI; SecV.A",
+      "source_binary_sha256": "67cf06e908c95d7361395d492a430d0eb2e00c2eda24cacf96aa8facebfe03a8",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/umuroglu2020v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/umuroglu2020_abs.html",
+      "abstract_sha256": "08054c1fbb0a830db8540bb3817dc4a885c3c87e56fa6c20b4777a42c19180e2"
+    },
+    {
+      "id": "mommen2026",
+      "version": "2607.09399v1",
+      "primary_url": "https://arxiv.org/html/2607.09399v1",
+      "doi_url": "https://doi.org/10.48550/arXiv.2607.09399",
+      "evidence_locator": "Sec4.1.2-4.1.3; Sec4.2 headline caveat/Table1; Sec6",
+      "source_binary_sha256": "f0aa43046cd291c63bb27954fef3e60292736ec3a07ae833712ef39f79516f59",
+      "accessed_on": "2026-12-25",
+      "source_binary_path": "runs/research_dec28/audit/literature_external_sources/mommen2026v1.pdf",
+      "abstract_path": "runs/research_dec28/audit/literature_external_sources/mommen2026_abs.html",
+      "abstract_sha256": "6080551e29f816c7cc43a2c7c16ee88b202173b65ed4c03c72777964de110e22"
+    }
+  ],
+  "supervisor_reference": {
+    "id": "nguyen2026",
+    "identification": "Exact arXiv link confirmed in connected instructor correspondence; raw private email not copied into repository"
+  },
+  "screened_not_full_read": [
+    {
+      "title": "Confidence-Guided Candidate Elimination and Cross-Stage Dense Routing for Convolutional Differentiable Logic Networks",
+      "url": "https://arxiv.org/abs/2612.20729",
+      "status": "Primary abstract/metadata screened only; no quantitative values imported"
+    },
+    {
+      "title": "BitPlanarNet: Learning-to-Layout Planar Gate Networks for Emerging Devices",
+      "url": "https://www.cda.cit.tum.de/files/eda/2026_bitplanarnet.pdf",
+      "status": "Primary search snippet screened only; not evidence for energy claims"
+    },
+    {
+      "title": "Mind the Gap: Removing the Discretization Gap in Differentiable Logic Gate Networks",
+      "url": "https://openreview.net/pdf/eea57b95fe3d4019496aea61074d0a5bf157b35b.pdf",
+      "status": "Primary search snippet screened only; not included in quantitative matrix",
+      "reviewer_status": "Automated OpenReview request returned403; lead remains unconfirmed and excluded from quantitative evidence"
+    }
+  ],
+  "human_authored_notes": "PENDING; literature/anoop_difference_notes.md must be filled by Anoop before whole Step3.1 completion",
+  "limits": [
+    "Targeted review, not exhaustive novelty or patent search",
+    "All literature numbers are authors reports, not local replications",
+    "No local model/held-out/hardware result produced",
+    "Silicon Aware TableIII/SecIV.C energy/latency conflict independently confirmed visually; intended value unresolved, no normalized benchmark."
+  ],
+  "developer_source_binary_archive_status": "Unavailable: direct curl DNS failure inside and outside sandbox; no source-byte SHA256 claimed",
+  "reviewer_source_audit": {
+    "path": "runs/research_dec28/audit/literature_external_source_audit.json",
+    "sha256": "51e896b5f97cf8f7ccdc9b5144d56785220fc141c5ed7b1af735d1dae6b3b29a"
+  },
+  "reviewer_source_notes": {
+    "silicon_aware_accuracy": "TableIII97.49% vs TableII97.66%; distinct table values retained, macro accuracy not reconciled.",
+    "logicnets_fmax": "TableI JSC-L427MHz vs TableII384MHz; do not silently rank one as definitive.",
+    "diffpower": "Its reference6 cites Petersen2022; reinforces prior-art boundary.",
+    "hypothesis_only": "Reviewer suggests352pJ may derive from83.88mW times scaled4.2ns; author intent not established."
+  }
+}

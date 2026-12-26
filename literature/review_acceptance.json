@@ -1,0 +1,81 @@
+{
+  "status": "SOURCE_EVIDENCE_VERIFIED",
+  "scope": "Step3.1 bounded source evidence only; whole step partial",
+  "recorded_at": "2026-12-26T04:46:32.282331+00:00",
+  "review_report": "docs/reviews/dec28-3.1-literature-external-review.md",
+  "review_report_sha256": "56fb67d973aab4d7955d8c5e71e2228585f998d2e6bb8543d01ca5c580d75382",
+  "original_review_snapshot": "runs/research_dec28/audit/literature_review_snapshot.json",
+  "original_review_snapshot_sha256": "f7fe52723cdd7c8d53d58c8c1f36eb0966f5486c6e56c94336f3b7e751faabc4",
+  "reviewed_base_head": "19adf70989797d81df2d2cd003631a7e4704044f",
+  "original_reviewed_files_sha256": {
+    "docs/AGENT_HANDOFF.md": "65f7a4526972462ea471e7fcea0ca91fc0d58e894c6b63fb35915f58f18a54ed",
+    "docs/PROJECT_CHECKLIST.md": "a8aa26ff9460a0637d0fbd26efa480a440c370f693e903b2f33bce8386b9f5df",
+    "docs/PROJECT_CONTEXT.md": "673686f3dc5d69551482d101641cc9171f08794942044add859f6e2a43ff22c0",
+    "docs/steps/README.md": "813a313f46bd6297e0137cd4338eefae57ec65fd956e9488b62cd3ea892fdcbc",
+    "docs/steps/dec28-3.1-primary-source-literature.md": "5b548372563ec6351eefd00951933117369da78723fa6570bc7ec98bcfd577cb",
+    "literature/claim_boundaries.md": "bad58a79f6195213c37788e6aa783c93e54800d19b3d1a511995868e54c44bf9",
+    "literature/comparison.csv": "574b073f6dc067c2f4a4c4df0ea8fbe85fa143fca97fe7fa33a042b6b3e13ab0",
+    "literature/references.md": "5841dbb0c8a3f4eb15f65475ba96a8fa7dee20593a7c758bf8ecad198571edf0",
+    "literature/search_log.md": "90b1c4e416e127db7a3a9e392f71115efdf5c8f6b578587959e8b4f74f95cd35",
+    "literature/source_manifest.json": "5ca2d03901731ea8957270daf4380e5e0e6614311f486f3323ec6e2b731ab9f2",
+    "results/research_dec28/step_log.md": "375b65f38768b33565095c7e3a97147867b90c077da73fcba89388431241cc53"
+  },
+  "external_suite": {
+    "passed": 507,
+    "seconds": 21.62
+  },
+  "blocking_findings": [],
+  "source_archive_audit": {
+    "path": "runs/research_dec28/audit/literature_external_source_audit.json",
+    "sha256": "51e896b5f97cf8f7ccdc9b5144d56785220fc141c5ed7b1af735d1dae6b3b29a"
+  },
+  "source_archives_sha256": {
+    "runs/research_dec28/audit/literature_external_sources/eliezer2022_abs.html": "54c03e4be60f611036a8b26c2107bb0b301b41062e983705618831bf49f5c91e",
+    "runs/research_dec28/audit/literature_external_sources/eliezer2022v1.pdf": "3530075b36caecd246735249c55f82857bd74edfb5dbce1d9ed4c342dee95744",
+    "runs/research_dec28/audit/literature_external_sources/fieldhouse2026_abs.html": "e4a70057cf7e4594c316593b68d9bb0348f116c055ea9bcbd517a4785c512d71",
+    "runs/research_dec28/audit/literature_external_sources/fieldhouse2026v1.pdf": "a49ce0bdb009becd03fd41fcd188556ffe7294eaf2d2e2dfdd631dfea18cbcca",
+    "runs/research_dec28/audit/literature_external_sources/jacobson2026_abs.html": "6c311a7467aabef58e36f8e951a2849ca50b32bf305227ced1f3a24dc8803849",
+    "runs/research_dec28/audit/literature_external_sources/jacobson2026v1.pdf": "2d778d230a44f408ab0e89524ad13d109845590eb3279215e8e55ac8772b8525",
+    "runs/research_dec28/audit/literature_external_sources/mommen2026_abs.html": "6080551e29f816c7cc43a2c7c16ee88b202173b65ed4c03c72777964de110e22",
+    "runs/research_dec28/audit/literature_external_sources/mommen2026v1.pdf": "f0aa43046cd291c63bb27954fef3e60292736ec3a07ae833712ef39f79516f59",
+    "runs/research_dec28/audit/literature_external_sources/nguyen2026_abs.html": "1e449b1e0460a8714a1b3fe03a9045a045aac0efc937d193945a2386423054bf",
+    "runs/research_dec28/audit/literature_external_sources/nguyen2026v1.pdf": "2e2cfa0f8c3bd3fc067154dd67588e29bdf22b5860d16bb3167aa88eb4959094",
+    "runs/research_dec28/audit/literature_external_sources/petersen2022_abs.html": "edaadf6ea36188ca8ebb1a70c01d6a0ad3491bcbb90d957f4379bc43903ab8d9",
+    "runs/research_dec28/audit/literature_external_sources/petersen2022v1.pdf": "fa0722f9e70759ee036167471bc0f5ee6e942feb3f2cef40aa9c8650501d77ab",
+    "runs/research_dec28/audit/literature_external_sources/petersen2024_abs.html": "702c20b463de9052900bf065a15da257e342158b985836cf8b700c6bb59bd789",
+    "runs/research_dec28/audit/literature_external_sources/petersen2024v1.pdf": "cf02235547bec3c555ccf50056610426b7d72424b15e7e335418178fca122357",
+    "runs/research_dec28/audit/literature_external_sources/umuroglu2020_abs.html": "08054c1fbb0a830db8540bb3817dc4a885c3c87e56fa6c20b4777a42c19180e2",
+    "runs/research_dec28/audit/literature_external_sources/umuroglu2020v1.pdf": "67cf06e908c95d7361395d492a430d0eb2e00c2eda24cacf96aa8facebfe03a8",
+    "runs/research_dec28/audit/literature_external_sources/wang2019_abs.html": "b865bdb81ed0802c1d695bd79917c0e8fa7f652ccb277c31fa3ef65a811967d3",
+    "runs/research_dec28/audit/literature_external_sources/wang2019v1.pdf": "20dcacc658ee9ec8f860eea4ca097a6ef8a0d18b42fbf799b2bc299f64e4a33e",
+    "runs/research_dec28/audit/literature_external_sources/wormald2026_abs.html": "5a1da570e1a91b5c63cf34a96ebba10b3f5ec50b7b2c3e663cb377b0cfd6b205",
+    "runs/research_dec28/audit/literature_external_sources/wormald2026v1.pdf": "ced4f53992fc4f1ff1bbd6066f123f147884a60e5b4403f7a7f3d4d359bd0388"
+  },
+  "closure_amendments": [
+    "Petersen2024 result locators corrected per accepted review",
+    "Reviewer source archive/hash pointers added; developer failures preserved",
+    "LUTNet publisher DOI and reviewer source notes added",
+    "All ten Anoop-authored notes remain open"
+  ],
+  "remaining_gate": "Anoop-authored difference notes; no whole-Step3.1 completion",
+  "not_in_scope": [
+    "new training/inference",
+    "held-out",
+    "final selection",
+    "new hardware/energy",
+    "verified novelty"
+  ],
+  "developer_closure_suite": {
+    "passed": 507,
+    "seconds": 19.77,
+    "log": "runs/research_dec28/audit/literature_closure_pytest.log",
+    "debug_review": "Expected all pass; actual507 pass; no regression failure to isolate/fix."
+  },
+  "accepted_source_files_sha256": {
+    "literature/references.md": "7ca2d1b7c72b3c9f9735ada8ead64e8a60bed5020be14aed8e74cdeb3f3c4743",
+    "literature/comparison.csv": "01ec59fc298a03c24abdcc9cf418f414fae845a69ea1d7c5aa3c7913db928a88",
+    "literature/source_manifest.json": "7b831d87d657708def9b7a33b2a9f4c791650b5d69681f9b6f367bef19fd4f29",
+    "literature/claim_boundaries.md": "5aaf0e19a2ce46e9c9709e747fde2ef1dc6e64b0d0b4fef50c70ad99aad57cb0",
+    "literature/search_log.md": "02d22fe92f92759877a8093a58d52404966278bd1ab1c3be87ed258d4794897d"
+  }
+}
