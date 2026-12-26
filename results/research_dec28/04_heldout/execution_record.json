@@ -1,0 +1,193 @@
+{
+  "schema": "dec28_official_test_execution_v1",
+  "status": "READY FOR INDEPENDENT VERIFICATION",
+  "recorded_at_utc": "2026-12-26T06:10:29.170364+00:00",
+  "base_head": "b53f7ff0b33bdea9774a960a8a70be1738fee326",
+  "selection": {
+    "path": "results/selection.json",
+    "sha256": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242"
+  },
+  "acceptance": {
+    "path": "results/research_dec28/04_selection/review_acceptance.json",
+    "sha256": "381c060df1bfd24dee7273efcacf97bb4f68b732a4422bef8e49aecf895242a9"
+  },
+  "evaluation_plan": {
+    "path": "runs/research_dec28/04_heldout/official_test_v1/evaluation_plan.json",
+    "sha256": "64e50d43bf471cb946e2f8b9ca3b4653a8fa79f9b1d8a91f96fd064fa24a60e5"
+  },
+  "acquisition_record": {
+    "path": "results/research_dec28/04_heldout/acquisition_record.json",
+    "sha256": "7daf74384494106af589c526b96b021a5948ff998f8d877ec1eff29e387a2a42"
+  },
+  "raw_status": {
+    "path": "runs/research_dec28/04_heldout/official_test_v1/status.json",
+    "sha256": "30638e1e3d3dd7327554ec453a8e37608b0d0e6c42996478001af79c81588257",
+    "value": {
+      "data_manifest_sha256": {
+        "fashion": "89d98410cd118e7d67d03ea85e7c5cb0c90016ac4ebbeb67fb3a8f2e8077e679",
+        "mnist": "20bd246335bc1b4919779c0412666112cd671ab19ad22223ce47d9a5202d23bb"
+      },
+      "error": "URLError(gaierror(8, 'nodename nor servname provided, or not known'))",
+      "finished_at_utc": "2026-12-26T06:05:31.503625+00:00",
+      "plan_sha256": "64e50d43bf471cb946e2f8b9ca3b4653a8fa79f9b1d8a91f96fd064fa24a60e5",
+      "status": "complete"
+    }
+  },
+  "stale_error_disposition": "Historical attempts01/02 DNS text carried in state by frozen runner. Current status complete, all20 completions and exit0 establish successful inference. Preserved without source/state edits.",
+  "invocation": {
+    "command": ".venv/bin/python -u scripts/evaluate_frozen_official_tests.py --run",
+    "exit_code": 0,
+    "log": "runs/research_dec28/audit/official_test_inference.log",
+    "sha256": "957bab5fd6e1e1cc3318c37365f68c334cef03a34e664fee177f61dd121db9dd",
+    "first_model_started_utc": "2026-12-26T06:04:12.676050+00:00",
+    "finished_at_utc": "2026-12-26T06:05:31.503625+00:00",
+    "training_steps": 0,
+    "models_started": 20,
+    "models_complete": 20,
+    "max_concurrent_models": 1,
+    "inference_failures": 0,
+    "inference_retries": 0
+  },
+  "outcomes": {
+    "unique_models": 20,
+    "unique_pairs": 12,
+    "hard_score_rows": 200000,
+    "soft_logit_rows": 200000,
+    "hard_tied_rows": 971,
+    "opportunities_per_model": 479952000,
+    "paired_rule_failures": [],
+    "negative_accuracy_losses": [
+      {
+        "candidate_run_id": "mnist-s2-C-l0.3",
+        "loss_pp": -0.07
+      },
+      {
+        "candidate_run_id": "fashion-s2-C-l0.3",
+        "loss_pp": -0.05
+      },
+      {
+        "candidate_run_id": "fashion-s3-C-l0.3",
+        "loss_pp": -0.24
+      },
+      {
+        "candidate_run_id": "fashion-s4-C-l0.3",
+        "loss_pp": -0.18
+      }
+    ],
+    "groups": [
+      {
+        "accuracy_loss_pp": {
+          "mean": -0.0625,
+          "sd": 0.20434855843223687
+        },
+        "dataset": "fashion",
+        "failed_seeds": [],
+        "method": "gradual_batch_mean",
+        "n": 4,
+        "role": "primary_global",
+        "switching_reduction_pct": {
+          "mean": 7.731976117866144,
+          "sd": 0.13952723322627256
+        },
+        "within_1pp": 4
+      },
+      {
+        "accuracy_loss_pp": {
+          "mean": 0.4775,
+          "sd": 0.17783419243778736
+        },
+        "dataset": "mnist",
+        "failed_seeds": [],
+        "method": "batch_mean",
+        "n": 4,
+        "role": "secondary_dataset_winner",
+        "switching_reduction_pct": {
+          "mean": 25.81366886259447,
+          "sd": 0.30076635071475416
+        },
+        "within_1pp": 4
+      },
+      {
+        "accuracy_loss_pp": {
+          "mean": 0.11,
+          "sd": 0.15641824275533422
+        },
+        "dataset": "mnist",
+        "failed_seeds": [],
+        "method": "gradual_batch_mean",
+        "n": 4,
+        "role": "primary_global",
+        "switching_reduction_pct": {
+          "mean": 10.158991879607107,
+          "sd": 0.138176345670919
+        },
+        "within_1pp": 4
+      }
+    ]
+  },
+  "summary_files_sha256": {
+    "results/research_dec28/04_heldout/official_test_v1/summary.json": "d2e6568f25fdc9b07936d2af68646236c6be01cccfd1a8ec1479c63a9c641dba",
+    "results/research_dec28/04_heldout/official_test_v1/summary.md": "7d7e830a0f0ee90876182564fa2e96cbf62777319bb6239adc286608ac2b7ad4",
+    "results/research_dec28/04_heldout/official_test_v1/test_registry.csv": "068b4586701991df996913d4cc4474b5ffb00b703751fa941596ed38622d31f7"
+  },
+  "summary_rebuild": {
+    "path": "runs/research_dec28/audit/official_test_summary_rebuild01",
+    "all_three_files": "BYTE_IDENTICAL",
+    "no_model_inference": true
+  },
+  "regression": {
+    "command": ".venv/bin/python -m pytest tests -q",
+    "passed": 542,
+    "seconds": 18.97,
+    "log": "runs/research_dec28/audit/official_test_postrun_full.log",
+    "sha256": "f29c15230e3f18b70bc811d5dff9a8f7ce53ef2b936d96fffce4395fd70f2527"
+  },
+  "developer_crosscheck": {
+    "script": "runs/research_dec28/audit/official_test_developer_crosscheck.py",
+    "script_sha256": "5ee12bc7d6ce72e4f458b4ef86b565196bb50e18e38de165b2d804e4093a2b48",
+    "report": "runs/research_dec28/audit/official_test_developer_crosscheck.json",
+    "report_sha256": "788968fdfcceba2295033430e93a471c6ab381ee11b5a172cdbab9d028e4f193",
+    "no_model_inference": true
+  },
+  "preservation": {
+    "preinference_snapshot": "runs/research_dec28/audit/official_test_preinference_snapshot.json",
+    "sha256": "74e18ea2743eaaa86a41673a6a23d23b6906eead3b8aea021f13f04f2f77813e",
+    "files": 915,
+    "intended_raw_state_changes": [
+      "runs/research_dec28/04_heldout/official_test_v1/events.jsonl",
+      "runs/research_dec28/04_heldout/official_test_v1/status.json"
+    ],
+    "unexpected_changes": [],
+    "frozen_inputs_unchanged": 872,
+    "pinned_sources_unchanged": 9
+  },
+  "historical_blocked_setup": {
+    "path": "results/research_dec28/04_heldout/setup_status.json",
+    "sha256": "5929179e3224102881e93fc0f832d68e61d22622e0eff63ae999935caa19344f",
+    "interpretation": "Preserved original setup-only blocked snapshot, not current execution state"
+  },
+  "independent_review": {
+    "status": "PENDING",
+    "required_session": "Fresh session, different from developer and attempt03 acquisition session",
+    "expected_report": "docs/reviews/dec28-4.2-official-test-external-review.md",
+    "snapshot": "runs/research_dec28/audit/official_test_results_review_snapshot.json",
+    "no_silent_self_approval": true
+  },
+  "interpretation": {
+    "correctness": "Single-run NumPy/PyTorch hard scores/classes agree; saved-output checks pass. Independent methodology/results review pending.",
+    "measurement": "Official-test accuracy and original-order logical switching; no mapping or physical measurement in4.2.",
+    "energy": "No new mapped, power or energy evidence.",
+    "novelty": "Unverified; all ten Anoop-authored literature notes remain PENDING.",
+    "statistics": "Four-seed descriptive sample SD; controls reused once; no significance or causal accuracy claim.",
+    "selection": "Unchanged validation-only decision; no test retuning or hardware-pair substitution.",
+    "activity_recheck_limit": "Developer audit validates saved counts/denominators without model replay; reviewer must state the corresponding limit if not independently replaying activity."
+  },
+  "exclusions": [
+    "Digits reserved450 untouched",
+    "CIFAR deferred",
+    "B and Fashion A outside frozen test scope",
+    "No training",
+    "No new hardware",
+    "No verified-step commit or push before external acceptance"
+  ]
+}

@@ -23,8 +23,8 @@ its evidence and any corrections.
 | Dec28 2.7 | **COMPLETE for MNIST/Fashion / independently verified** | [Three-method matrix](steps/dec28-3.2-three-method-analysis.md) accepted: six groups, 24 pairs, failures/negative losses retained. Final selection is Step 4.1 and is not performed here. Digits remains a separate anchor. |
 | Dec28 3.1 | **PARTIAL / source evidence independently VERIFIED; Anoop notes open** | [Ten-paper primary-source review](steps/dec28-3.1-primary-source-literature.md), exact Nguyen/Eshraghian reference identified, physical quantities/limits separated, unresolved source conflict retained. [External source review](reviews/dec28-3.1-literature-external-review.md) accepts ten papers and1,232 hashes,507 tests /21.62 s; source archives hashed and locator corrected. Anoop-authored notes still required before whole-step completion. |
 | Dec28 3.2 | **PARTIAL / software presentation independently verified** | Six [three-method figures](steps/dec28-3.2-three-method-analysis.md), 32 unique models, C constants/rules and 24 pairs accepted in the [external report](reviews/dec28-3.2-three-method-analysis-external-review.md); independent suite 455 passed in 18.99 s. Future hardware-chain figure remains open. |
-| Dec28 4.1 | **COMPLETE / independently verified** | [Validation selection/hash freeze](steps/dec28-4.1-validation-selection-freeze.md): C common method, MNIST A secondary, Digits C seed1 pair;48 reviewed models/36 pairs,28 selected,20 planned official-test models;872 input hashes; [external review](reviews/dec28-4.1-selection-external-review.md) accepts all six checks/1,763 hashes,526 tests /21.28 s, no blockers. Freeze a80bf515…6242 unchanged; separate exact-hash acceptance recorded. Official tests still unopened. |
-| Dec28 4.2 | Pending / official tests unopened | Evaluate exactly20 frozen models in12 pairs once; pin official file/input/order hashes on first access, use a separate test ledger, preserve every loss/failure without retuning. |
+| Dec28 4.1 | **COMPLETE / independently verified** | [Validation selection/hash freeze](steps/dec28-4.1-validation-selection-freeze.md): C common method, MNIST A secondary, Digits C seed1 pair;48 reviewed models/36 pairs,28 selected,20 planned official-test models;872 input hashes; [external review](reviews/dec28-4.1-selection-external-review.md) accepts all six checks/1,763 hashes,526 tests /21.28 s, no blockers. Freeze a80bf515…6242 unchanged; separate exact-hash acceptance recorded. Official tests remained unopened at4.1 closure. |
+| Dec28 4.2 | **COMPLETE / independently VERIFIED within stated scope** | [Official-test walkthrough](steps/dec28-4.2-official-test-evaluation.md), [external review](reviews/dec28-4.2-official-test-external-review.md): all1,467 hashes,20 models/12 pairs, saved outputs/statistics accepted;542 tests /20.36 s; three-file rebuild identical. Switching counts were not independently replayed;24/24 synthetic oracle cases and layer6 consistency checks support the method, with no analogous layers1–5 check. No energy/significance/novelty claim. |
 | Dec28 5.1 | Pending | Export the Step4.1-frozen Digits C seed1/control1 pair and compare all scores/classes against NumPy; target/clock/workload unchanged. |
 | Dec28 5.2 | Pending | Synthesize and measure matched RTL/mapped activity and resource counts. |
 | Dec28 5.3 | Pending | Place/route at fixed target/clock; timing, paired placement repetitions and timed/glitch activity. |
@@ -34,11 +34,13 @@ its evidence and any corrections.
 ## Remaining path to the new paper (December plan)
 
 Current position: MNIST/Fashion baseline/discovery/four-seed A/B/C confirmation
-are independently verified. Official test data remain locked. Software
+are independently verified. Step4.2 all20 models/12 pairs are independently
+accepted for saved-output and methodology scope; switching counts were not
+independently replayed. Software
 figures/interpretation are independently accepted (`2e7f711`); new Digits
 controls are independently accepted (`94d6bad`). The twelve-point Digits
 discovery grid is independently accepted; fixed per-method choices are
-A0.3/B0.01/C0.3 (`dba8258`). Twelve Digits confirmation runs are independently accepted: C passes the frozen all-seeds rule (3.856% mean logical reduction, −0.185 pp loss); A/B fail that rule. A exactly reproduces historical results. Step4.1 now independently accepts C as common method, MNIST A secondary, and the fixed Digits C seed1/control1 hardware pair; new implementation is pending.
+A0.3/B0.01/C0.3 (`dba8258`). Twelve Digits confirmation runs are independently accepted: C passes the frozen all-seeds rule (3.856% mean logical reduction, −0.185 pp loss); A/B fail that rule. A exactly reproduces historical results. Step4.1 now independently accepts C as common method, MNIST A secondary, and the fixed Digits C seed1/control1 hardware pair; new hardware implementation is pending.
 
 Execution order: matched Digits
 anchor and baseline gate → validation selection/hash freeze → held-out
@@ -50,7 +52,7 @@ Literature work can run alongside these steps.
 | Steps 2.5–2.7 / 3.2 | MNIST/Fashion software and Digits discovery accepted; Digits confirmation/outcomes accepted; add same-pair hardware-chain figure |
 | Step 1.5 | Baselines accepted; consolidated table/protocol differences independently accepted |
 | Step 3.1 | Ten-paper source evidence independently accepted; Anoop-authored notes pending; no novelty claim |
-| Steps 4.1–4.2 | Selection/hash freeze independently accepted at a80bf515…6242; Step4.2 one-time20-model official evaluation still pending |
+| Steps 4.1–4.2 | Both independently accepted;4.2 covers saved outputs/methodology, not independent activity replay. Frozen selections and all raw evidence retained; no test retuning |
 | Steps 5.1–5.5 | Matched Digits RTL/mapping/routing/activity/power comparison; board functional checks where available |
 | Step 6 (ongoing) | Final registry/tables, checkpoint/data/source provenance, reproducible artifact archive and limitations; supervisor-update notes for Anoop to review |
 | Step 7 | Independent final audit and experiment/hardware freeze by Dec 28; explicitly document omissions |

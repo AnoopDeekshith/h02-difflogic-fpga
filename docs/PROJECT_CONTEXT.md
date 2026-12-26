@@ -10,6 +10,34 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec25 — Step4.2 official evaluation COMPLETE / independently VERIFIED
+within its saved-output and methodology scope; no blockers.**
+[Fresh external review](reviews/dec28-4.2-official-test-external-review.md)
+accepts all1,467 hashes/scoped diff, unchanged selection/plan/nine sources/872
+inputs, exact data bytes/encoding/order,20 final checkpoints,200,000 hard and
+soft rows each,971 ties and all paired statistics. Focused16 /1.38 s,
+full542 /20.36 s; three-file rebuild identical. All12 pairs meet the1pp budget
+and reduce saved logical switching: MNIST C0.1100 ±0.1564pp loss /
+10.159 ±0.138%; MNIST A secondary0.4775 ±0.1778pp /25.814 ±0.301%;
+Fashion C−0.0625 ±0.2043pp /7.732 ±0.140%. All four negative losses retained.
+**Counts were not independently replayed.** Separate scalar oracle agrees with
+counting code in24/24 synthetic cases; layer6 score bounds/parity pass, but
+layers1–5 have no such saved-score check. Recorded reductions depend on original
+counts. A forged consistent/rehashed count can pass --summarize; real files are
+pinned by events/snapshot, future-version strengthening deferred. Once-only
+logs/hashes cannot exclude an unlogged run elsewhere. No significance, mapped
+activity, energy, causal accuracy gain or novelty is established. The earlier
+acquisition session did not perform final independent verification; attempt03
+ownership and both DNS failures remain recorded. Historical error/status/
+readiness labels retained in pinned originals, with separate acceptance.
+All ten human literature notes remain PENDING. Fixed Digits C seed1/control1
+hardware pair unchanged. Next is5.1 after acceptance commit; no training,
+reserved-data inference, RTL or push during closure.
+See [walkthrough](steps/dec28-4.2-official-test-evaluation.md),
+[summary](../results/research_dec28/04_heldout/official_test_v1/summary.md),
+[acceptance](../results/research_dec28/04_heldout/review_acceptance.json)
+and [handoff](AGENT_HANDOFF.md).
+
 **Dec25 — Step4.1 selection/hash freeze independently VERIFIED, no blockers.**
 [External review](reviews/dec28-4.1-selection-external-review.md) independently
 re-derives the full decision; all1,763 hashes and scoped diff match before/after.

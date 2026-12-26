@@ -1,0 +1,34 @@
+{
+  "schema": "dec28_official_test_acquisition_record_v1",
+  "recorded_at_utc": "2026-12-26T06:03:56.504334+00:00",
+  "successful_attempt": "03",
+  "performed_by": "Previously assigned independent-verifier session, acting on direct user instruction; participated in acquisition, not eligible as sole independent Step4.2 output verifier",
+  "user_handoff": "All four official files downloaded and checked; no model run. Earlier attempts01/02 DNS failures retained. New independent session must review final outputs.",
+  "log": "runs/research_dec28/audit/official_test_acquisition_attempt03.log",
+  "log_sha256": "e713999ae35f678d4b3e248a4425d4c914beed3174749586215b7dfb3d57c43b",
+  "plan_sha256": "64e50d43bf471cb946e2f8b9ca3b4653a8fa79f9b1d8a91f96fd064fa24a60e5",
+  "selection_sha256": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242",
+  "data_manifest_sha256": {
+    "fashion": "89d98410cd118e7d67d03ea85e7c5cb0c90016ac4ebbeb67fb3a8f2e8077e679",
+    "mnist": "20bd246335bc1b4919779c0412666112cd671ab19ad22223ce47d9a5202d23bb"
+  },
+  "checks": {
+    "committed_selection_acceptance": "PASS",
+    "all872_frozen_inputs": "PASS",
+    "all9_pinned_sources": "PASS",
+    "md5_sha256_idx_decode_encoding_order": "PASS",
+    "inference_events_before_launch": 0,
+    "models_directory_before_launch": false
+  },
+  "prepared_state": {
+    "data_manifest_sha256": {
+      "fashion": "89d98410cd118e7d67d03ea85e7c5cb0c90016ac4ebbeb67fb3a8f2e8077e679",
+      "mnist": "20bd246335bc1b4919779c0412666112cd671ab19ad22223ce47d9a5202d23bb"
+    },
+    "error": "URLError(gaierror(8, 'nodename nor servname provided, or not known'))",
+    "plan_sha256": "64e50d43bf471cb946e2f8b9ca3b4653a8fa79f9b1d8a91f96fd064fa24a60e5",
+    "status": "prepared"
+  },
+  "stale_error_disposition": "error field retains attempts01/02 DNS text even though status is prepared. Historical diagnostic only; no active acquisition failure. Preserve pinned evaluator and original state bytes; no code/state edit to clear it.",
+  "independent_verification": "Require a different session from acquisition and development sessions"
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "dec28_official_test_acceptance_v1",
+  "status": "VERIFIED",
+  "scope": "Dec28 Step4.2 saved outputs, provenance, statistics and counting methodology; actual per-layer switching totals not independently regenerated",
+  "recorded_at_utc": "2026-12-26T06:26:26.293192+00:00",
+  "recommendation": "ACCEPT; no blocking findings",
+  "review_report": "docs/reviews/dec28-4.2-official-test-external-review.md",
+  "review_report_sha256": "e5e4d3cd97127ba16d476f988cc652153e6cd3d29da9d4b84179b8294f365428",
+  "original_review_snapshot": "runs/research_dec28/audit/official_test_results_review_snapshot.json",
+  "original_review_snapshot_sha256": "eb6e99337d9d78bfb11f91f352ed9988a565e2819c33dbd72215e4addc8e194c",
+  "reviewed_base_head": "b53f7ff0b33bdea9774a960a8a70be1738fee326",
+  "all_review_snapshot_hashes": 1467,
+  "reviewed_files_sha256": {
+    "dlgn/official_test.py": "7ae8440367d7b3c8faacf1f4aa74410cfa4852616b9298ff275cf56a687dbffa",
+    "scripts/evaluate_frozen_official_tests.py": "7ca12136f1c46a5fa0f9aaedb1dc0c4bbcc3e3c963d89d4bc3c6f9d89225b2b0",
+    "tests/test_official_test_evaluation.py": "40ab2f5506124360bf579721e5371411987a9b7cd73895264e73ef8d52d8596f",
+    "docs/AGENT_HANDOFF.md": "deca7eb0ab0ebb734260ef752a1d5ea96933ea0f2170c53fd36529647c0367de",
+    "docs/PROJECT_CHECKLIST.md": "ef00e00f5a40ec9718bc72d6fde3c67c0290e4d4eef691266f0e2013d99dae8e",
+    "docs/PROJECT_CONTEXT.md": "d6892b4417420084aea4ba3d483834b307237eac4d65e066937407d1fcbb870c",
+    "docs/steps/README.md": "26981821486a473755158209027f849d1f69eabdb25325d10de559b752b11439",
+    "docs/steps/dec28-4.2-official-test-evaluation.md": "cda039c33bb1d5f894e5acb26067639014763da4b6d3865fcefcfc0fe653eb83",
+    "docs/reviews/dec28-4.2-official-test-acquisition-debug.md": "7516c1b5b5a1466d30331487f5f11da488067fc5194a6e8138b01cb444549c40",
+    "results/research_dec28/step_log.md": "2e806b85adc01892514d3e7e5a06a9f303ceb6debbe9c60b449ec1c5030b091b",
+    "results/research_dec28/04_heldout/acquisition_record.json": "7daf74384494106af589c526b96b021a5948ff998f8d877ec1eff29e387a2a42",
+    "results/research_dec28/04_heldout/execution_record.json": "bb852b5a1ad6ea1b94e1ba0435a326568fe43bd19a53f201bca325aaa35690c8",
+    "results/research_dec28/04_heldout/official_test_v1/summary.json": "d2e6568f25fdc9b07936d2af68646236c6be01cccfd1a8ec1479c63a9c641dba",
+    "results/research_dec28/04_heldout/official_test_v1/summary.md": "7d7e830a0f0ee90876182564fa2e96cbf62777319bb6239adc286608ac2b7ad4",
+    "results/research_dec28/04_heldout/official_test_v1/test_registry.csv": "068b4586701991df996913d4cc4474b5ffb00b703751fa941596ed38622d31f7",
+    "results/research_dec28/04_heldout/setup_status.json": "5929179e3224102881e93fc0f832d68e61d22622e0eff63ae999935caa19344f"
+  },
+  "protected_code_data_records_sha256": {
+    "dlgn/official_test.py": "7ae8440367d7b3c8faacf1f4aa74410cfa4852616b9298ff275cf56a687dbffa",
+    "scripts/evaluate_frozen_official_tests.py": "7ca12136f1c46a5fa0f9aaedb1dc0c4bbcc3e3c963d89d4bc3c6f9d89225b2b0",
+    "tests/test_official_test_evaluation.py": "40ab2f5506124360bf579721e5371411987a9b7cd73895264e73ef8d52d8596f",
+    "docs/reviews/dec28-4.2-official-test-acquisition-debug.md": "7516c1b5b5a1466d30331487f5f11da488067fc5194a6e8138b01cb444549c40",
+    "results/research_dec28/04_heldout/acquisition_record.json": "7daf74384494106af589c526b96b021a5948ff998f8d877ec1eff29e387a2a42",
+    "results/research_dec28/04_heldout/execution_record.json": "bb852b5a1ad6ea1b94e1ba0435a326568fe43bd19a53f201bca325aaa35690c8",
+    "results/research_dec28/04_heldout/setup_status.json": "5929179e3224102881e93fc0f832d68e61d22622e0eff63ae999935caa19344f",
+    "results/research_dec28/04_heldout/official_test_v1/summary.json": "d2e6568f25fdc9b07936d2af68646236c6be01cccfd1a8ec1479c63a9c641dba",
+    "results/research_dec28/04_heldout/official_test_v1/summary.md": "7d7e830a0f0ee90876182564fa2e96cbf62777319bb6239adc286608ac2b7ad4",
+    "results/research_dec28/04_heldout/official_test_v1/test_registry.csv": "068b4586701991df996913d4cc4474b5ffb00b703751fa941596ed38622d31f7"
+  },
+  "pinned_sources_sha256": {
+    "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+    "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+    "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+    "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+    "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+    "dlgn/official_test.py": "7ae8440367d7b3c8faacf1f4aa74410cfa4852616b9298ff275cf56a687dbffa",
+    "scripts/evaluate_frozen_official_tests.py": "7ca12136f1c46a5fa0f9aaedb1dc0c4bbcc3e3c963d89d4bc3c6f9d89225b2b0",
+    "scripts/freeze_research_selection.py": "b980dbaa20674f387f6700af4ba0f9175f1013d1e92f85e54912da3c03928e0c",
+    "tests/test_official_test_evaluation.py": "40ab2f5506124360bf579721e5371411987a9b7cd73895264e73ef8d52d8596f"
+  },
+  "selection_sha256": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242",
+  "evaluation_plan_sha256": "64e50d43bf471cb946e2f8b9ca3b4653a8fa79f9b1d8a91f96fd064fa24a60e5",
+  "data_manifest_sha256": {
+    "fashion": "89d98410cd118e7d67d03ea85e7c5cb0c90016ac4ebbeb67fb3a8f2e8077e679",
+    "mnist": "20bd246335bc1b4919779c0412666112cd671ab19ad22223ce47d9a5202d23bb"
+  },
+  "external_audit": {
+    "path": "runs/research_dec28/audit/official_test_external_audit.json",
+    "sha256": "bdfa332fcc3c69d7f035b92b44a45d68183152b60f310807a40ae488fc7e821e",
+    "named_checks": 58,
+    "all_pass": true
+  },
+  "external_suite": {
+    "focused_passed": 16,
+    "focused_seconds": 1.38,
+    "passed": 542,
+    "seconds": 20.36
+  },
+  "developer_closure_suite": {
+    "passed": 542,
+    "seconds": 21.39,
+    "log": "runs/research_dec28/audit/official_test_closure_full.log",
+    "sha256": "d92dfa945231e906e20f132c2dc81a268f74f073a0b61c1b667386d54e23fb00",
+    "debug_review": "Expected full regression passes after external acceptance; actual542 passed. No code/test failure to isolate or fix. No production inference replay; all immutable artifacts match."
+  },
+  "independent_checks": {
+    "frozen_models": 20,
+    "pairs": 12,
+    "hard_score_rows": 200000,
+    "soft_logit_rows": 200000,
+    "lowest_index_hard_ties": 971,
+    "negative_accuracy_losses_retained": 4,
+    "failed_test_pairs": 0,
+    "three_summary_files": "BYTE_IDENTICAL",
+    "synthetic_scalar_oracle_cases_passed": 24,
+    "synthetic_scalar_oracle_cases_total": 24,
+    "deliberate_code_mutations_caught": 7,
+    "copied_output_corruptions_rejected": 8
+  },
+  "activity_verification": {
+    "actual_per_layer_totals_independently_replayed": false,
+    "published_reductions": "Derived from saved original-run counts; independent arithmetic/methodology review accepted, not regenerated activity.",
+    "synthetic_method_check": "Independent scalar truth-table oracle agrees24/24 cases across three networks/eight batch sizes.",
+    "layer6": "All20 saved-score-derived lower/upper bounds and parity checks pass. Wide bounds are consistency only.",
+    "layers1_to_5": "No analogous saved-score constraint or independent activity replay.",
+    "original_hard_score_agreement": "NumPy/PyTorch comparison performed in original run; reviewer inspected code without repeating inference."
+  },
+  "blocking_findings": [],
+  "nonblocking_disposition": {
+    "consistent_rehashed_activity_forgery": "--summarize can accept mutually consistent altered/rehash counts. Real reviewed artifacts are pinned by event-log metrics hash and all snapshot hashes. Event-hash comparison deferred to a future runner version; pinned code remains unchanged.",
+    "historical_dns_error": "Preserve old error field alongside status:complete; it records attempts01/02, not a current failure.",
+    "rounding": "Keep reviewed summary bytes; quote0.4775 and\u22120.0625 with four decimals in current notes.",
+    "historical_freeze_message": "Step4.1 check prints held-out remains locked; stage-specific historical text retained. Current4.2 data opened/evaluated.",
+    "once_only": "Event log, exclusive folder and hashes support one recorded run; cannot rule out an unlogged run elsewhere."
+  },
+  "preservation": {
+    "original_source_configs_outputs_changed": false,
+    "official_model_inference_during_review_or_closure": false,
+    "original_execution_setup_summary_readiness_labels": "Historical, retained verbatim; this separate acceptance is authoritative.",
+    "reviewer_independence": "Final reviewer session neither developed evaluator nor performed attempt03 acquisition; earlier acquisition ownership retained in acquisition_record.json."
+  },
+  "research_assessment": {
+    "correctness": "Saved official-test predictions/counts/checkpoints/provenance and paired statistics independently checked; bounded activity method review as above.",
+    "proxy": "Ordered settled logical gate switching, excluding mapping/glitches/routing/clock loads.",
+    "power_energy": "No new mapped, power or electrical energy evidence.",
+    "novelty_significance": "Not established; four-seed sample SD descriptive and negative losses not causal accuracy gains."
+  },
+  "remaining_human_gate": "All ten Anoop-authored literature difference notes remain PENDING; whole Step3.1 partial.",
+  "next_step": "5.1 fixed Digits C seed1/control1 matched export and bit-exactness; no seed substitution",
+  "not_in_scope": [
+    "Independent regeneration of per-layer activity totals",
+    "Proof excluding unlogged inference elsewhere",
+    "New RTL/mapping/routing/timing/glitch/power/energy",
+    "B, Fashion A, CIFAR or held-out Digits results",
+    "Statistical significance, causal accuracy improvement or verified novelty"
+  ],
+  "closure_csv_check": {
+    "expected": "Staged text has no accidental whitespace changes; frozen CSV bytes preserved.",
+    "actual": "Default git diff --cached --check returns2 and flags21 CRLF terminators in the CSV as trailing whitespace.",
+    "reproduction": "git diff --cached --check",
+    "root_cause": "Python csv.DictWriter default Excel dialect emits CRLF; all21 rows terminate CRLF with no trailing spaces/tabs. Default Git whitespace setting treats the CR as trailing whitespace.",
+    "disposition": "No source/data correction needed. Preserve reviewed CSV hash; strict check all other paths, allow CR-at-EOL only for this CSV in a command-local check. No global Git setting or artifact byte changed.",
+    "verification": {
+      "crlf_rows": 21,
+      "trailing_spaces_or_tabs": 0,
+      "reviewed_csv_sha256": "068b4586701991df996913d4cc4474b5ffb00b703751fa941596ed38622d31f7",
+      "strict_other_files_exit_code": 0,
+      "csv_cr_at_eol_check_exit_code": 0,
+      "original_default_check_exit_code": 2,
+      "closure_suite_passed": 542,
+      "closure_suite_seconds": 21.39
+    },
+    "prevention": "Use CSV-aware validation for immutable default-dialect CSV exports; do not normalize hash-pinned outputs or suppress unrelated whitespace checks."
+  }
+}

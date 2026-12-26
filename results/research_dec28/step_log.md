@@ -764,3 +764,108 @@ logs:`runs/research_dec28/audit/selection_closure_pytest.log` and
 Final post-bookkeeping-fix full suite:526 passed in21.40 s. Log:
 `runs/research_dec28/audit/selection_closure_pytest_postguard.log`.
 The immutable five-path map matches; all eleven original review hashes retained.
+
+## Dec28 Step4.2 — evaluator/setup prepared; acquisition DNS-blocked
+
+- Base `b53f7ff`; Step4.1 selection/acceptance and all872 frozen inputs unchanged.
+- New test-only module/runner and16 synthetic tests; focused16 /0.88 s,
+  preaccess full542 /22.40 s. All20 checkpoints strictly reconstructed with
+  no inference before data acquisition. Canonical once-only claim/source
+  archive prepared; exact20 models/12 pairs, no B/Fashion A expansion.
+- Acquisition attempts01/02 fail at DNS before any transfer. Attempt02 was
+  approved outside sandbox; curl exit6 and direct Python DNS reproduce the
+  failure on the frozen hosts. No local matching archives. Underlying DNS
+  cause uncertain; no source/checksum/TLS/protocol weakening or data substitute.
+- Preserve both failures/events and the claim; retry acquisition only after
+  network recovery, no reset/overwrite. Zero official archives, decoded test
+  datasets or models evaluated; no training or Digits reserved inference.
+- All1,255 prior protected hashes match before explicit mutable status updates.
+  Separate held-out setup record and walkthrough/debug/handoff prepared.
+- **READY FOR INDEPENDENT VERIFICATION for setup only. Step4.2 incomplete and
+  unverified; official evaluation blocked.** No new numerical test result,
+  hardware/power/energy or novelty claim. Human literature notes remain open;
+  unrelated presentation/rubric/notebook/study-plan files untouched/uncommitted.
+
+Final postfailure debug review: `.venv/bin/python -m pytest tests -q`
+passed542 tests in20.98 s. All872 frozen inputs and nine pinned sources match;
+only the two authorized mutable metadata files in the1,255-file before snapshot
+changed (`docs/steps/README.md`, `results/research_dec28/step_log.md`). No official
+archive, decoded test dataset or models output directory exists. Preservation
+record: `runs/research_dec28/audit/official_test_preservation_check.json`.
+
+## Dec28 Step4.2 — official evaluation finished once; fresh review required
+
+- Successful attempt03 acquisition came from the earlier independent-verifier
+  shell on direct user instruction. It participated in this step; a different
+  session must verify final outputs. Transfer/log hashes and prepared-state
+  copy: `results/research_dec28/04_heldout/acquisition_record.json`.
+- The developer rechecked all four MD5/SHA256 archives, exact decoded arrays,
+  both prepared manifests, unchanged plan64e50d43…60e5/selection a80bf515…6242,
+  nine pinned source hashes and all872 frozen inputs before inference. No model
+  starts beforehand; preinference snapshot915 hashes.
+- Ran exactly20 frozen models, sequentially, once each:20 starts/20 completions,
+  one final success event, no inference failure/retry. Saved200,000 hard score
+  rows/classes and200,000 soft-logit rows/classes. All hard scores/classes match
+  NumPy/PyTorch within that single evaluation;971 hard ties use lowest class.
+- All12 pairs pass the1pp/positive-activity-reduction rule. Means ±sample SD:
+  MNIST C0.110 ±0.156pp loss /10.159 ±0.138% reduction;
+  MNIST A secondary0.4775 ±0.1778pp /25.814 ±0.301%;
+  Fashion C−0.0625 ±0.2043pp /7.732 ±0.140%. No paired failures to omit;
+  all four negative losses and all positive losses remain. No retuning,
+  selection change, pooled extra seed or hardware-pair substitution.
+- Separate test registry plus JSON/Markdown summary; fresh saved-output-only
+  rebuild gives all three files byte for byte. Developer cross-check separately
+  computes saved counts, exact-rational pairs and sample SDs without model replay;
+  it is developer evidence, not independent review. Postrun full542 /18.97 s.
+- All915 preinference hashes unchanged except intended raw status/events.
+  All872 original frozen inputs and nine pinned sources match. Historical setup
+  snapshot/failures retained. Stale DNS error remains alongside status:complete;
+  documented as prior attempts01/02 because pinned success path leaves the key.
+- **READY FOR INDEPENDENT VERIFICATION; Step4.2 not yet verified/committed.**
+  Fresh-session review scope in handoff; no production --run/repeated inference.
+  No training, Digits reserved access, hardware/energy/significance/novelty
+  claim. All ten human literature notes remain PENDING; unrelated user files
+  remain excluded. No push.
+
+## Dec28 Step4.2 — external acceptance and closure
+
+- Fresh independent review recommends ACCEPT, no blockers:
+  `docs/reviews/dec28-4.2-official-test-external-review.md`. All1,467 snapshot
+  hashes/scoped diff match before/after at baseb53f7ff. Developer closure checked
+  the same full snapshot before metadata updates; no reviewed source/data change.
+- Saved outputs, checkpoint/data provenance, all20 starts/completions,971 ties,
+  registry and exact-rational12-pair/three-group statistics independently accepted.
+  Focused16 /1.38 s; full542 /20.36 s; three outputs rebuild byte for byte.
+- Main accepted limit: no independent model replay of per-layer switching.
+  Counting code matches a separate scalar oracle in24/24 synthetic cases;
+  layer6 score bounds/parity pass but are wide; layers1–5 have no such check.
+  Published reductions depend on the saved original-run counts. Do not label
+  those counts independently regenerated or call activity energy.
+- Seven code mutations caught; eight copied-output corruptions rejected. A
+  consistent forged/rehashed activity total can still pass --summarize; real
+  artifacts are protected by metrics event hashes and snapshot. Event-hash
+  cross-check belongs only in a future runner version, not the pinned one.
+- Old DNS error, freeze-check wording and three-decimal summary formatting kept
+  unchanged. Quote means0.4775 and−0.0625 at four decimals in current notes.
+  Once-only evidence is logged/exclusive/hash-pinned, not proof against an
+  unlogged run elsewhere. No significance/causal gain/novelty is established.
+- Separate exact-hash acceptance records current verdict and all limitations;
+  original execution/setup/summary readiness labels remain historical. No new
+  inference, training, reserved access, code/config changes or hardware work.
+- Step4.2 COMPLETE / independently VERIFIED within this stated scope. Commit
+  on main after closure checks; no push. Next5.1 retains the fixed Digits
+  C seed1/control1 pair. Ten human notes and unrelated user files stay untouched.
+
+Developer closure/transition debug review: `.venv/bin/python -m pytest tests -q`
+passed542 tests in21.39 s. Expected all tests pass; actual pass, no regression
+to isolate or fix. All10 immutable reviewed code/data/debug records remain
+unchanged; original16-path review map retained separately from mutable status
+documents. No production model inference repeated. Log:
+`runs/research_dec28/audit/official_test_closure_full.log`.
+
+Closure CSV check: default staged whitespace check flagged the21 existing
+CRLF CSV terminators. No trailing spaces/tabs or reviewed-byte changes found;
+strict checks pass for all other files, and a command-local CR-at-EOL check
+passes for the CSV only. Default csv.DictWriter dialect explains the flags.
+Pinned CSV/hash preserved; no global Git option, source or data changed. Debug:
+`runs/research_dec28/audit/official_test_closure_csv_debug.json`.

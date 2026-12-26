@@ -1,0 +1,75 @@
+{
+  "schema": "dec28_official_test_setup_v1",
+  "status": "SETUP READY FOR INDEPENDENT VERIFICATION; OFFICIAL EVALUATION BLOCKED",
+  "base_head": "b53f7ff0b33bdea9774a960a8a70be1738fee326",
+  "selection_sha256": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242",
+  "acceptance_sha256": "381c060df1bfd24dee7273efcacf97bb4f68b732a4422bef8e49aecf895242a9",
+  "evaluation_plan_path": "runs/research_dec28/04_heldout/official_test_v1/evaluation_plan.json",
+  "evaluation_plan_sha256": "64e50d43bf471cb946e2f8b9ca3b4653a8fa79f9b1d8a91f96fd064fa24a60e5",
+  "sources_sha256": {
+    "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+    "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+    "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+    "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+    "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+    "dlgn/official_test.py": "7ae8440367d7b3c8faacf1f4aa74410cfa4852616b9298ff275cf56a687dbffa",
+    "scripts/evaluate_frozen_official_tests.py": "7ca12136f1c46a5fa0f9aaedb1dc0c4bbcc3e3c963d89d4bc3c6f9d89225b2b0",
+    "scripts/freeze_research_selection.py": "b980dbaa20674f387f6700af4ba0f9175f1013d1e92f85e54912da3c03928e0c",
+    "tests/test_official_test_evaluation.py": "40ab2f5506124360bf579721e5371411987a9b7cd73895264e73ef8d52d8596f"
+  },
+  "raw_status_path": "runs/research_dec28/04_heldout/official_test_v1/status.json",
+  "raw_status_sha256": "f6d1c6ef78a794083d3f0657c09e80230da2b1fd3766e31ec39bade16d3f0712",
+  "events_path": "runs/research_dec28/04_heldout/official_test_v1/events.jsonl",
+  "events_sha256": "9b5592f82794d677d65315b3d26aba708672bb169faeb88aed815f41593ed880",
+  "frozen_models": 20,
+  "frozen_pairs": 12,
+  "preflight_checkpoints_passed": 20,
+  "official_archives_downloaded": 0,
+  "official_datasets_decoded": 0,
+  "official_models_evaluated": 0,
+  "training_steps": 0,
+  "acquisition_attempts": [
+    {
+      "log": "runs/research_dec28/audit/official_test_acquisition_attempt01.log",
+      "sha256": "06ba4cae5b5f0758926b7c2017fbfce8c1f37bbb48a1fb1e115a74e41fd72e13",
+      "result": "DNS failure before transfer",
+      "outside_sandbox": false
+    },
+    {
+      "log": "runs/research_dec28/audit/official_test_acquisition_attempt02.log",
+      "sha256": "06ba4cae5b5f0758926b7c2017fbfce8c1f37bbb48a1fb1e115a74e41fd72e13",
+      "result": "DNS failure before transfer",
+      "outside_sandbox": true
+    }
+  ],
+  "diagnostic_record": {
+    "path": "runs/research_dec28/audit/official_test_dns_diagnostics.json",
+    "sha256": "0443afde2a64cf2925d67781525ba03ac3339d0f482328c4b3a3a3605e9bb265"
+  },
+  "tests_before_access": {
+    "focused_passed": 16,
+    "focused_seconds": 0.88,
+    "full_passed": 542,
+    "full_seconds": 22.4
+  },
+  "protected_before_status_updates": {
+    "snapshot": "runs/research_dec28/audit/official_test_before_snapshot.json",
+    "files": 1255,
+    "changed": 0
+  },
+  "next_action": "Restore DNS or stage identical official gzip files with provenance; resume existing acquisition claim before --run. Never delete claim, rerun --prepare or edit pinned sources.",
+  "limitations": [
+    "Step4.2 incomplete; no test result or independent acceptance",
+    "No new hardware/power/energy/novelty evidence",
+    "Digits reserved450 untouched; CIFAR deferred",
+    "Ten human literature notes remain PENDING"
+  ],
+  "postfailure_regression": {
+    "passed": 542,
+    "seconds": 20.98,
+    "log": "runs/research_dec28/audit/official_test_postfailure_full.log",
+    "debug_review": "Same full suite passes after reproduced acquisition failure; no code/test failure or protocol change. DNS root cause remains uncertain."
+  },
+  "preservation_check": "runs/research_dec28/audit/official_test_preservation_check.json",
+  "review_snapshot": "runs/research_dec28/audit/official_test_review_snapshot.json"
+}
