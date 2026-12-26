@@ -1,4 +1,4 @@
-# Digits seed-0 A/B/C discovery — independently verified
+# Digits seed-0 A/B/C discovery — READY for independent verification
 
 - `sweep_plan_v1.json`: complete twelve-run grid, source/config/control hashes,
   fixed selection and conditional weaker-grid rule, frozen before launch.
@@ -14,7 +14,3 @@ No confirmation, final selection, official-test access, hardware or energy resul
 [Walkthrough](../../../../docs/steps/dec28-2.5-digits-discovery.md),
 [debug record](../../../../docs/reviews/dec28-2.5-digits-launch-debug.md),
 [current handoff](../../../../docs/AGENT_HANDOFF.md).
-
-External review accepted all points/choices with no blockers (476 tests).
-`review_acceptance.json` records acceptance separately from original outputs.
-A models reproduce history; A seed1–4 results are already exposed.

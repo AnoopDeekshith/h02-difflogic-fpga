@@ -562,3 +562,58 @@ Reviews: [independent setup review](../../docs/reviews/dec28-1.2-independent-rev
   A reruns are reproducibility only; preserve frozen rule, never pool extra seeds.
 - Original source/config/numeric outputs preserved; separate acceptance record.
 - No confirmation, hardware, held-out, power/energy or novelty acceptance.
+
+### Dec 25 — Step 2.6 Digits A/B/C confirmation development
+
+- **READY FOR INDEPENDENT VERIFICATION; not complete/verified.** Discovery
+  externally accepted and committed as `dba8258`, closure suite 476/20.65 s.
+- Preparation first failed before writing any output: results README closure
+  text differed from protected reviewed hash. Exact reviewed bytes restored;
+  acceptance remains separate. All protected hashes match; full post-fix suite
+  476/20.23 s before freeze/launch. Debug report included in pending review.
+- Frozen plan/configs before launch: A0.3, B0.01, C0.3, seeds1–4; matched
+  accepted controls, 60 epochs, final checkpoint, same split/encoder/architecture,
+  optimizer/initialization/wiring/orders/workload. Twelve fresh jobs complete,
+  exit0, four workers maximum, training 35.80–54.67 s each, no retry/failure.
+- A historical exposure recorded before launch; all four A model JSON files
+  reproduce step4.5 byte for byte. Reproducibility, not blind or extra seeds.
+- Mean ± sample SD: A loss1.481 ±1.171 pp / reduction16.715 ±0.806%, 1/4 within
+  1 pp; B loss0.093 ±1.224 / reduction1.620 ±0.631%, 3/4; C loss−0.185 ±0.642 /
+  reduction3.856 ±0.404%, 4/4. Only C passes fixed all-seeds rule. No retuning.
+  Four failed-budget seeds and four negative losses retained; seed0 excluded.
+- Developer checker verifies all3,240 candidate +1,080 control score rows,
+  layer/total activity, source/config/launch/archive hashes, checkpoints/JSON,
+  soft/hard inference, 660 Adam updates, all orders/schedules/penalty arithmetic
+  and C warm-up. Two fresh builds reproduce all three files byte for byte.
+- Sixteen focused tests passed in1.45 s; full suite492 passed in48.94 s.
+  All89 prior registry rows/cells and byte prefix unchanged; twelve complete
+  rows added;36 derived cells filled only in new rows; raw rows unchanged.
+- [Walkthrough](../../docs/steps/dec28-2.6-digits-confirmation.md),
+  `03_confirmatory/digits_v1/`, raw models/logs/manifests under analogous runs
+  root; manual independent-review snapshot and scope in shared handoff.
+- Validation logical activity only. No final software method/hardware pair,
+  held-out test, new RTL/mapped/routed/timing/glitch, power/energy, significance,
+  causal gain or novelty claim. After acceptance/commit: baseline gate1.5,
+  literature3.1, selection4.1/held-out4.2, hardware5.1–5.5 and final audit/freeze.
+
+### Dec 25 — Step 2.6 Digits confirmation acceptance
+
+- External review VERIFIED, no blockers; all six checks accepted. All 1,170
+  snapshot hashes, HEAD dba8258 and scoped diff match before/after review.
+- Independent evaluator matched 3,240 candidate and 1,080 control score rows,
+  classes/ties, switching; all 16 checkpoints, orders/schedules/Adam660, launch
+  freeze, penalty probe, 89+12 registry rows/36 cells and README restoration.
+- Fresh checker outputs byte-identical; focused16 /0.52 s, full492 /20.31 s.
+- All failures and negative losses retained. Only C passes frozen strict rule;
+  losses +1,+1,−2,−2 predictions out of270. A/control exact historical repeats,
+  never extra seeds. Logical switching only; no energy/significance/novelty.
+- Separate review_acceptance.json preserves original reviewed hashes/outputs.
+  Readiness labels inside protected results remain historical provenance.
+- Reviewer authored none of this implementation/config/results and used the
+  same second-shell session as baseline/discovery; report discloses this.
+- Next bounded gate: Step1.5 baseline-quality/protocol table. Literature3.1,
+  selection4.1/tests4.2, hardware5.1–5.5 and final audit remain open.
+
+Developer transition/debug review: `.venv/bin/python -m pytest tests -q`
+passed **492 tests in 20.70 s**; no failure to reproduce/isolate or fix.
+Log: `runs/research_dec28/audit/digits_confirmation_closure_pytest.log`.

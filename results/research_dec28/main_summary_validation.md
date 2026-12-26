@@ -23,8 +23,29 @@ Discovery seed 0 is separate. Method C uses warm-up/ramp/hold; numeric coefficie
 | Remaining coverage | Status |
 |---|---|
 | CIFAR-10 A/B/C | Deferred for compute/deadline; no result |
-| New Digits A/B/C hardware anchor | Controls independently verified; twelve-point Digits discovery READY for review, confirmation pending. Historical control duplicates are not extra seeds |
+| New Digits A/B/C hardware anchor | Controls/discovery independently verified (`dba8258`); twelve confirmation runs independently verified (492 tests /20.31 s). Historical A/control duplicates are reproducibility only |
 | Held-out test | Locked until validation selection/hash freeze (Step 4) |
 | New mapped/routed/power/energy pair | Pending Step 5 |
 
 No final method selected here. Statistical significance, causal gains, mapped activity, energy and novelty are unestablished.
+
+## Digits confirmation — independently verified
+
+[External review](../../docs/reviews/dec28-2.6-digits-confirmation-external-review.md)
+accepts all six checks with no blockers. Original numeric summary remains unchanged.
+
+Separate from the accepted MNIST/Fashion rows above. Source:
+`03_confirmatory/digits_v1/confirmation_v1/summary.json`. Four paired seeds,
+validation 270 images; mean ± sample SD. Frozen discovery coefficients, no retuning.
+
+| Method | Coefficient | Accuracy loss (pp) | Logical switching reduction (%) | Seeds ≤1 pp | Strict all-seeds rule |
+|---|---:|---:|---:|:---:|:---:|
+| A | 0.3 | 1.481 ±1.171 | 16.715 ±0.806 | 1/4 | fail |
+| B | 0.01 | 0.093 ±1.224 | 1.620 ±0.631 | 3/4 | fail |
+| C | 0.3 | −0.185 ±0.642 | 3.856 ±0.404 | 4/4 | pass |
+
+A reproduces historically exposed step4.5 exactly; not new independent seeds
+or blind confirmation. All four failing seeds and four negative losses retained.
+C's small learned-gate reduction needs hardware testing; no mapped/routed,
+power/energy, significance, causal accuracy gain or novelty result. No final
+software method or hardware pair selected; official tests remain locked.

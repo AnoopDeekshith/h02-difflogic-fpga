@@ -1,0 +1,31 @@
+{
+  "dataset": "Digits-sklearn-bundled",
+  "width": 1000,
+  "depth": 4,
+  "tau": 10.0,
+  "n_classes": 10,
+  "batch_size": 100,
+  "learning_rate": 0.01,
+  "optimizer": "Adam",
+  "threads": 1,
+  "device": "cpu",
+  "thresholds": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "partition_seed": 0,
+  "split_seed": 0,
+  "reserved_fraction": 0.25,
+  "validation_fraction": 0.2,
+  "eval_batch_size": 256,
+  "checkpoint_rule": "final epoch; no early stopping or test selection",
+  "protocol_id": "dec28-digits-penalty-v1",
+  "run_role": "confirmatory",
+  "seed": 1,
+  "epochs": 60,
+  "method": "batch_mean",
+  "schedule": "constant",
+  "lambda": 0.3,
+  "control_run_id": "digits-s1-baseline01"
+}

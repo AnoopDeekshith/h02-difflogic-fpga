@@ -10,6 +10,31 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec 25 — Digits confirmation independently VERIFIED, no blockers.**
+[External review](reviews/dec28-2.6-digits-confirmation-external-review.md)
+accepts all six checks, independent evaluator and 1,170 before/after hashes.
+Independent suite: **492 passed in 20.31 s**, focused16 /0.52 s.
+Original plans/config/numeric evidence preserved; separate acceptance record.
+C loses +1,+1,−2,−2 correct predictions; the budget is coarse at 270 images.
+Discovery accepted/committed as `dba8258`; closure suite 476 passed in 20.65 s.
+Twelve frozen A0.3/B0.01/C0.3 seed1–4 runs completed 60 epochs, exit0;
+sources/controls unchanged. Developer checks match all 3,240 candidate and
+1,080 control score rows/classes, activity, checkpoints and schedules; fresh
+checker builds reproduce byte for byte. Full suite: **492 passed in 48.94 s**.
+C: **3.856 ±0.404% logical switching reduction**, accuracy loss **−0.185 ±0.642 pp**,
+4/4 within 1 pp. A:16.715% /1.481 pp, 1/4; B:1.620% /0.093 pp, 3/4.
+All four failed-budget seeds and four negative losses retained. Only C passes
+the frozen strict rule. All four A models exactly reproduce historical step4.5;
+these are exposed reproducibility checks, not extra seeds or blind confirmation.
+All 89 prior registry rows/cells unchanged; twelve complete rows added.
+Prelaunch guard caught a closure README/hash mismatch; exact reviewed bytes
+restored before freeze/training, post-fix suite 476 passed in 20.23 s.
+[Debug report](reviews/dec28-2.6-digits-preparation-debug.md) and exact README
+restoration were independently accepted.
+No final method/pair selected, tests opened, RTL or energy claim. See
+[walkthrough](steps/dec28-2.6-digits-confirmation.md) and [handoff](AGENT_HANDOFF.md).
+Quality table1.5, literature3.1, selection/held-out and hardware remain open.
+
 **Dec 25 — Digits discovery independently VERIFIED, no blockers.**
 [External review](reviews/dec28-2.5-digits-discovery-external-review.md) accepts
 all twelve seed-0 models, frozen choices A0.3/B0.01/C0.3, penalty gradients,
