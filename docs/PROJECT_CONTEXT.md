@@ -10,6 +10,33 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec25 — Step4.1 selection/hash freeze independently VERIFIED, no blockers.**
+[External review](reviews/dec28-4.1-selection-external-review.md) independently
+re-derives the full decision; all1,763 hashes and scoped diff match before/after.
+Focused19 /0.02 s; full526 /21.28 s. Selection SHA256 a80bf515…6242 unchanged;
+separate exact-hash acceptance recorded. Current20-model test scope retained,
+no B/Fashion A addition. Official files not opened; hash-pinning due in4.2.
+Summary prose independently checked; hard-coded eligibility flag correct for
+this cohort and retained with frozen code. Small hardware margin never licenses
+seed substitution. All ten human difference notes remain open.
+Bounded literature evidence committed as `fc0a908`; all ten Anoop-authored notes
+remain open. At explicit request proceed with selection preparation. C0.3 is the
+common method (4/4 validation seeds on each dataset); MNIST A0.1 is separately
+retained as the stronger eligible dataset-specific activity endpoint. Fashion/
+Digits local winners C. Freeze `results/selection.json`:48 model inventory,
+36 pairs/nine groups, all seven failures/gains retained,28 selected model/config/
+checkpoint records,20 future official-test models (MNIST controls+C+A; Fashion
+controls+C),872 input hashes. Fixed hardware pair Digits C seed1/control1 at
+12MHz,UP5K-SG48,head-only pipeline,270 ordered validation inputs,placement1–3.
+No best-seed fallback. First reader attempt failed before file creation on a
+Digits soft-count summary schema difference; fixed with format-aware count/
+percentage checks, logs retained. Focused19 /0.38 s; full526 /22.79 s; read-only
+freeze reproduces, integrity probes fail closed,1,240 earlier artifacts unchanged.
+No training/model loading or held-out/reserved inference. Official tests locked
+and unopened after acceptance; no new hardware/energy/novelty evidence.
+See [walkthrough](steps/dec28-4.1-validation-selection-freeze.md), [debug](reviews/dec28-4.1-selection-debug.md)
+and [handoff](AGENT_HANDOFF.md).
+
 **Dec 25 — Step3.1 source evidence independently VERIFIED, no blockers.**
 [External report](reviews/dec28-3.1-literature-external-review.md) accepts all ten
 primary papers and1,232 snapshot hashes; full507 /21.62 s. Reviewer archived

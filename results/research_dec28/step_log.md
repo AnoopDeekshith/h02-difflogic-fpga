@@ -703,3 +703,64 @@ Log: `runs/research_dec28/audit/baseline_quality_closure_pytest.log`.
 Developer closure/transition debug review: `.venv/bin/python -m pytest tests -q`
 passed507 tests in19.77 s; no failure to isolate/fix. Log:
 `runs/research_dec28/audit/literature_closure_pytest.log`.
+
+### Dec25 — Step4.1 validation selection/hash freeze development
+
+- **READY FOR INDEPENDENT VERIFICATION; not accepted/complete.** Basefc0a908
+  records bounded literature source acceptance. Ten own-word notes still open;
+  Anoop explicitly requested proceeding without silently completing3.1.
+- Metadata-only builder checks committed acceptance records,48 raw model/
+  checkpoint/metadata manifests, frozen configs, integer counts, initialization/
+  wiring/training settings/order and validation input/order pairing. No model
+  loading, training, registry editing or test/reserved inference.
+- Nine groups/36 pairs, exact all-seeds1pp and positive-reduction rule. Common
+  method C0.3; dataset winners MNIST A0.1/Fashion C0.3/Digits C0.3. MNIST A
+  retained secondary; no universal-best or blind-confirmation claim. All seven
+  failures/gains retained; seed0 and historical duplicate seed pooling excluded.
+- results/selection.json freezes policy/time/baseHEAD,48 inventory/28 selected
+  model/config/checkpoint records and872 input hashes. Future official scope:
+ 20 unique models,12 pairs; each control evaluated once. Official tests locked
+  until separate independent acceptance pins exact selection hash. No Digits
+  reserved450 or CIFAR test jobs. Test ledger must preserve frozen inputs.
+- Hardware: fixed Digits C seed1/control1,UP5K-SG48,12MHz,head-only pipeline,
+  all270 ordered validation inputs,placement seeds1–3; no automatic fallback.
+- First attempt KeyError soft_correct before freeze creation: Digits candidate
+  summary retains percentage rather than integer. Fixed format-aware checks
+  against raw/final counts; failed log and successful attempt02 preserved.
+- Focused post-fix19 /0.38 s; full526 /22.79 s. Read-only freeze reproduces;
+  fresh readable-summary rebuild byte-identical; separate raw arithmetic all
+  nine groups matches. Four copied-freeze edits/injected checkpoint-digest probe
+  rejected; overwrite refused with original unchanged.1,240 earlier artifacts
+  unchanged. Debug report/independent fix review included in next handoff.
+- No new held-out generalization, RTL/mapped/routed/timing/power/energy,
+  significance, causal accuracy gain or verified novelty. Await manual review.
+
+### Dec25 — Step4.1 selection/hash freeze acceptance
+
+- Independently VERIFIED, no blockers. Reviewer authored none of the code/data/
+  documents and independently re-derived every decision field without importing
+  the builder. Property-selected48 models/36 pairs/nine groups, seven failures,
+ 28 selected and20 future official-test models all agree.
+- All1,763 hashes/scoped diff atfc0a908 match before/after review. Freeze
+  a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242
+  unchanged; separate acceptance record pins it. Scripts/tests/JSON/summary/debug
+  keep original reviewed bytes/readiness labels.
+- Independent focused19 /0.02 s; full526 /21.28 s. Ten damaged freeze copies,
+  eight injected file hashes and overwrite refusal checked. Initial probe false
+  flag was build-only coverage; full-check recheck confirms rejection.
+- Frozen20-model scope retained; no B/Fashion A extension. Step4.2 must pin
+  official files/decoded inputs/order on first access and preserve validation
+  registry/872 inputs via separate held-out ledger. No tests opened by closure.
+- Summary prose independently verified; current hard-coded hardware flag correct
+  and retained. Fixed seed1 persists even if mapping removes logical savings.
+- All ten Step3.1 notes remain open; unrelated presentation/rubric/notebook/plan
+  files excluded. No new held-out, hardware/energy, significance or novelty result.
+
+Developer closure/transition debug review: `.venv/bin/python -m pytest tests -q`
+passed526 tests in20.25 s, no regression failure. Read-only freeze check PASS;
+logs:`runs/research_dec28/audit/selection_closure_pytest.log` and
+`runs/research_dec28/audit/selection_closure_freeze_check.log`.
+
+Final post-bookkeeping-fix full suite:526 passed in21.40 s. Log:
+`runs/research_dec28/audit/selection_closure_pytest_postguard.log`.
+The immutable five-path map matches; all eleven original review hashes retained.

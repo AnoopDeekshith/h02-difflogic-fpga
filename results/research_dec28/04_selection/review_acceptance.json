@@ -1,0 +1,120 @@
+{
+  "schema": "dec28_selection_acceptance_v1",
+  "status": "VERIFIED",
+  "scope": "Dec28 Step4.1 validation selection/hash freeze only",
+  "recorded_at": "2026-12-26T05:16:01.888360+00:00",
+  "selection_path": "results/selection.json",
+  "selection_sha256": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242",
+  "review_report": "docs/reviews/dec28-4.1-selection-external-review.md",
+  "review_report_sha256": "ef0d4a2ac92c50779dd49a329858c5630a2a3134188c6eeadfe0981c47d76114",
+  "original_review_snapshot": "runs/research_dec28/audit/selection_review_snapshot.json",
+  "original_review_snapshot_sha256": "4e20b7487ddc872c04d3ec3577df6f4ed250fe2fce79a1ac01312d06faee82bf",
+  "reviewed_base_head": "fc0a90873e611c2935b4735a53fa4a6d7b6ff77d",
+  "reviewed_files_sha256": {
+    "docs/AGENT_HANDOFF.md": "02b1ac9d9c6b1a190615813b24da38860c8dd72441169eecfa6501ab3841e40e",
+    "docs/PROJECT_CHECKLIST.md": "58dfb430f5af05cc850d3cc0ab0d24ea6b68e1336cdf45964bceb68fe0cd97de",
+    "docs/PROJECT_CONTEXT.md": "680ce099a4cc03ab3070de6018cb40c9a92a1e5fc2947c8bb7400876108a189a",
+    "docs/reviews/dec28-4.1-selection-debug.md": "f0e08d1ea39829518a5beb5ecddca99b653219cf5efaa62654c473d3f626955e",
+    "docs/steps/README.md": "c75b513e862e8ed7c0bded2e145dda8fc3c63d7a08c75550663c16f5efc1207c",
+    "docs/steps/dec28-4.1-validation-selection-freeze.md": "0b0679a6ed5e10ac801c574c3776996e1848150df0a32d37742495ea9848233e",
+    "results/research_dec28/04_selection/selection_summary.md": "39d7cd956bcedea3d962a2bd07cc421f0bce6210b07db23d54d90345271d420f",
+    "results/research_dec28/step_log.md": "010fa664864ee72b53c427310cde98e7d9ca23867dd1057051885232702d5f54",
+    "results/selection.json": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242",
+    "scripts/freeze_research_selection.py": "b980dbaa20674f387f6700af4ba0f9175f1013d1e92f85e54912da3c03928e0c",
+    "tests/test_research_selection_freeze.py": "10c62034de7e3edd0c93044ff6ae9625679a2473719b2880af721f73d96a5444"
+  },
+  "protected_code_config_results_sha256": {
+    "scripts/freeze_research_selection.py": "b980dbaa20674f387f6700af4ba0f9175f1013d1e92f85e54912da3c03928e0c",
+    "tests/test_research_selection_freeze.py": "10c62034de7e3edd0c93044ff6ae9625679a2473719b2880af721f73d96a5444",
+    "results/selection.json": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242",
+    "results/research_dec28/04_selection/selection_summary.md": "39d7cd956bcedea3d962a2bd07cc421f0bce6210b07db23d54d90345271d420f",
+    "docs/reviews/dec28-4.1-selection-debug.md": "f0e08d1ea39829518a5beb5ecddca99b653219cf5efaa62654c473d3f626955e"
+  },
+  "external_suite": {
+    "focused_passed": 19,
+    "focused_seconds": 0.02,
+    "passed": 526,
+    "seconds": 21.28
+  },
+  "independent_recompute": {
+    "models": 48,
+    "pairs": 36,
+    "groups": 9,
+    "failed_budget_cases": 7,
+    "selected_models": 28,
+    "official_test_models": 20,
+    "official_test_pairs": 12,
+    "all_snapshot_hashes": 1763
+  },
+  "blocking_findings": [],
+  "nonblocking_disposition": {
+    "test_scope": "Keep exactly the frozen20 selected models. B and Fashion A excluded; any expansion requires a separately reviewed amendment before opening tests.",
+    "hardware_margin": "Fixed seed1 remains unchanged even if3.66% logical reduction attenuates or disappears after mapping. Preserve failures/noise; no seed substitution.",
+    "summary_narrative": "Rebuild proves table/hash rendering, not hard-coded prose; reviewer independently checked all narrative against the recomputed decision. Existing reviewed summary bytes retained.",
+    "test_file_hashes": "Not pinned in Step4.1. Step4.2 must record official archive/decoded-data/input-order identities when first opened; no test files opened at closure.",
+    "hardcoded_validation_flag": "True is correct for this accepted C cohort. Keep frozen builder unchanged; derive from eligibility in a future separately versioned implementation.",
+    "probe_log": "Initial reviewer all_ok false was probe coverage: hash-recorded fields require --check; second log independently verifies rejection."
+  },
+  "frozen_test_model_ids": [
+    "fashion-s1-C-l0.3",
+    "fashion-s1-ctrl-l0",
+    "fashion-s2-C-l0.3",
+    "fashion-s2-ctrl-l0",
+    "fashion-s3-C-l0.3",
+    "fashion-s3-ctrl-l0",
+    "fashion-s4-C-l0.3",
+    "fashion-s4-ctrl-l0",
+    "mnist-s1-A-l0.1",
+    "mnist-s1-C-l0.3",
+    "mnist-s1-ctrl-l0",
+    "mnist-s2-A-l0.1",
+    "mnist-s2-C-l0.3",
+    "mnist-s2-ctrl-l0",
+    "mnist-s3-A-l0.1",
+    "mnist-s3-C-l0.3",
+    "mnist-s3-ctrl-l0",
+    "mnist-s4-A-l0.1",
+    "mnist-s4-C-l0.3",
+    "mnist-s4-ctrl-l0"
+  ],
+  "hardware_pair": {
+    "candidate": "digits-s1-C-l0.3",
+    "control": "digits-s1-baseline01",
+    "seed": 1
+  },
+  "heldout_evaluated": false,
+  "official_test_files_sha256": null,
+  "remaining_human_gate": "Step3.1: all ten Anoop-authored difference notes remain PENDING; not accepted or filled by this record",
+  "not_in_scope": [
+    "Step4.2 execution/results",
+    "new RTL/mapping/routing/timing/glitch/power/energy",
+    "statistical significance",
+    "causal accuracy gain",
+    "verified novelty"
+  ],
+  "developer_closure_suite": {
+    "passed": 526,
+    "seconds": 21.4,
+    "log": "runs/research_dec28/audit/selection_closure_pytest_postguard.log",
+    "debug_review": "After correcting mutable step-log classification, full suite passes; all original review hashes retained and five immutable artifacts unchanged."
+  },
+  "developer_closure_freeze_check": {
+    "status": "PASS",
+    "log": "runs/research_dec28/audit/selection_closure_freeze_check.log",
+    "selection_sha256": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242"
+  },
+  "closure_guard_disposition": {
+    "expected": "All frozen code/test/selection/summary/debug hashes match the reviewed snapshot.",
+    "actual": "Initial closure guard flagged results/research_dec28/step_log.md after the authorized acceptance log append.",
+    "root_cause": "Broad results/ prefix incorrectly classified the mutable step log as an immutable numerical artifact.",
+    "fix": "Use explicit immutable paths; original reviewed_files_sha256 and review snapshot retain all eleven original hashes, including the prior step log. No frozen-input hash changed.",
+    "verification": "All five immutable hashes match; mutable closure docs are recorded separately; post-fix full suite recorded below.",
+    "prevention": "Explicit immutable path allowlist; keep mutable status/log text separate from frozen numerical outputs."
+  },
+  "developer_closure_suite_before_metadata_fix": {
+    "passed": 526,
+    "seconds": 20.25,
+    "log": "runs/research_dec28/audit/selection_closure_pytest.log",
+    "debug_review": "Expected all tests pass; actual526 passed, no failure to isolate/fix."
+  }
+}
