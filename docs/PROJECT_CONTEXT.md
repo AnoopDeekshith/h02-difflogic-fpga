@@ -1,7 +1,7 @@
 # H02 Project Context
 
 Background for anyone (or any AI assistant) working in this repo.
-Last updated: Dec 25, 2026 (December research continuation below).
+Last updated: Dec 26, 2026 (December research continuation below).
 
 ## Current execution plan — December 28 freeze
 
@@ -44,12 +44,25 @@ acquisition session did not perform final independent verification; attempt03
 ownership and both DNS failures remain recorded. Historical error/status/
 readiness labels retained in pinned originals, with separate acceptance.
 All ten human literature notes remain PENDING. Fixed Digits C seed1/control1
-hardware pair unchanged. Next is5.1 after acceptance commit; no training,
-reserved-data inference, RTL or push during closure.
+hardware pair unchanged. At Step4.2 closure, Step5.1 was next; Step5.1 is now
+accepted and Step5.2 is under review. No training,
+reserved-data inference, or push during Step4.2 closure.
 See [walkthrough](steps/dec28-4.2-official-test-evaluation.md),
 [summary](../results/research_dec28/04_heldout/official_test_v1/summary.md),
 [acceptance](../results/research_dec28/04_heldout/review_acceptance.json)
 and [handoff](AGENT_HANDOFF.md).
+
+**Dec26 — Step5.2 mapped activity COMPLETE / independently accepted within
+scope.** On the same 270 validation vectors at 12MHz/II=1, RTL learned-gate changes are
+379,602 (control) and365,710 (C), and zero-delay mapped net-bit changes are
+398,626 and394,112 (−1.132%). LUT4 counts are2,908 and2,867. This is a
+standalone-core digital activity/resource proxy, not physical power or energy.
+The total difference tracks fewer mapped nets: average changes per net are
+111.817 (control) and111.868 (C), and per LUT4 are117.021 and117.069. See
+[walkthrough](steps/dec28-5.2-mapped-activity.md),
+[review](reviews/dec28-5.2-mapped-activity-external-review.md), and
+[tracked evidence](../results/research_dec28/05_hardware/step52_mapped_activity_evidence.json).
+No physical power or energy result.
 
 **Dec25 — Step4.1 selection/hash freeze independently VERIFIED, no blockers.**
 [External review](reviews/dec28-4.1-selection-external-review.md) independently

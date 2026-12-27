@@ -197,7 +197,8 @@ def _validate_mapped_ports(folder, params, n, events, mapped, ledger):
                 markers_and_full_port_schedule_verified=True)
 
 
-def capture(baseline_capture_dir):
+def capture(baseline_capture_dir, comparison_note=(
+        'Historical exploratory baseline is not matched retrained control')):
     baseline = Path(baseline_capture_dir).resolve()
     folder = Path(tempfile.mkdtemp(prefix='mapped-activity.', dir=baseline.parent))
     report = folder/'result.json'
@@ -285,7 +286,7 @@ def capture(baseline_capture_dir):
                                     complete_burst_note='(first data drive - 1 ps, final output check]; includes fill and output drain; diagnostic total, not energy denominator'),
                       limits=['Zero-delay primitive simulation does not establish physical glitches or energy',
                               'Fresh standalone core mapping is not archived flattened routed UART board netlist',
-                              'Historical exploratory baseline is not matched retrained control',
+                              comparison_note,
                               'No routed timing, physical power, energy or novelty claim'],
                       files_sha256={name:digest(folder/name) for name in sorted(files)})
     except Exception as exc:

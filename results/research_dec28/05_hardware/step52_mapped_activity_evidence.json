@@ -1,0 +1,183 @@
+{
+  "schema": "dec28_step52_mapped_activity_evidence_v1",
+  "status": "accepted_within_stated_scope",
+  "review": {
+    "report": "docs/reviews/dec28-5.2-mapped-activity-external-review.md",
+    "report_sha256": "78e8ad306f684b5331276227d61f72149b636c908fcd7738ac9bb9a6fed0d9f4",
+    "snapshot": "runs/research_dec28/audit/step52_review_snapshot.json",
+    "snapshot_sha256": "3e4c7639e99015a975f79ca9a55b33a64719f2d4ba2ca0fba79589b834629dd1",
+    "reviewed_base_head": "57bc004",
+    "snapshot_hashes_checked": 152,
+    "independent_test_suite_passed": 542,
+    "independent_oracle": {
+      "rtl_layer_states_checked_per_model": 1080,
+      "rtl_layer_state_mismatches": 0,
+      "mapped_nets_checked": {
+        "digits-s1-baseline01": 3565,
+        "digits-s1-C-l0.3": 3523
+      },
+      "mapped_net_toggle_mismatches": 0,
+      "mapped_netlist_output_errors": 0,
+      "mapped_burst_categories_reconciled": true
+    },
+    "dispositions": {
+      "tracked_evidence": "This file records the accepted result and artifact hashes.",
+      "per_net_interpretation": "Walkthrough now states the total reduction tracks fewer nets; average activity per net/LUT is essentially unchanged.",
+      "runner_debug_note": "Removed fixed debug_record from pair_summary; history remains in the step log.",
+      "mapped_manifest_context": "Step 5.2 manifests now identify this as a matched control/candidate comparison."
+    }
+  },
+  "selection_sha256": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242",
+  "selection_hardware_pair": {
+    "control": "digits-s1-baseline01",
+    "candidate": "digits-s1-C-l0.3",
+    "seed": 1,
+    "eval_order_id": "2447bda6e683b0f129e85a77d093127e5ad03077f1cc4313f4c794df82bb05c9",
+    "validation_input_sha256": "5f48bc1d38f0a8d325e1ef5e7b1ea5c1ef3ce5727006d510092b7f6b10c15131",
+    "n_validation": 270,
+    "clock_hz": 12000000,
+    "initiation_interval_cycles": 1,
+    "design": "standalone head-only three-stage core; UART excluded"
+  },
+  "toolchain": {
+    "yosys": {
+      "path": "/opt/homebrew/Cellar/yosys/0.63/bin/yosys",
+      "sha256": "11b91086104c474194593d6af145b0c19ac2f67e223931c2b6175fa3f0305ed6",
+      "version": "Yosys 0.63 (git sha1 70a11c6bf0e8dd669f56c7da3587f78b405138e2, clang++ 17.0.0 -fPIC -O3)"
+    },
+    "synthesis_command": "read_verilog -sv dlgn_top.sv; synth_ice40 -device u -top dlgn_top -json mapped.json; stat",
+    "simulator": "Icarus Verilog 13.0"
+  },
+  "results": {
+    "rtl_learned_gate_change_reduction_pct": 3.659622446667826,
+    "mapped_total_change_reduction_pct": 1.1323897588215521,
+    "lut4_reduction_pct": 1.4099037138927097,
+    "control_to_candidate_mapped_toggles_per_inference": [
+      1476.3925925925926,
+      1459.674074074074
+    ],
+    "models": {
+      "digits-s1-baseline01": {
+        "validation_correct": 248,
+        "validation_total": 270,
+        "tied_score_rows": 1,
+        "rtl_learned_gate_changes": 379602,
+        "rtl_learned_gate_opportunities": 1076000,
+        "rtl_changes_per_gate_per_image_pair": 0.3527899628252788,
+        "rtl_numpy_all_layer_states_and_transition_masks_match": true,
+        "mapped_primitive_counts": {
+          "SB_CARRY": 123,
+          "SB_DFF": 334,
+          "SB_DFFSR": 5,
+          "SB_LUT4": 2908
+        },
+        "mapped_unique_net_bits": 3565,
+        "mapped_net_bits_by_driver_category": {
+          "carry": 123,
+          "clock": 1,
+          "control": 2,
+          "data_input": 192,
+          "ff": 339,
+          "lut": 2908
+        },
+        "mapped_burst_known_net_changes": 398626,
+        "mapped_burst_unknown_changes": 0,
+        "mapped_changes_per_completed_inference": 1476.3925925925926,
+        "mapped_changes_by_driver_category": {
+          "carry": 14379,
+          "clock": 544,
+          "control": 3,
+          "data_input": 13097,
+          "ff": 30306,
+          "lut": 340297
+        },
+        "mean_changes_per_unique_net_bit": 111.81654978962132,
+        "mean_lut_output_changes_per_lut4": 117.02097661623108,
+        "all_270_mapped_score_class_rows_match": true,
+        "mapped_manifest_sha256": "959374017f9f7a5953d9b2d12afbf740091c355e2daf758a53b7e6c9fe94746b",
+        "mapped_artifacts_sha256": {
+          "mapped.json": "0b4e394ad69617f939a0936b82ffdc88223b4e602ffedc871b856f18c41c9647",
+          "net-ledger.json": "48964a244f57de352d8ffae04d6808d48262892abda9624127615f1eaf22a7d6",
+          "mapped.vcd": "827e92b6f27962d824710e5997b3724927076ce98caf111e84e09fe6d095d515",
+          "synth.log": "7280e6cbc2ceb9a01ffd61f9db171da96c9aa8d569c73338d68c26b91bb94a5d",
+          "sim.log": "ccd1092748885a74952f7dff70ce56c1784a7c8efbf341ed4e1970114e924456"
+        },
+        "rtl_capture_manifest_sha256": "4410f6471e9cb2ec5e6cbdf74760edcbd4359479ab6bc468a01c48370ec32f55",
+        "rtl_numpy_analysis_manifest_sha256": "bf91cf82490c2a07813798e69b55dc36c59a60088b931077994667e328cdd15c",
+        "mapped_manifest_limit_note": "Matched Step 4.1 control/candidate pair; same frozen validation order and synthesis settings",
+        "reviewed_run_mapped_json_sha256": "0b4e394ad69617f939a0936b82ffdc88223b4e602ffedc871b856f18c41c9647",
+        "reviewed_run_net_ledger_sha256": "48964a244f57de352d8ffae04d6808d48262892abda9624127615f1eaf22a7d6",
+        "closure_run_mapped_json_matches_reviewed_run": true
+      },
+      "digits-s1-C-l0.3": {
+        "validation_correct": 247,
+        "validation_total": 270,
+        "tied_score_rows": 5,
+        "rtl_learned_gate_changes": 365710,
+        "rtl_learned_gate_opportunities": 1076000,
+        "rtl_changes_per_gate_per_image_pair": 0.33987918215613383,
+        "rtl_numpy_all_layer_states_and_transition_masks_match": true,
+        "mapped_primitive_counts": {
+          "SB_CARRY": 123,
+          "SB_DFF": 333,
+          "SB_DFFSR": 5,
+          "SB_LUT4": 2867
+        },
+        "mapped_unique_net_bits": 3523,
+        "mapped_net_bits_by_driver_category": {
+          "carry": 123,
+          "clock": 1,
+          "control": 2,
+          "data_input": 192,
+          "ff": 338,
+          "lut": 2867
+        },
+        "mapped_burst_known_net_changes": 394112,
+        "mapped_burst_unknown_changes": 0,
+        "mapped_changes_per_completed_inference": 1459.674074074074,
+        "mapped_changes_by_driver_category": {
+          "carry": 14488,
+          "clock": 544,
+          "control": 3,
+          "data_input": 13097,
+          "ff": 30342,
+          "lut": 335638
+        },
+        "mean_changes_per_unique_net_bit": 111.86829406755606,
+        "mean_lut_output_changes_per_lut4": 117.06941053365888,
+        "all_270_mapped_score_class_rows_match": true,
+        "mapped_manifest_sha256": "f440ab2b84ae6db79c0601283a46dbd7345fd0ba0d644ec89331e1ce5a6a9aa5",
+        "mapped_artifacts_sha256": {
+          "mapped.json": "0a518079dd545543cbab8bb80234591b376643da7f87d4baa043f071f59f055f",
+          "net-ledger.json": "b9bd484c8177019dd75e55bf982432bc3c8d86ae0a57a35bb71ea73538d6d458",
+          "mapped.vcd": "ea2df8b8af6b850008306a7ae9e442f6118a0fe429994a0062294803ea2387c9",
+          "synth.log": "417c280617f7ae860da67eac61a40a3d5c01808384af05c8daf41e078e0a7121",
+          "sim.log": "ccd1092748885a74952f7dff70ce56c1784a7c8efbf341ed4e1970114e924456"
+        },
+        "rtl_capture_manifest_sha256": "94cd2013f40fbc7457293f7f3e85b57202c260df991cd40bc66e844d0afbb468",
+        "rtl_numpy_analysis_manifest_sha256": "4b1c57a4a15d39dae69dda38b4550abe9964f9a0dfb370b7c15bdd709f967d55",
+        "mapped_manifest_limit_note": "Matched Step 4.1 control/candidate pair; same frozen validation order and synthesis settings",
+        "reviewed_run_mapped_json_sha256": "0a518079dd545543cbab8bb80234591b376643da7f87d4baa043f071f59f055f",
+        "reviewed_run_net_ledger_sha256": "b9bd484c8177019dd75e55bf982432bc3c8d86ae0a57a35bb71ea73538d6d458",
+        "closure_run_mapped_json_matches_reviewed_run": true
+      }
+    }
+  },
+  "artifact_provenance": {
+    "independently_reviewed_run": "runs/research_dec28/05_hardware/step52_mapped_pair_repro03",
+    "reviewed_pair_summary_sha256": "72f85e6e52eb029c4412dcae505b813160aaccd10b552d3ac2330348a3ca59cc",
+    "closure_correction_run": "runs/research_dec28/05_hardware/step52_mapped_pair_repro04",
+    "closure_pair_summary_sha256": "960454a997db1ee6c5720a976698f2277ecad7222adffe00a2e0e08542efeb21",
+    "corrected_run_has_no_fixed_debug_record": true,
+    "corrected_run_mapping_json_identical_to_reviewed_run": true,
+    "runner_sha256": "a7af9b4de37b7f9cc70682b7a3d57329152e08fa14c2512906c29b9727e62f48",
+    "mapped_capture_code_sha256": "6cef4bfd8a72b220dcabd94b8db1ecbbaf357102bc22db1f52fb3bb91ad2baed"
+  },
+  "limits": [
+    "Fixed 270-image validation workload; not formal equivalence over all inputs.",
+    "Zero-delay transitions omit physical timing and glitches.",
+    "Total changes are lower with fewer mapped nets; average changes per net and LUT output do not decrease.",
+    "One model pair and one synthesis mapping; no placement variation, statistical significance, power, energy, or novelty claim.",
+    "Standalone core mapping excludes UART and board-level implementation."
+  ]
+}

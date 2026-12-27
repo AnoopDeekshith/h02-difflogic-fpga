@@ -894,3 +894,43 @@ Pinned CSV/hash preserved; no global Git option, source or data changed. Debug:
 - **COMPLETE / independently verified for fixed270-vector simulation workload.**
   Not a proof over all inputs. No synthesis, routing, timing, board, power or
   energy result. Next: Step5.2 mapped synthesis/activity/resources.
+
+## Dec28 Step5.2 — matched mapped activity independently accepted
+
+- Fixed pair: `digits-s1-baseline01` vs `digits-s1-C-l0.3`, seed1, same 270
+  validation vectors/order, 12MHz and II=1. No training or held-out/reserved
+  data access. Yosys `synth_ice40 -device u` mapped the standalone head-only
+  cores; UART and board-level logic are out of scope.
+- Both RTL captures pass270/270 score/class rows, and the NumPy/RTL activity
+  comparisons report every sampled layer state and transition mask matching.
+  Logical changes are379,602 vs365,710 /1,076,000 opportunities (−3.660%).
+- Mapped resources: LUT4 2,908 vs2,867; FF339 vs338; carry123 vs123; unique
+  net bits3,565 vs3,523. Mapped burst changes are398,626 vs394,112 (−1.132%),
+  with zero X/Z transitions. Burst includes fill/drain. This is a zero-delay
+  digital activity proxy, not physical glitches, power or energy.
+- First runner attempt reproducibly stopped after control mapping with
+  `KeyError: 'known_toggles'`. Expected the paired summary to finish; actual
+  counter object had totals nested under `totals`. Root cause: wrong JSON path
+  in the new summary builder, not failed synthesis/simulation. Fix reads
+  `totals.known_toggles`/`totals.unknown_changes` and checks category sums.
+  Failed attempt is retained under `runs/.../step52_mapped_pair/`; corrected
+  final runs are `.../step52_mapped_pair_repro03/` and `repro04/`. Prevention: keep typed field
+  paths and reconcile categories to totals before writing the pair summary.
+- Runner syntax/help check passed; full suite has not been rerun by developer
+  for this step. Independent reviewer scope is in `docs/AGENT_HANDOFF.md`;
+  frozen developer boundary is `runs/research_dec28/audit/step52_review_snapshot.json`.
+- **COMPLETE / independently accepted within the stated scope.** External
+  review `docs/reviews/dec28-5.2-mapped-activity-external-review.md` accepts
+  the reviewed repro03 run: all152 snapshot hashes matched;542 tests passed;
+  an independent oracle found0/1,080 RTL layer-state mismatches per model and
+ 0 mapped-net transition mismatches across3,565/3,523 nets. It confirmed
+  379,602/365,710 learned-gate changes,2,908/2,867 LUT4 and398,626/394,112
+  mapped changes. The total reduction tracks fewer nets; average changes/net
+  and changes/LUT4 are unchanged.
+- Before closure, added tracked evidence
+  `results/research_dec28/05_hardware/step52_mapped_activity_evidence.json`.
+  Walkthrough explains the per-net interpretation. Fixed pair summaries no
+  longer carry a repeated debug record; the original failure remains recorded
+  above. New Step5.2 mapped manifests carry matched-pair wording. Correction
+  run repro04 has byte-identical mapped netlists and identical counts to
+  reviewed repro03; only the contextual metadata changed. No power/energy claim.
