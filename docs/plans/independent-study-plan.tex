@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{float}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\sg}{\operatorname{sg}}
+
+\title{\textbf{Independent Study Plan}\\[2pt]
+\large Hardware-Aware Switching Penalties for Differentiable Logic Gate Networks on FPGAs}
+\author{Anoop Deekshith Ravikumar\\
+M.S. ECE, UC Santa Cruz\\
+Proposed advisor: Professor Jason Eshraghian}
+\date{Draft, December 7, 2026\\ Proposed term: Winter 2027 (10 weeks)}
+
+\begin{document}
+\maketitle
+
+%======================================================================
+\section{Summary}
+%======================================================================
+The ECE~210 project (H02) trained a differentiable logic gate network (DLGN),
+turned it into Verilog, ran it bit-exact on an iCEBreaker board (450/450
+images) and added a switching penalty to the training loss. The penalty cut
+logical switching by 16.7\%, but only about one fifth of that saving
+survived on the chip: 3.2\% fewer mapped core toggles and 2.45\% less
+estimated logic energy. The penalty also cost too much accuracy on three of
+four seeds.
+
+This independent study asks one main question: \emph{can a penalty that
+knows about the mapped circuit keep more of the saving, at an acceptable
+accuracy cost?} It also tries to replace estimates with better ones: per-net
+power on a second FPGA family (AMD Artix-7 in Vivado) and a measured
+core-rail power pilot on the iCEBreaker. The work should become the core of
+my master's project and a conference paper.
+
+%======================================================================
+\section{Starting Point (verified in H02)}
+%======================================================================
+\begin{itemize}
+\item \textbf{Model and flow.} Digits (8$\times$8), 4 layers $\times$ 1{,}000
+  gates, $\tau=10$. iCE40UP5K at 12\,MHz, Yosys/nextpnr. Head-pipelined UART
+  design: 4{,}160/5{,}280 cells, 19.39\,MHz estimated $F_{\max}$.
+\item \textbf{Correctness.} Soft 93.78\%, hard 93.56\%. RTL, UART RTL and
+  board are all bit-exact on 450/450 images, including 6 tied scores.
+\item \textbf{Current penalty.} $R_0=\frac{1}{G}\sum_g 2p_g(1-p_g)$, where
+  $p_g$ is the batch-mean soft output of gate $g$. It predicts measured
+  settled switching within 1\%.
+\item \textbf{Penalty results} ($\lambda=0.3$, seeds 1--4, validation only).
+  Switching fell 16.7\%, accuracy fell 1.48 points on average, and only 1/4
+  seeds stayed within the 1-point budget.
+\item \textbf{Survival} (seed 1). A 16.0\% logical cut became 3.2\% fewer
+  mapped toggles (M1), 3.9\% fanout-weighted (M2), and 2.45\% less Radiant
+  logic energy (about 125\,pJ per streamed inference).
+\item \textbf{Where the toggles are.} Popcount/adder LUTs make about 60\% of
+  mapped toggles, and the penalty barely changes them. Only about 870 of
+  4{,}000 gates survive as separate nets. Weighting the penalty by layer
+  (step 4.15) did not help.
+\item \textbf{Glitches.} The routed core makes 1.68 extra transitions per
+  settled change (8 images, one delay corner).
+\item \textbf{Power tools.} Radiant (iCE40UP) uses one activity factor per
+  clock domain, so it cannot credit savings on particular nets. On the UART
+  board the network is under 1\% of transitions.
+\end{itemize}
+
+%======================================================================
+\section{Research Questions}
+%======================================================================
+\begin{enumerate}[label=\textbf{RQ\arabic*.}]
+\item Can a mapping-aware penalty raise the \emph{survival ratio}
+  $\varsigma=\Delta_{\text{mapped}}/\Delta_{\text{logical}}$ (now about
+  $3.2/16.0=0.20$) and the mapped saving itself, within the accuracy budget?
+\item Can a constrained (target-switching) formulation make the accuracy
+  cost consistent across seeds, so that most seeds meet the budget?
+\item Do the H02 findings hold on a second FPGA family (LUT6, Artix-7) with
+  \emph{per-net} power analysis instead of a per-domain activity factor?
+\item Is the estimated saving visible in \emph{measured} core-rail power
+  when the network runs at its full streaming rate?
+\item (Stretch) Do the results hold on MNIST with a larger model?
+\end{enumerate}
+
+%======================================================================
+\section{New Penalty Formulas to Try}
+%======================================================================
+\textbf{Notation.} $a_g(x)\in[0,1]$ is the soft output of gate $g$ on input
+$x$. $w_{g,k}$ is the softmax weight of gate $g$ on rule $k\in\{0,\dots,15\}$
+(Table~1 order of Petersen et al.). $p_g=\frac{1}{|B|}\sum_{x\in B}a_g(x)$, and
+$\alpha_g=2p_g(1-p_g)$ is the current toggle estimate. $\sg(\cdot)$ is
+stop-gradient. The training loss is always
+$L=L_{\text{CE}}+\lambda R$; only $R$ changes.
+
+\subsection*{P1. Mapping-aware penalty (main candidate)}
+The uniform penalty spends effort on gates that synthesis removes or merges
+anyway. Two facts make this fixable with no hardware in the loop:
+\begin{itemize}
+\item A gate whose rule is a constant (IDs 0, 15), a pass-through (3 = A,
+  5 = B) or an inverter (10 = NOT B, 12 = NOT A) does not get its own net or
+  LUT. The probability that gate $g$ is a \emph{real} gate is
+  \[ s_g = 1-\sum_{k\in\{0,3,5,10,12,15\}} w_{g,k}. \]
+\item A gate only loads its output net if a reader actually depends on it.
+  Reader $r$ ignores input A when its rule is in $\{0,5,10,15\}$, and ignores
+  B when its rule is in $\{0,3,12,15\}$. The \emph{effective fanout} of $g$
+  sums, over every (reader, port) pair that reads $g$, the probability that
+  the reader uses that port:
+  \[ \tilde f_g=\sum_{(r,\text{port A})\ni g}\Bigl(1-\!\!\sum_{k\in\{0,5,10,15\}}\! w_{r,k}\Bigr)
+     +\sum_{(r,\text{port B})\ni g}\Bigl(1-\!\!\sum_{k\in\{0,3,12,15\}}\! w_{r,k}\Bigr).\]
+  Last-layer gates feed the popcount, so $\tilde f_g=1$.
+\end{itemize}
+Plain fanout would not help here. In \texttt{dlgn/model.py} the
+\texttt{randperm(2*out) \% in} connection scheme makes every hidden gate read
+exactly twice, so it is the \emph{use} of each read that varies. The penalty is
+\[
+R_{\text{map}}=\frac{\sum_g \sg(s_g\,\tilde f_g)\,\alpha_g}{\sum_g \sg(s_g\,\tilde f_g)}.
+\]
+\emph{Variant P1b} lets gradients flow through $s_g\tilde f_g$ (no
+$\sg$). That also rewards removing gates, which overlaps with area-aware DLGN
+training (\emph{Silicon Aware Neural Networks}), so P1a (with $\sg$) is the
+cleaner switching test and P1b an ablation. H02 showed the uniform penalty
+makes pass-through/NOT gates \emph{rarer}, which costs accuracy and saves no
+energy; P1 should stop that. \textbf{Cost:} one extra pass over the weights per
+step. \textbf{Risk:} gate-level weights still ignore how Yosys packs several
+gates into one LUT4.
+
+\subsection*{P2. Constrained training: dual ascent on $\lambda$}
+With a fixed $\lambda$, every seed lands at a different switching level and
+accuracy cost, and only 1/4 met the budget. Instead, pick a switching target
+$r^\star=(1-\rho)\,R^{\text{ctrl}}$ (for example $\rho=10\%$, with
+$R^{\text{ctrl}}$ from the matched control's \emph{training} batches) and
+update $\lambda$ once per epoch:
+\[
+\lambda_{e+1}=\max\bigl(0,\ \lambda_e+\eta\,(\bar R_e-r^\star)\bigr).
+\]
+Every seed then reaches about the same reduction, so accuracy can be compared
+at matched switching. This works with $R_0$ or $R_{\text{map}}$. It uses only
+training data, so the validation-only selection rule is unchanged.
+
+\subsection*{P3. Straight-through hard activity}
+The penalty sees soft outputs, but the chip runs the discretized network.
+Compute $p_g$ on the hard (argmax) network and pass gradients through the
+soft one:
+\[
+\hat p_g=p_g^{\text{hard}}+p_g^{\text{soft}}-\sg\bigl(p_g^{\text{soft}}\bigr),
+\qquad \hat\alpha_g=2\hat p_g(1-\hat p_g).
+\]
+\textbf{Gate:} first measure the soft-versus-hard switching gap on the saved
+step 4.5 models. Adopt P3 only if that gap is material (for example, over 2\%).
+
+\subsection*{P4. Glitch (hazard) proxy}
+Glitches add about 1.7 transitions per settled change. A two-input gate can
+glitch when \emph{both} inputs change in the same cycle and arrive at
+different times. For an input pair $(x,x')$ (consecutive in a stream, or a
+random pairing within the batch), the soft toggle of an input $u$ is
+$\delta u=u+u'-2uu'$. The proxy is
+\[
+R_{\text{haz}}=\frac{1}{G}\sum_r s_r\ \mathbb{E}_{(x,x')}\bigl[\delta u_r\,\delta v_r\bigr],
+\]
+the chance that a real gate sees a simultaneous input change. This is a
+\emph{heuristic}. Glitches happen at LUT outputs after mapping and routing,
+not at the original gates. \textbf{Gate:} before training with it, check that
+the proxy correlates with per-net glitch counts from the step 3.9 SDF-timed
+traces. Drop it if the correlation is weak.
+
+\subsection*{P5. Order-aware (temporal) toggle estimate}
+$\alpha_g=2p_g(1-p_g)$ assumes consecutive inputs are independent. That holds
+for shuffled digits, but not for streams such as video, sensors or event
+cameras. Train on ordered sequences and use the expected soft XOR:
+\[
+R_{\text{seq}}=\frac{1}{G(T-1)}\sum_{t=1}^{T-1}\sum_g\bigl[a_g(x_t)+a_g(x_{t+1})-2a_g(x_t)a_g(x_{t+1})\bigr].
+\]
+For independent inputs its mean is $2p_g(1-p_g)$, so it extends $R_0$.
+This is a stretch item. It needs a correlated stream, for example digits
+shifted by one pixel per frame, and it is the link to event-driven
+(neuromorphic) inputs.
+
+\subsection*{P6. Energy-calibrated weights (after Vivado data)}
+Fit per-category energy coefficients $k_c$ (per layer, plus popcount nets)
+by regressing Vivado per-net dynamic power on per-net toggle rates for the
+control and uniform-penalty designs. Then use
+\[ R_{\text{cal}}=\frac{\sum_c k_c\sum_{g\in c}\alpha_g}{\sum_c k_c\,G_c}, \]
+where $G_c$ is the number of gates in category $c$. Unlike step
+4.15's hand-chosen layer weights, these come from measured design data.
+
+\begin{table}[H]
+\centering\small
+\caption{Penalty candidates, in planned order.}
+\begin{tabularx}{\linewidth}{@{}l L L l@{}}
+\toprule
+ID & Targets & Check before or after & Priority\\
+\midrule
+P1a/b & Gates and nets that survive mapping & $\varsigma$ and M1 vs.\ uniform, seeds 1--4 & 1 (week 2)\\
+P2 & Seed-to-seed accuracy spread & Budget met on how many of 4 seeds & 1 (week 2)\\
+P3 & Soft-vs-hard mismatch & Measure the gap first & 2 (week 1 check)\\
+P4 & Glitches & Correlation with step 3.9 per-net glitches & 2 (week 4)\\
+P5 & Correlated input streams & Needs an ordered dataset & 3 (stretch)\\
+P6 & Measured energy per net category & Needs Vivado SAIF results & 3 (week 8)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Evaluation protocol (unchanged from H02).} Same data split (1{,}077
+training / 270 validation), architecture, clock and input order. Matched
+$\lambda=0$ controls for seeds 1--4 (the existing ones are reused). Selection
+on validation only, with the 1-point accuracy budget per seed. The test set is
+evaluated once, at the end, for the frozen selected models. The metrics are
+the same chain as H02: logical $\rightarrow$ mapped (M1/M2) $\rightarrow$
+routed SDF-timed $\rightarrow$ power estimate, plus $\varsigma$. A penalty
+moves on to routing and power only if it beats the uniform penalty's mapped
+saving at equal or better accuracy. The exact thresholds will be frozen in a
+policy file, before any run, and agreed with the advisor.
+
+%======================================================================
+\section{FPGA Boards and Targets}
+%======================================================================
+A board is needed only for measured power and demos. Synthesis, place and
+route, timing and vendor power estimates (including Vivado per-net SAIF
+power) need no board. So the first step on Artix-7 is a software port; buying
+a board can wait for week 5.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Candidate FPGA targets. Sizes are from vendor datasheets. Power-tool
+features and board rail-monitoring must be checked against current
+documentation before purchase. Cost tier: \$ under \$100, \$\$ \$100--500,
+\$\$\$ over \$1{,}000.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{1.7cm} L L L c@{}}
+\toprule
+Board(s) & FPGA & Logic & Tools & Power analysis & Role in this study & Cost\\
+\midrule
+iCEBreaker (have) & Lattice iCE40UP5K, LUT4 & 5{,}280 LUT4 & Yosys + nextpnr (open); Radiant &
+Radiant: one activity factor per clock domain & Baseline; measured core-rail pilot (RQ4) & \$\\
+\addlinespace
+Basys~3, Arty A7, Nexys A7 & AMD Artix-7 XC7A35T / XC7A100T, LUT6 & 20{,}800 / 63{,}400 LUT6 &
+Vivado ML Standard (free) & Vivado \texttt{report\_power} with per-net SAIF from post-route simulation &
+\textbf{Main new target} (RQ3): per-net power, LUT6 vs.\ LUT4 packing; MNIST room on the 100T & \$\$\\
+\addlinespace
+ULX3S, OrangeCrab & Lattice ECP5 LFE5U-25F to -85F, LUT4 & 24k--84k LUT4 &
+Yosys + nextpnr-ecp5 (open); Diamond & Diamond Power Calculator (activity input to be checked) &
+Open-flow scaling; same LUT4 style as iCE40 but larger & \$\$\\
+\addlinespace
+Tang Nano 9K / 20K & Gowin GW1NR-9 / GW2AR-18, LUT4 & 8{,}640 / 20{,}736 LUT4 &
+Apicula + nextpnr (open); Gowin EDA & Gowin power estimate (to be checked) &
+Cheap second open-flow point; the full-layer pipelined design (6{,}575 iCE40 cells) may fit & \$\\
+\addlinespace
+CrossLink-NX / Certus-NX eval & Lattice Nexus, 28\,nm FD-SOI, LUT4 & about 17k--39k cells &
+Radiant; open flow experimental (Project Oxide) & Radiant (check whether per-net) &
+Low-static-power point, if lab access & \$\$\\
+\addlinespace
+ZCU104 / ZCU102 & AMD Zynq UltraScale+, LUT6 & over 200k LUT6 &
+Vivado & Per-net SAIF; on-board rail monitors (verify per board) &
+Measured rail power at scale, only if a lab board is available & \$\$\$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Recommendation.} (1) Port to Artix-7 in Vivado first (no board
+needed). It is the only listed flow with per-net activity in its power
+estimate, and LUT6 packing may change how much switching survives. (2) Keep
+the iCEBreaker for the measured-power pilot. (3) Add ECP5 only if MNIST needs
+more room with the open flow. Ask whether the lab already has Artix-7 or
+UltraScale+ boards before buying. Use one machine per target: H02 showed that
+large designs do not synthesize identically on the Mac and the Linux machine.
+
+\textbf{Measured-power pilot (RQ4).} The UART board is dominated by
+interface counters, so measure the network in streaming mode instead. Store
+the 270 validation images in on-chip block RAM ($270\times192$ bits $=$ 51{,}840
+bits, within the UP5K's 120\,kbit) and feed one image per clock at 12\,MHz.
+If the Radiant estimate holds, the seed-1 penalty saves about
+125\,pJ$\times$12\,MHz $\approx$ 1.5\,mW, against an estimated 64.9\,mW
+total. Measure the 1.2\,V core rail (check the iCEBreaker schematic for an
+access point; otherwise add a shunt). Alternate the bitstreams
+(A/B/A/B) to cancel drift, and use three placements per model. A whole-board
+USB meter is too coarse.
+
+%======================================================================
+\section{Timeline (10 weeks)}
+%======================================================================
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l L L@{}}
+\toprule
+Week & Work & Deliverable\\
+\midrule
+0 (Dec--Jan) & Agree scope, units and grading with the advisor. Decide whether to submit the MCSoC 2027 paper (due Dec 31, 2026). Install Vivado on the Linux machine. & Signed-off plan\\
+1 & Implement P1--P3 in \texttt{dlgn/model.py} with unit tests. Measure the soft-vs-hard gap (P3 gate). Freeze protocol v2 and thresholds. & Code + frozen policy\\
+2 & Seed-1 screen of P1a, P1b and P2 at logical and mapped (M1/M2) level. & Screening note\\
+3 & Seeds 1--4 for the best two, against the existing controls. & Repeated-seed result\\
+4 & Routed SDF glitch capture for the best model. P4 correlation check. Artix-7 port: synthesize and route the control. & Glitch note; Vivado build\\
+5 & \textbf{Mid-term check-in.} Vivado per-net SAIF power: control, uniform, best new penalty. Decide on board purchase. & Mid-term report\\
+6 & Streaming harness on iCEBreaker; measured core-rail pilot. & Measured-power note\\
+7 & MNIST: one model size on Artix-7, control vs.\ best penalty. & MNIST result\\
+8 & P6 calibrated weights if the Vivado data support them; otherwise buffer. & Note or buffer\\
+9 & One-time test evaluation of the frozen selected models. Independent review of every claim. & Test results; review\\
+10 & Final report (paper draft) and presentation. & Report + talk\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Rules Carried Over from H02}
+%======================================================================
+\begin{itemize}
+\item Select on validation data only; run the test set once at the end.
+\item Compare matched models: same split, architecture, target, clock and input order.
+\item Freeze plans and stop rules before running; keep failed runs and their provenance.
+\item Fewer transitions are not lower energy. Report logical, mapped, routed,
+  estimated power and measured power separately, and name the workload.
+\item RTL must match the NumPy golden model bit for bit, with ties going to the lowest class.
+\item Each finished step gets an independent check, a walkthrough note and a commit.
+\end{itemize}
+
+%======================================================================
+\section{Deliverables}
+%======================================================================
+\begin{itemize}
+\item Code in the public repository: new penalties, Vivado flow, streaming harness.
+\item Weekly one-page progress notes and a short weekly meeting.
+\item A mid-term report (week 5) and a final report in conference format (week 10).
+\item A paper draft for the advisor's review. Candidate venues: ISLPED, FPL,
+  FCCM, DATE (2027 dates to be checked).
+\end{itemize}
+
+%======================================================================
+\section{Risks and Fallbacks}
+%======================================================================
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L L@{}}
+\toprule
+Risk & Fallback\\
+\midrule
+No new penalty beats the uniform one on mapped switching & Report it as a characterization result (how much survives and why); the method and measurement chain still stand.\\
+Accuracy budget still fails on most seeds & P2 makes the cost explicit at matched switching; report the trade-off curve.\\
+Vivado does not run on Rocky Linux 10 & Use a supported OS in a VM or container, or the Windows laptop.\\
+Core rail not reachable on the iCEBreaker & Use a lab board with rail monitors, or report the estimate only and say so.\\
+MNIST model does not fit & Use a smaller width or the Artix-7 100T; report the largest model that fits.\\
+Time & Weeks 7--8 are stretch work and can be dropped without losing RQ1--RQ3.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
