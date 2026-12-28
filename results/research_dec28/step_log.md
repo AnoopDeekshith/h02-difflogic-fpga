@@ -1035,3 +1035,44 @@ preserves the settled −5.07% and secondary −4.76% FPGA estimates. The
 The static reset biases both totals upward by an unknown amount. Logic
 and core energy direction, physical energy and novelty remain unverified.
 Next is Step 5.5, the matched hardware comparison and figure.
+
+## Dec28 Step 1.3 reopened — CIFAR-10
+
+Anoop authorized the full comparison. Pilot v1 ran one CPU epoch in 122.00 s.
+Developer hard replay reproduced 1,831 correct and 81,789,514 transitions.
+The v2 native CPU path matched the pilot's first-epoch hard counts and
+transition totals, and took 43.55 s. The v2 full comparison uses 40 epochs, four
+coefficients and four confirmation seeds. Baseline in progress, conditional
+sweep queued. Separate validation ledger, no CIFAR-10 official-test access.
+[Walkthrough](../../docs/steps/dec28-1.3-cifar10.md) and
+[protocol](01_benchmarks/cifar10_baseline/protocol_v2.json).
+
+## Dec28 Step 1.3 and 2.5 — CIFAR-10 seed-0 evidence
+
+The control reached 49.62% hard and 50.02% soft validation accuracy at
+epoch 40. All 12 discovery points are recorded in the [walkthrough](../../docs/steps/dec28-1.3-cifar10.md).
+A 0.1, B 0.03 and C 0.3 qualified with 12.580%, 6.631% and 5.062%
+fewer transitions and 0.34, 0.34 and 0.00 pp loss. The developer replayed
+13 models, checked all 13 checkpoints and confirmed 410 stable hashes.
+Independent review accepted this scope. Confirmation is running, with the official
+test partition locked. [Baseline record](01_benchmarks/cifar10_baseline/baseline_summary.json).
+
+### Step 1.3 review disposition
+
+The [second-shell review](../../docs/reviews/dec28-1.3-cifar10-external-review.md)
+accepted the seed-0 baseline and all 12 discovery models with no blockers.
+The review passed 410 hashes before and after, 526 tests with six skips
+and all 13 hard replays. The reviewer independently checked 650,000 scores,
+65,000 classes and all transition counts. Logs are in
+`runs/research_dec28/audit/cifar10_external.7LvunR/`.
+
+The developer corrected the pilot replay attribution and narrowed the
+epoch-1 comparison to saved metrics. The original environment lacks the
+native compiler version and CPU flags. The walkthrough records this
+limitation and the later host check. The A 0.03 soft discrepancy reproduced
+on row 212. The same float32 gate values gave different classes when the
+summation layout changed. The [walkthrough](../../docs/steps/dec28-1.3-cifar10.md)
+records the margins. The paired hard counts and selection are unchanged.
+Developer closure passed 526 tests with six historical skips in 98.92 s
+using Icarus and the same exclusion as the review. The 410-file snapshot
+passed again. Log: `runs/research_dec28/audit/cifar10_closure.n1s_ay53/pytest.log`.

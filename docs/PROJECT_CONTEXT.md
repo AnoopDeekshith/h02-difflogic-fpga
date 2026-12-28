@@ -1,7 +1,7 @@
 # H02 Project Context
 
 Background for anyone (or any AI assistant) working in this repo.
-Last updated: Dec 27, 2026 (December research continuation below).
+Last updated: Dec 28, 2026 (December research continuation below).
 
 ## Current execution plan — December 28 freeze
 
@@ -9,6 +9,17 @@ The [December execution plan](DLGN_Research_Execution_Plan_Dec28.md) now governs
 new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
+
+**Dec28 — Step 1.3 and CIFAR-10 discovery independently accepted.** Anoop authorized the full CIFAR-10 comparison
+after the earlier compute deferral. A one-epoch pilot and the first optimized
+epoch agreed on hard scores, classes and activity. The 40-epoch seed-0 baseline
+reached 49.62% hard validation accuracy. The [CIFAR-10 comparison](steps/dec28-1.3-cifar10.md)
+replayed all 13 seed-0 models. A 0.1, B 0.03 and C 0.3 qualified for four
+paired seeds. Confirmation is running. The official CIFAR-10
+test set stays locked. The earlier held-out selection and the Digits hardware
+pair retain their original scope. The [second-shell review](reviews/dec28-1.3-cifar10-external-review.md)
+reproduced 650,000 hard scores, 65,000 classes and all activity counts.
+The four-seed comparison requires a separate review.
 
 **Dec27 — Step 5.4 independently accepted within scope.** Commit `7971906` supplied 34 hash-checked
 portable Step 5.1 files. The separate checkout at `803bbbe` ran matched

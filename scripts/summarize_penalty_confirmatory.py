@@ -33,17 +33,17 @@ SEEDS = (1, 2, 3, 4)
 EPOCHS = 60
 
 
-def check_pair(run, control, ds, seed, method, lam):
+def check_pair(run, control, ds, seed, method, lam, epochs=EPOCHS):
     """Problems with one confirmatory candidate/control pair; empty means matched and valid."""
     cid = f"{ds}-s{seed}-ctrl-l0"
-    errs = check_common(run, EPOCHS) + [f"control: {e}" for e in check_common(control, EPOCHS)]
+    errs = check_common(run, epochs) + [f"control: {e}" for e in check_common(control, epochs)]
     cc = control["config"]
-    want_c = dict(run_role="confirmatory", seed=seed, epochs=EPOCHS, method="unregularized")
+    want_c = dict(run_role="confirmatory", seed=seed, epochs=epochs, method="unregularized")
     errs += [f"control config {k}={cc.get(k)!r}" for k, v in want_c.items() if cc.get(k) != v]
     if cc.get("lambda") != 0:
         errs.append(f"control lambda={cc.get('lambda')!r}")
     c, row, crow = run["config"], run["row"], control["row"]
-    want = dict(run_role="confirmatory", seed=seed, epochs=EPOCHS, method=method,
+    want = dict(run_role="confirmatory", seed=seed, epochs=epochs, method=method,
                 control_run_id=cid, **{"lambda": lam})
     errs += [f"config {k}={c.get(k)!r}, expected {v!r}" for k, v in want.items() if c.get(k) != v]
     if row.get("baseline_run_id") != cid:
@@ -62,7 +62,7 @@ def check_pair(run, control, ds, seed, method, lam):
                                  for a, b in zip(h, ch)):
         errs.append("per-epoch data order differs from control")
     if method == "gradual_batch_mean":
-        for e in range(min(round(0.2 * EPOCHS), len(h), len(ch))):
+        for e in range(min(round(0.2 * epochs), len(h), len(ch))):
             if h[e].get("lambda_epoch") != 0:
                 errs.append(f"epoch {e + 1} lambda_epoch {h[e].get('lambda_epoch')} != 0")
             bad = [k for k in WARMUP_KEYS if h[e].get(k) != ch[e].get(k)]
