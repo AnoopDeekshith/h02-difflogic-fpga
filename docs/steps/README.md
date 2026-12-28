@@ -33,6 +33,7 @@ A completed learning note does not imply hardware deployment or energy reduction
 | 4.2 | [Frozen official-test evaluation](dec28-4.2-official-test-evaluation.md) — independently accepted:20 models/12 pairs,1,467 hashes,542 tests /20.36 s and byte-identical rebuild. Activity counts not independently replayed;24/24 synthetic oracle cases and layer6 consistency checks support method; no energy claim |
 | 5.1 | [Matched Digits seed1 RTL export](dec28-5.1-digits-seed1-rtl.md) — independently accepted for the fixed270-vector workload in Icarus and Verilator; no physical energy claim |
 | 5.2 | [Matched RTL and mapped activity](dec28-5.2-mapped-activity.md) — independently accepted fixed-workload comparison; 3.660% logical and 1.132% total mapped changes, per-net activity unchanged; no energy claim |
+| 5.3 | [Matched placement, timing, and timed activity](dec28-5.3-place-route-timing.md) — independently accepted within scope after corrections; six routes and two 8-image captures pass; core/UART/clock/total separated; no energy claim |
 | 3.2 | [A/B subset](dec28-3.2-ab-plots-and-diagnostics.md) verified (`f64bb67`); [full A/B/C software presentation](dec28-3.2-three-method-analysis.md) independently accepted, including C constants/rules; hardware-chain figure remains open |
 
 Dec 25 [continuation audit](../reviews/dec28-2.6-continuation-audit.md): 406

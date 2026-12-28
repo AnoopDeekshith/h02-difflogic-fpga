@@ -316,7 +316,7 @@ ARCHIVED_SEED = 1   # implement_uart_ice40.sh routes with --seed 1
 
 
 def capture(n_images, export=EXPORT, implementation=IMPLEMENTATION, seed=ARCHIVED_SEED,
-            out_root=OUT_ROOT):
+            out_root=OUT_ROOT, model_run=MODEL_RUN):
     """Defaults reproduce step 3.9. Step 4.11 passes another validated export/
     implementation (for example Gray counters) and placement seeds; only the
     implementation's own seed must reproduce its archived bitstream exactly."""
@@ -324,11 +324,19 @@ def capture(n_images, export=EXPORT, implementation=IMPLEMENTATION, seed=ARCHIVE
         raise ValueError('n_images must be 1..450')
     if type(seed) is not int or seed < 1:
         raise ValueError('seed must be a positive integer')
-    export, implementation, out_root = Path(export), Path(implementation), Path(out_root)
+    export, implementation, out_root, model_run = (
+        Path(export), Path(implementation), Path(out_root), Path(model_run))
     if implementation.parent.resolve() != export.resolve():
         raise ValueError('Implementation must be an attempt folder inside the export')
     archived = json.loads((implementation/'validated_result.json').read_text())
-    if (implementation/'status.txt').read_text().strip() != 'validated_route_passed':
+    status_path = implementation/'status.txt'
+    if status_path.is_file():
+        route_status = status_path.read_text().strip()
+    else:
+        record_path = implementation/'step53_route_record.json'
+        route_status = (json.loads(record_path.read_text()).get('status')
+                        if record_path.is_file() else None)
+    if route_status != 'validated_route_passed':
         raise ValueError('Archived implementation is not a validated passing route')
     nextpnr_args = list(NEXTPNR_ARGS)
     nextpnr_args[nextpnr_args.index('--seed')+1] = str(seed)
@@ -344,9 +352,14 @@ def capture(n_images, export=EXPORT, implementation=IMPLEMENTATION, seed=ARCHIVE
             if digest(folder/name) != archived['input_files'][name]:
                 raise ValueError(f'Archived input {name} differs from validated record')
         # Bind the routed design to the model and saved inputs.
-        net = hard.load(MODEL_RUN/'model.json')
+        net = hard.load(model_run/'model.json')
         import numpy as np
-        x = np.load(MODEL_RUN/'x_test_bits.npy')
+        input_path = model_run/'x_test_bits.npy'
+        if not input_path.is_file():
+            input_path = model_run/'x_validation_bits.npy'
+        if not input_path.is_file():
+            raise FileNotFoundError(f'No x_test_bits.npy or x_validation_bits.npy under {model_run}')
+        x = np.load(input_path)
         if not np.isin(x, (0, 1)).all():
             raise ValueError('Saved inputs must be 0/1')
         params = json.loads((export/'params.json').read_text())
@@ -410,7 +423,9 @@ def capture(n_images, export=EXPORT, implementation=IMPLEMENTATION, seed=ARCHIVE
         if {str(p): digest(p) for p in SOURCE_FILES} != source_hashes:
             raise ValueError('Source changed during capture')
         result.update(
-            status='passed', n_images=n_images, image_order='first N of saved test order',
+            status='passed', n_images=n_images,
+            model_run=str(model_run.resolve()), input_file=str(input_path.resolve()),
+            image_order='first N of saved input order',
             implementation=str(implementation), export=str(export),
             counter_encoding=params.get('counter_encoding', 'binary'), placement_seed=seed,
             bitstream_sha256=bitstream,
@@ -457,5 +472,7 @@ if __name__ == '__main__':
                     help='validated implementation attempt inside the export')
     ap.add_argument('--seed', type=int, default=ARCHIVED_SEED, help='nextpnr placement seed')
     ap.add_argument('--out-root', type=Path, default=OUT_ROOT)
+    ap.add_argument('--model-run', type=Path, default=MODEL_RUN,
+                    help='model directory containing model.json and saved test or validation bits')
     a = ap.parse_args()
-    capture(a.n, a.export, a.implementation, a.seed, a.out_root)
+    capture(a.n, a.export, a.implementation, a.seed, a.out_root, a.model_run)

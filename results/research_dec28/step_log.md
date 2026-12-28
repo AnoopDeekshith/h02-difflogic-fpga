@@ -934,3 +934,35 @@ Pinned CSV/hash preserved; no global Git option, source or data changed. Debug:
   above. New Step5.2 mapped manifests carry matched-pair wording. Correction
   run repro04 has byte-identical mapped netlists and identical counts to
   reviewed repro03; only the contextual metadata changed. No power/energy claim.
+
+## Dec28 Step 5.3 — matched placement, timing and timed activity independently accepted
+
+- Fixed hardware pair: `digits-s1-baseline01` and `digits-s1-C-l0.3`, same
+  iCE40UP5K-SG48 board top and 12 MHz constraint. Yosys0.63 and nextpnr-ice40
+  0.11.1_2 synthesized/routed all six placements (seeds1–3); each passes
+  12MHz. Packed ICESTORM_LC counts are4,142 control and4,116 C. Estimated
+  Fmax ranges are18.202–19.252MHz control and20.419–20.591MHz C. No physical
+  clock measurement was made.
+- Seed1 SDF reroutes match the archived bitstreams. Both models pass8/8 UART
+  replies under timed and zero-delay simulation on the same first eight
+  ordered validation inputs. The eight-image timed capture reports core,
+  UART interface, unclassified and clock activity separately. Non-clock
+  extra transitions are812,988 control and1,109,562 C; core extras are19,708
+  and17,430, while UART-interface extras are772,396 and1,092,056. The two
+  clock nets add1,302,720 edges per design and are excluded from `totals`.
+  The reviewer also replayed one image across the three placements: core
+  extras were lower for C each time, while aggregate totals varied by seed.
+- Core latency is two cycles (about167ns at12MHz), with initiation interval
+  one. The nominal UART request/reply wire budget is40,560 cycles (about
+  3.38ms); both are calculated schedule figures, not measured throughput.
+- Review `docs/reviews/dec28-5.3-place-route-external-review.md` accepted the
+  routes, timing estimates, resources and raw counts. Blocking documentation
+  findings B1/B2 and minor N1–N4 were corrected; the reviewer rechecked all
+  counts/percentages against existing captures/replay logs. No hardware runs
+  were repeated for the text fixes. All542 tests pass. Step is accepted only
+  within this digital implementation/timing/activity scope; no physical
+  timing, power, energy or novelty claim.
+- Tracked walkthrough: `docs/steps/dec28-5.3-place-route-timing.md`;
+  evidence: `results/research_dec28/05_hardware/step53_place_route_evidence.json`.
+  Next: Step5.4, if supported Radiant power estimation is available; keep core
+  and full-board estimates separately scoped.

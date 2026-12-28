@@ -64,6 +64,26 @@ The total difference tracks fewer mapped nets: average changes per net are
 [tracked evidence](../results/research_dec28/05_hardware/step52_mapped_activity_evidence.json).
 No physical power or energy result.
 
+**Dec27 — Step5.3 place/route and timed activity COMPLETE / independently
+accepted within stated scope.**
+The frozen Digits seed1 control/C board-top
+pair routes at 12MHz for placement seeds1–3. nextpnr estimated Fmax is
+18.202–19.252MHz for control and20.419–20.591MHz for C; packed logic use is
+4,142 vs4,116 ICESTORM_LC. Seed1 SDF reroutes are bit-identical to their
+archives; both timed and zero-delay Icarus captures pass eight ordered
+validation replies. In that eight-image window, core extra transitions are
+19,708 (control) and17,430 (C); UART-interface extras are772,396 and1,092,056.
+The reported non-clock extra total is812,988 and1,109,562. Two clock nets
+contribute1,302,720 clock edges per design and are excluded from the script's
+`totals`. An independent one-image replay across all three placements found
+lower core extras for C each time; total change varied by placement. The core
+is about1% of non-clock transitions in the UART-paced workload. These are
+simulated timing and activity proxies, not physical timing, power or energy
+measurements. The correction recheck confirms all updated counts and
+percentages; 542 tests pass. See [walkthrough](steps/dec28-5.3-place-route-timing.md),
+[review](reviews/dec28-5.3-place-route-external-review.md) and [tracked
+evidence](../results/research_dec28/05_hardware/step53_place_route_evidence.json).
+
 **Dec25 — Step4.1 selection/hash freeze independently VERIFIED, no blockers.**
 [External review](reviews/dec28-4.1-selection-external-review.md) independently
 re-derives the full decision; all1,763 hashes and scoped diff match before/after.

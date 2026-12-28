@@ -1,0 +1,221 @@
+{
+  "schema": "dec28_step53_frozen_digits_place_route_v1",
+  "status": "accepted_within_stated_scope",
+  "scope": "fixed Digits seed 1 control/C pair; iCE40UP5K-SG48 board top; route/timing estimate and eight-input SDF activity window",
+  "frozen_inputs": {
+    "selection": "results/selection.json",
+    "selection_sha256": "a80bf5152e35ec38410599c8be9f5450b9c4147cd7dfdb588d07718b3c296242",
+    "step51_evidence_sha256": "0bf9837dbf483471a067681dc974700de73ab604ffaa8d7f74ff45b732d16050",
+    "step52_evidence_sha256": "4cabb89b82c62261e5fec192507a5e798d20a7c3dd9cbe2ba7c9bccfe22627b7",
+    "control": "digits-s1-baseline01",
+    "candidate": "digits-s1-C-l0.3",
+    "validation_correct": {
+      "control": "248/270",
+      "candidate": "247/270"
+    },
+    "target": "iCE40UP5K-SG48",
+    "clock_constraint_mhz": 12,
+    "pins_sdc_pcf": "unchanged accepted Step 5.1 board constraints",
+    "placement_seeds": [
+      1,
+      2,
+      3
+    ],
+    "timed_capture": {
+      "images": 8,
+      "sequence": "first eight saved ordered Digits validation inputs; same input order for both designs",
+      "simulation_modes": [
+        "nextpnr SDF module-path and interconnect delays",
+        "zero-delay primitives"
+      ],
+      "window": "(first sample, last sample]; sample 1 ps before rising edges",
+      "guard_band_ps": 10000,
+      "delay_corner": "single nextpnr-ice40 SDF estimate"
+    },
+    "core_schedule": {
+      "register_stages": 3,
+      "input_capture_to_output_availability_cycles": 2,
+      "initiation_interval_cycles": 1,
+      "target_latency_ns": 166.7,
+      "target_input_interval_ns": 83.3,
+      "calculated_core_capacity_inferences_per_second_at_target": 12000000,
+      "uart_input_bytes": 24,
+      "uart_protocol_overhead_bytes": 2,
+      "uart_request_bytes_on_wire": 26,
+      "uart_reply_bytes": 13,
+      "uart_clocks_per_serial_bit": 104,
+      "nominal_nonoverlapping_request_reply_wire_budget_cycles": 40560,
+      "nominal_wire_budget_ms_at_12mhz": 3.38,
+      "calculated_uart_request_capacity_per_second": 295.86,
+      "scope_note": "core schedule is RTL capacity; UART wire budget excludes host/USB/OS delay"
+    }
+  },
+  "toolchain": {
+    "yosys": "0.63, binary /opt/homebrew/Cellar/yosys/0.63/bin/yosys",
+    "nextpnr_ice40": "0.11.1_2, binary /opt/homebrew/Cellar/nextpnr-ice40/0.11.1_2/bin/nextpnr-ice40",
+    "nextpnr_version_note": "--version output was empty; 0.11.1_2 is identified by the executable's package path and binary hash recorded in the route records",
+    "icarus_verilog": "13.0",
+    "commands": {
+      "placement_runner": "scripts/place_route_frozen_digits_pair.py",
+      "timed_capture": "scripts/capture_timed_activity.py"
+    },
+    "placement_runner_sha256": "dcebab7196d901d6adf28c75f4593df13f902d5867f063f21688460e5b0f2640",
+    "timed_capture_sha256": "1aabb26b54a5234a17dac78274ae271a53202cf5d5e00c281d5e3a2b306c2552"
+  },
+  "synthesis_counts_board_top": {
+    "control": {
+      "SB_LUT4": 3429,
+      "SB_DFF_family_total": 911,
+      "SB_CARRY": 167,
+      "packed_ICESTORM_LC": 4142
+    },
+    "candidate": {
+      "SB_LUT4": 3401,
+      "SB_DFF_family_total": 908,
+      "SB_CARRY": 167,
+      "packed_ICESTORM_LC": 4116
+    }
+  },
+  "placements": {
+    "control": [
+      {
+        "seed": 1,
+        "status": "validated_route_passed",
+        "estimated_fmax_mhz": 19.252243041992188,
+        "packed_ICESTORM_LC": 4142,
+        "route_record_sha256": "0543351abb93fb7a112381853f15e12175559ed05a91f7f69ce51a929ca3da6a"
+      },
+      {
+        "seed": 2,
+        "status": "validated_route_passed",
+        "estimated_fmax_mhz": 18.20233726501465,
+        "packed_ICESTORM_LC": 4142,
+        "route_record_sha256": "2458b08c7c81c34638f0c1f133b7ee610b9e2367c309d3c0c0a63ade3aa18184"
+      },
+      {
+        "seed": 3,
+        "status": "validated_route_passed",
+        "estimated_fmax_mhz": 18.420955657958984,
+        "packed_ICESTORM_LC": 4142,
+        "route_record_sha256": "8496477dd608aba6d699d83a1a224647b35d1597f76db41f083d25ebe7cccb26"
+      }
+    ],
+    "candidate": [
+      {
+        "seed": 1,
+        "status": "validated_route_passed",
+        "estimated_fmax_mhz": 20.418581008911133,
+        "packed_ICESTORM_LC": 4116,
+        "route_record_sha256": "ec9d6a2fd09a381fe0653d7d19a58341e7f738b06eab95524ac25be59875b41b"
+      },
+      {
+        "seed": 2,
+        "status": "validated_route_passed",
+        "estimated_fmax_mhz": 20.59053611755371,
+        "packed_ICESTORM_LC": 4116,
+        "route_record_sha256": "018868e5bf020378c0c1ba95a98126ba4a32aac9215276ef435cd66d7a853cea"
+      },
+      {
+        "seed": 3,
+        "status": "validated_route_passed",
+        "estimated_fmax_mhz": 20.53809928894043,
+        "packed_ICESTORM_LC": 4116,
+        "route_record_sha256": "223b0492979b95674067bbab69f6dcfd03410ccc12a0033c99ce679d4b4d9305"
+      }
+    ]
+  },
+  "timed_activity": {
+    "control": {
+      "status": "passed",
+      "uart_replies": "8/8",
+      "seed1_reroute_bitstream_matches_archive": true,
+      "observed_net_bits": 4297,
+      "observed_net_bits_scope": "non-clock; two clock nets excluded",
+      "non_clock_timed_transitions": 3079659,
+      "timed_transitions": 3079659,
+      "settled_changes": 2266671,
+      "extra_transitions": 812988,
+      "extra_transitions_by_category": {
+        "core": 19708,
+        "uart_interface": 772396,
+        "unclassified": 20884,
+        "clock_edges_reported_separately": 1302720
+      },
+      "all_timed_transitions_including_clock": 4382379,
+      "core_total_transitions_settled_plus_extra": 31931,
+      "timed_result_sha256": "7a3b7edf369a3259a0b8e8cbc9c706d825eed1651ebbe80c1002d2776a0f2147"
+    },
+    "candidate": {
+      "status": "passed",
+      "uart_replies": "8/8",
+      "seed1_reroute_bitstream_matches_archive": true,
+      "observed_net_bits": 4269,
+      "observed_net_bits_scope": "non-clock; two clock nets excluded",
+      "non_clock_timed_transitions": 3369838,
+      "timed_transitions": 3369838,
+      "settled_changes": 2260276,
+      "extra_transitions": 1109562,
+      "extra_transitions_by_category": {
+        "core": 17430,
+        "uart_interface": 1092056,
+        "unclassified": 76,
+        "clock_edges_reported_separately": 1302720
+      },
+      "all_timed_transitions_including_clock": 4672558,
+      "core_total_transitions_settled_plus_extra": 29499,
+      "timed_result_sha256": "43911a8bac143f32c330ddd424b1982f94a09979a34f105e3103243da20d86c1"
+    },
+    "reviewer_one_image_replay_across_archived_placements": {
+      "scope": "independent reviewer replay; one image per model per placement; keep separate from the developer's eight-image seed1 window",
+      "control_core_extra_by_seed_1_2_3": [2114, 2320, 2300],
+      "candidate_core_extra_by_seed_1_2_3": [1918, 1964, 1840],
+      "control_uart_extra_by_seed_1_2_3": [96516, 132428, 133760],
+      "candidate_uart_extra_by_seed_1_2_3": [136486, 135020, 134594],
+      "candidate_vs_control_total_extra_pct_by_seed": [36.7, -0.3, -1.6],
+      "candidate_vs_control_core_extra_pct_by_seed": [-9.3, -15.3, -20.0]
+    }
+  },
+  "runs": {
+    "place_route_summary": "runs/research_dec28/05_hardware/step53_pair_routes01/pair_summary.json",
+    "place_route_summary_sha256": "f1bb5bb3ba873a6bcedc6f4dbeed890c329390bcd8a4ed492c0b47e7f8af1db8",
+    "timed_capture_root": "runs/research_dec28/05_hardware/step53_timed_activity01/",
+    "placement_runner_logs_and_route_artifacts": "runs/research_dec28/05_hardware/step53_pair_routes01/"
+  },
+  "developer_prechecks": {
+    "full_test_suite": "542 passed in 37.32 s",
+    "route_and_capture_record_crosscheck": "all six route records, exact Fmax values, both timed result hashes and both archived-bitstream flags matched",
+    "python_compile": "both Step 5.3 scripts passed py_compile",
+    "git_diff_check": "passed"
+  },
+  "external_review_and_corrections": {
+    "review_report": "docs/reviews/dec28-5.3-place-route-external-review.md",
+    "review_report_sha256": "5e310363a4516f7ec787fc2670bf7bf1c42fe0324f2ca65438b8ef275e1cf99d",
+    "reviewer_hash_before_file": "runs/research_dec28/audit/step53_external_hash_before.txt",
+    "reviewer_hash_before_file_sha256": "9a1d08dda1afacab6679b728a2f3917bce11fe38f5e6b89bbd3f8d1883be47f5",
+    "reviewer_hash_after_log": "runs/research_dec28/audit/step53_external_hash_after.log",
+    "reviewer_hash_after_log_sha256": "89a442b93272b060678b15094d3c96aa38e30c93c86304623c5a1dac64ddf45b",
+    "reviewer_reported_snapshot_result": "all 196 before/after hashes match",
+    "developer_correction_scope_snapshot": "runs/research_dec28/audit/step53_correction_snapshot_before.json",
+    "blocking_findings_disposition": {
+      "B1_core_uart_clock_scope": "walkthrough and evidence now separate core, UART interface, unclassified, clock edges and non-clock total; one-image replay labeled as reviewer evidence",
+      "B2_clock_excluded_from_totals": "walkthrough and evidence now state totals exclude two clock nets and report clock transitions separately"
+    },
+    "minor_findings_disposition": {
+      "N1_fmax_language": "walkthrough clarifies all six estimates exceed 12 MHz, model ranges do not overlap, and no hardware clock was measured",
+      "N2_latency": "walkthrough and evidence give core latency/II and separate nominal UART wire budget",
+      "N3_tool_version": "evidence records that the version string was empty and the binary package path/hash identify the tool",
+      "N4_snapshot_pointer": "handoff points to the reviewer before/after hash artifacts and the unchanged-file result"
+    },
+    "correction_review": "accepted",
+    "correction_review_result": "all blocking and minor text findings corrected; counts and percentages checked against the raw captures and reviewer replay logs; no reruns required",
+    "correction_review_test_suite": "542 passed"
+  },
+  "limits": [
+    "Three paired placement seeds on one fixed model pair and one device target.",
+    "Fmax and route timing are nextpnr estimates, not measurements on a programmed FPGA.",
+    "The developer timed window uses the first eight ordered validation inputs. Core and UART categories move in opposite directions; the script's reported total excludes two clock nets and includes unclassified/global-buffer/I/O non-clock categories.",
+    "SDF delays are one modeled corner; inertial simulation can swallow pulses shorter than a modeled path delay.",
+    "Transition counts are unweighted proxies, not power or energy measurements. The eight-image core has fewer extra transitions for C, while the UART interface has more; the one-image replay across seeds shows total differences are placement-dependent.",
+    "No novelty or dataset-generalization claim is established."
+  ]
+}

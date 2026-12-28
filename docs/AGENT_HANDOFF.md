@@ -155,7 +155,40 @@ Reproduction command (choose a fresh output folder):
 ```
 
 Do not rerun into any existing folder. Step5.1 remains independently accepted
-and committed; Step5.3 placement/routing/timing/glitch work remains pending.
+and committed.
+
+## Dec27 — Step5.3 independently accepted
+
+The frozen seed1 Digits control/C board-top pair was routed with nextpnr-ice40
+0.11.1_2 on iCE40UP5K-SG48 at12MHz for placement seeds1–3. All six route
+checks pass. The seed1 SDF captures reroute to bit-identical archives and pass
+8/8 UART replies in both timed and zero-delay modes. Details and hashes are in
+`results/research_dec28/05_hardware/step53_place_route_evidence.json`; the
+walkthrough is `docs/steps/dec28-5.3-place-route-timing.md`.
+
+The review is in `docs/reviews/dec28-5.3-place-route-external-review.md`.
+The initial review accepted routes, timing, resources and raw counts, and held
+closure for text findings B1/B2. The correction recheck accepted the core,
+UART, clock and total breakdown, core/UART latency scopes, clearer route
+estimates and the reviewer one-image placement replay with its limit. The
+reviewer checked all corrected counts and percentages against existing raw
+captures/replay logs; all542 tests pass. No code, configuration, routes or
+captures changed for the text corrections, and no rerun was needed.
+
+The reviewer snapshot is `runs/research_dec28/audit/step53_external_hash_before.txt`
+(SHA256 `9a1d08dda1afacab6679b728a2f3917bce11fe38f5e6b89bbd3f8d1883be47f5`);
+`step53_external_hash_after.log` records that all196 hashes matched. Future
+handoffs should provide the before/after snapshot paths and hashes up front.
+For this text-only correction review, the developer scope snapshot is
+`runs/research_dec28/audit/step53_correction_snapshot_before.json`. It lists
+the corrected walkthrough/evidence and existing review report, and explicitly
+excludes the unrelated user presentation/rubric/notebook/study-plan files.
+Step5.3 is accepted within this scope. Next: Step5.4, check Radiant access and
+prepare a matched power/energy estimate with core and full-board scopes kept
+separate. Do not call activity counts energy measurements. Preserve the
+unrelated presentation, rubric, notebook and study-plan files listed by
+`git status`; no changes to them belong in any Step5.3 commit. CIFAR-10 remains
+deferred and separate from Step5.3.
 
 ## Bounded direction and remaining work
 
