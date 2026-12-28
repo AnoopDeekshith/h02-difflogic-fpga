@@ -1,7 +1,7 @@
 # H02 Project Context
 
 Background for anyone (or any AI assistant) working in this repo.
-Last updated: Dec 26, 2026 (December research continuation below).
+Last updated: Dec 27, 2026 (December research continuation below).
 
 ## Current execution plan — December 28 freeze
 
@@ -9,6 +9,24 @@ The [December execution plan](DLGN_Research_Execution_Plan_Dec28.md) now governs
 new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
+
+**Dec27 — Step 5.4 independently accepted within scope.** Commit `7971906` supplied 34 hash-checked
+portable Step 5.1 files. The separate checkout at `803bbbe` ran matched
+Radiant 2026.1.1.229.0 builds and fresh nextpnr placements. Both Radiant
+designs passed setup and hold at 12 MHz. The control and C used 2,524 and
+2,510 slices. See the [walkthrough](steps/dec28-5.4-radiant-power.md)
+and [handoff](AGENT_HANDOFF.md). Core activity and UART FPGA estimates
+have separate scopes. Both settled simulations passed 270/270 UART replies.
+Radiant estimates 15.263 versus 14.489 µJ per inference at the simulated
+UART rate. The 17-tap placement gap accounts for 206 of 228 µW of the
+5.07% difference. Radiant charges the static reset in the 100% clock row,
+biasing both estimates upward by an unknown amount. The two-state delay
+sensitivity gave 15.609 versus 14.866 µJ per inference. Logic-power
+direction remains unresolved. The [review](reviews/dec28-5.4-radiant-external-review.md)
+preserves the initial HOLD and appended ACCEPT. The activated Icarus
+command passed 520 tests with six historical skips. All 275 recheck
+hashes matched before and after. Step 5.5 is the matched hardware
+comparison before the December 28 freeze.
 
 **Dec26 — Step5.1 Digits seed1 RTL export COMPLETE / independently verified
 within the fixed validation-workload scope.** The fixed control and C exports each

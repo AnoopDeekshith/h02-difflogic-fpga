@@ -966,3 +966,72 @@ Pinned CSV/hash preserved; no global Git option, source or data changed. Debug:
   evidence: `results/research_dec28/05_hardware/step53_place_route_evidence.json`.
   Next: Step5.4, if supported Radiant power estimation is available; keep core
   and full-board estimates separately scoped.
+
+## Dec28 Step 5.4 — Linux preparation, pending independent review
+
+Radiant 2026.1.1.229.0 passed a counter route and a synthetic UART route
+at 12 MHz. Calculator probes used a saved counter project. The matched
+flow stopped at its missing-input checks. The [walkthrough](../../docs/steps/dec28-5.4-radiant-power.md)
+records the transfer paths, activity derivation and limitations. The
+[handoff](../../docs/AGENT_HANDOFF.md) covers preparation only. Two test
+runs each passed 520 and skipped six historical checks with the official-test
+module excluded. No paired vendor estimate or measurement yet.
+
+### Dec28 Step 5.4 — portable exports and settled estimate pending review
+
+Commit `7971906` supplied the 34 hash-checked Step 5.1 files. The separate
+Linux checkout ran two fresh nextpnr routes and two Radiant LSE builds at
+12 MHz. The 270-image settled UART simulation passed all expected bytes
+for both models. At 294.767870 inferences/s the vendor model estimates
+4.499 vs 4.271 mW, or 15.26286 vs 14.48937 µJ per inference. The clock
+estimate accounts for 206 of 228 µW of the difference. One placement
+and aggregate activity factors limit interpretation. The interrupted
+timed attempts provide no paired energy result. See the
+[walkthrough](../../docs/steps/dec28-5.4-radiant-power.md) and
+[handoff](../../docs/AGENT_HANDOFF.md). No electrical measurements.
+
+### Dec28 Step 5.4 — delay sensitivity follow-up
+
+The saved seed 1 routes passed a one-image Icarus SDF reference and the
+two-state event model passed all 270 UART score/class replies. The first
+image agrees on every settled net count, with 147 and 108 timed net
+differences. The cause remains unresolved. The full event capture matches
+the settled counts by category. Its distinct preliminary Radiant estimate
+is 4.601 vs 4.382 mW, or 15.60889 vs 14.86594 µJ per inference. Compared
+with the settled estimate the logic difference changes sign. The original
+settled result remains primary. See the [walkthrough](../../docs/steps/dec28-5.4-radiant-power.md)
+and [review handoff](../../docs/AGENT_HANDOFF.md). Independent review pending.
+
+### Dec28 Step 5.4 — HOLD corrections pending recheck
+
+[Independent second-shell review](../../docs/reviews/dec28-5.4-radiant-external-review.md)
+reproduced the estimates and returned HOLD on B1 and B2. The activated
+venv selected the pip Verilator wrapper, which failed on missing FindBin.
+The explicit `SIM=iverilog` command passed 520 with six historical skips
+in 70.27 s. Logs are in `runs/research_dec28/audit/step54_corrections01/`.
+
+The 100% `clk_c` row includes the inactive reset. Its unseparated tap
+share biases the totals upward by an unknown amount. Reviewer variants
+attribute the 206 µW difference to 221 versus 204 taps at about 12.12 µW
+per tap. The settled difference also includes 20 µW of static power.
+Neither the −2 µW settled nor the +6 µW delay sensitivity resolves logic
+direction. The [walkthrough](../../docs/steps/dec28-5.4-radiant-power.md)
+and [handoff](../../docs/AGENT_HANDOFF.md) record B1, B2 and N1–N7.
+The original estimates and simulations are preserved. No new hardware
+simulation, power replay or electrical measurement was performed.
+
+### Dec28 Step 5.4 — independent recheck ACCEPT
+
+The second-shell verifier appended ACCEPT to the original HOLD report.
+B1, B2 and N1 are resolved. N2–N7 are addressed, with the external
+Lattice guide unavailable offline for the reviewer. All 275 hashes passed
+before and after with no diff in `runs/research_dec28/audit/step54_recheck.poKbTD/`.
+The activated Icarus command passed 520 tests, six skipped, in 52.19 s.
+The six scripts and experiment outputs retain their original hashes.
+
+The [acceptance record](05_hardware/step54_radiant_review_acceptance.json)
+preserves the settled −5.07% and secondary −4.76% FPGA estimates. The
+17-tap difference in one placement per model dominates the comparison.
+The static reset biases both totals upward by an unknown amount. Logic
+and core energy direction, physical energy and novelty remain unverified.
+Next is Step 5.5, the matched hardware comparison and figure.

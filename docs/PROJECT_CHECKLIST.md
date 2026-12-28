@@ -28,8 +28,8 @@ its evidence and any corrections.
 | Dec28 5.1 | **COMPLETE / independently verified for fixed validation workload** | [Seed1 Digits RTL walkthrough](steps/dec28-5.1-digits-seed1-rtl.md), [external review](reviews/dec28-5.1-digits-seed1-rtl-external-review.md): control and C each pass270/270 scores/classes in Icarus and Verilator; independent scalar oracle and gate checks pass; 542 tests /19.64 s. No proof over all inputs, synthesis/routing/timing, board, power or energy claim. |
 | Dec28 5.2 | **COMPLETE / independently accepted within scope** | [Matched mapped activity walkthrough](steps/dec28-5.2-mapped-activity.md), [external review](reviews/dec28-5.2-mapped-activity-external-review.md), [tracked evidence](../results/research_dec28/05_hardware/step52_mapped_activity_evidence.json): same 270-vector order/12 MHz/II=1; RTL/NumPy states and transition masks match; both mapped netlists pass 270 score/class rows. Logical changes −3.660%; total mapped changes −1.132%, with per-net averages unchanged. No physical power/energy claim. |
 | Dec28 5.3 | **COMPLETE / independently accepted within stated scope** | [Place/route/timing walkthrough](steps/dec28-5.3-place-route-timing.md), [external review](reviews/dec28-5.3-place-route-external-review.md), and [tracked evidence](../results/research_dec28/05_hardware/step53_place_route_evidence.json): all six 12 MHz routes pass; seed1 timed captures pass 8/8. Correction review accepts the core/UART/clock/total breakdown, latency and reviewer replay context; 542 tests pass. No physical timing, power or energy measurement. |
-| Dec28 5.4 | Pending | Confirm Radiant access; matched scoped power/energy estimates and board verification where available. Electrical measurement optional. |
-| Dec28 5.5 | Pending | Consolidate accuracy/activity/resources/timing/energy for the same hardware pair, preserving negative/missing results. |
+| Dec28 5.4 | **COMPLETE / independently accepted within scope** | [Walkthrough](steps/dec28-5.4-radiant-power.md), [review](reviews/dec28-5.4-radiant-external-review.md) and [handoff](AGENT_HANDOFF.md). Both designs pass 12 MHz and 270/270 UART replies. Radiant estimates 15.263 vs 14.489 µJ per inference, dominated by the 17-tap gap. The 100% clock row includes static reset. Delay sensitivity gives 15.609 vs 14.866 µJ. Logic direction unresolved. No electrical measurement. [Acceptance record](../results/research_dec28/05_hardware/step54_radiant_review_acceptance.json). |
+| Dec28 5.5 | Next | Consolidate accuracy/activity/resources/timing/energy for the same hardware pair, preserving negative/missing results. |
 
 ## Remaining path to the new paper (December plan)
 
@@ -40,7 +40,7 @@ independently replayed. Software
 figures/interpretation are independently accepted (`2e7f711`); new Digits
 controls are independently accepted (`94d6bad`). The twelve-point Digits
 discovery grid is independently accepted; fixed per-method choices are
-A0.3/B0.01/C0.3 (`dba8258`). Twelve Digits confirmation runs are independently accepted: C passes the frozen all-seeds rule (3.856% mean logical reduction, −0.185 pp loss); A/B fail that rule. A exactly reproduces historical results. Step4.1 now independently accepts C as common method, MNIST A secondary, and the fixed Digits C seed1/control1 hardware pair; new hardware implementation is pending.
+A0.3/B0.01/C0.3 (`dba8258`). Twelve Digits confirmation runs are independently accepted: C passes the frozen all-seeds rule (3.856% mean logical reduction, −0.185 pp loss); A/B fail that rule. A exactly reproduces historical results. Step4.1 now independently accepts C as common method, MNIST A secondary, and the fixed Digits C seed1/control1 hardware pair; Steps 5.1–5.4 are accepted within scope. The matched hardware comparison is next.
 
 Execution order: matched Digits
 anchor and baseline gate → validation selection/hash freeze → held-out
@@ -62,7 +62,7 @@ The working plan reserves Dec 29–30 for manuscript work; actual venue
 requirements must be verified before submission. Sending to the professor or
 submitting requires Anoop's explicit authorization. CIFAR-10, extra stress/
 width sweeps and calibrated electrical energy measurements remain deferred
-or optional. The new hardware experiment and Radiant access are major risks.
+or optional. The single Radiant placement per model and the grouped clock/reset row limit the hardware interpretation.
 Historical Digits results are not a substitute for the new matched comparison.
 
 Historical checklist follows unchanged except for this current-status preface.
