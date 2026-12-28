@@ -1,0 +1,17 @@
+{
+  "IN": 192,
+  "K": 10,
+  "SW": 7,
+  "CW": 4,
+  "LAT": 3,
+  "W": 1000,
+  "D": 4,
+  "G": 100,
+  "head_pipeline": true,
+  "clock_hz": 12000000,
+  "baud_requested": 115200,
+  "hardware_clks_per_bit": 104,
+  "sim_clks_per_bit": 8,
+  "input_bytes": 24,
+  "reply_bytes": 13
+}

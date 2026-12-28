@@ -10,6 +10,12 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+At Anoop's request, the two original Step5.1 `rtl_head` portable exports are
+now tracked under `runs/research_dec28/05_hardware/step51_digits_seed1/`
+for Linux/Radiant access. All34 included files match the accepted export
+hashes. Compiled Mac products and other runs remain ignored. This is artifact
+distribution only; no new research result or independent verification.
+
 **Dec26 — Step5.1 Digits seed1 RTL export COMPLETE / independently verified
 within the fixed validation-workload scope.** The fixed control and C exports each
 pass270/270 ordered validation score/class rows in Icarus13.0 and Verilator

@@ -3,6 +3,17 @@
 Plan: [December execution plan](DLGN_Research_Execution_Plan_Dec28.md).
 Rules: [AGENTS.md](../AGENTS.md).
 
+## Step5.1 artifact access for Linux
+
+At Anoop's explicit request, Git now includes both portable `rtl_head`
+folders under `runs/research_dec28/05_hardware/step51_digits_seed1/`.
+All34 included source/vector/parameter/log files match the original accepted
+export hashes. `simv` and `obj_dir/` remain ignored; rebuild simulator products
+in a scratch copy on Linux. Other runs, source checkpoints and transfer
+archives remain local. See the [access instructions](steps/dec28-5.1-digits-seed1-rtl.md#access-the-frozen-exports-on-linux).
+This distributes existing accepted artifacts; it does not advance Step5.4
+or represent a new review, simulation, power/energy result, or novelty claim.
+
 **Dec28 Step4.2 COMPLETE / independently VERIFIED within its saved-output and
 methodology scope; no blocking findings.**
 [Fresh external review](reviews/dec28-4.2-official-test-external-review.md)

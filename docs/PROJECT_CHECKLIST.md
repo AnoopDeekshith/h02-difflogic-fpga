@@ -10,6 +10,12 @@ Development/review coordination: [shared two-shell handoff](AGENT_HANDOFF.md).
 An entry becomes verified only after the separately launched reviewer accepts
 its evidence and any corrections.
 
+Artifact access: at Anoop's request, both original Step5.1 portable `rtl_head`
+folders are tracked under `runs/research_dec28/05_hardware/step51_digits_seed1/`.
+See the [Linux access instructions](steps/dec28-5.1-digits-seed1-rtl.md#access-the-frozen-exports-on-linux).
+Compiled products and other experiment output remain ignored; research status
+and accepted evidence are unchanged.
+
 | Step | Status | Evidence and next action |
 |---|---|---|
 | Dec28 1.1 | **COMPLETE / independently verified** | [MNIST walkthrough](steps/dec28-1.1-mnist-baseline.md): seed-0 final epoch scores 97.12% soft / 97.03% hard on validation; all 10,000 hard scores/classes and activity independently checked. Official test locked. One seed only; no MNIST RTL, hardware power/energy or novelty evidence. |

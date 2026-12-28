@@ -3,7 +3,30 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
-runs/
+# Keep experiment outputs local, except the frozen Step 5.1 exports requested
+# for Linux/Radiant use. Include portable sources, vectors and original logs;
+# leave simulator executables and obj_dir build products ignored.
+/runs/*
+!/runs/research_dec28/
+/runs/research_dec28/*
+!/runs/research_dec28/05_hardware/
+/runs/research_dec28/05_hardware/*
+!/runs/research_dec28/05_hardware/step51_digits_seed1/
+/runs/research_dec28/05_hardware/step51_digits_seed1/*
+!/runs/research_dec28/05_hardware/step51_digits_seed1/digits-s1-baseline01/
+!/runs/research_dec28/05_hardware/step51_digits_seed1/digits-s1-C-l0.3/
+/runs/research_dec28/05_hardware/step51_digits_seed1/*/*
+!/runs/research_dec28/05_hardware/step51_digits_seed1/digits-s1-baseline01/rtl_head/
+!/runs/research_dec28/05_hardware/step51_digits_seed1/digits-s1-C-l0.3/rtl_head/
+/runs/research_dec28/05_hardware/step51_digits_seed1/*/rtl_head/*
+!/runs/research_dec28/05_hardware/step51_digits_seed1/*/rtl_head/*.sv
+!/runs/research_dec28/05_hardware/step51_digits_seed1/*/rtl_head/*.svh
+!/runs/research_dec28/05_hardware/step51_digits_seed1/*/rtl_head/*.pcf
+!/runs/research_dec28/05_hardware/step51_digits_seed1/*/rtl_head/*.hex
+!/runs/research_dec28/05_hardware/step51_digits_seed1/*/rtl_head/*.npy
+!/runs/research_dec28/05_hardware/step51_digits_seed1/*/rtl_head/params.json
+!/runs/research_dec28/05_hardware/step51_digits_seed1/*/rtl_head/build.log
+!/runs/research_dec28/05_hardware/step51_digits_seed1/*/rtl_head/sim.log
 obj_dir/
 docs/papers/
 

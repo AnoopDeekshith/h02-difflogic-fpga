@@ -1,0 +1,5 @@
+PASS: 270/270 UART images bit-exact (scores + class); recovery checks passed
+- tb_dlgn.sv:132: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.38
+- Verilator: $finish at 9ms; walltime 0.414 s; speed 21.426 ms/s
+- Verilator: cpu 0.413 s on 1 threads; alloced 0 MB
