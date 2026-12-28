@@ -214,3 +214,14 @@ Next is waveform recording and activity analysis; energy measurements remain pen
 | `synth/synth_uart_ice40.sh` | Synthesize the complete UART board top |
 | `sim/run_sim.sh` | Run the testbench with Verilator, Icarus, or Vivado xsim |
 | `tests/` | Gate-table checks and a random-network RTL vs. software check |
+
+## Team and contributions
+
+Authors of the final report: Anoop Deekshith Ravikumar and Lakshmi Prasad Seetharamu.
+
+**Lakshmi Prasad Seetharamu**
+
+- Reviewed the code and checked the correctness of the pipeline.
+- Reviewed the methodology.
+- Contributed to drafting the final report.
+- Reviewed and edited the final report.
