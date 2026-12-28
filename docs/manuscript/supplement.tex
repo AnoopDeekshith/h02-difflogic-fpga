@@ -1,0 +1,105 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+{\Large\bfseries Supplementary evidence for switching-aware training}\\
+{\large Selection across three datasets}
+
+The main paper reports MNIST and Fashion-MNIST. The common method was selected using these two tasks and Digits. This supplement records the full decision and the test pairs. The accompanying CSV files retain the exact counts and model identifiers.
+
+\section*{S1. Selection rule}
+For each dataset, seed 0 screened A (batch mean), B (consecutive differences) and C (gradual batch mean) at 0.01, 0.03, 0.1 and 0.3. For C this is the maximum coefficient. Within the one-point budget, the setting with fewest transitions won. Ties favored more correct predictions, then smaller coefficients. All 36 screening points are in \texttt{discovery\_grid.csv}.
+
+For each selected setting, seeds 1--4 used the same data order, initialization and wiring as their own control. Each pair passed if the candidate had fewer transitions and lost at most one percentage point. A method qualified only when all four pairs passed. Among qualified methods the largest mean paired reduction won within each dataset. The common method had to qualify on all three. If more than one method qualified, the rule used the equal-dataset mean reduction. Only C qualified across all three. MNIST A was retained separately for its larger reduction.
+
+\textbf{Table S1.} Validation means and seed outcomes. Loss is control minus candidate accuracy in percentage points (pp). Reduction is the relative decrease in transitions.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrrl}
+\toprule
+Dataset & Method & Coeff. & Loss (pp) & Reduction (\%) & Pass & Failed seeds\\
+\midrule
+MNIST & A & 0.1 & 0.5625 & 25.809 & 4/4 & --\\
+MNIST & B & 0.03 & 0.8025 & 26.547 & 3/4 & 2\\
+MNIST & C & 0.3 & 0.1050 & 10.179 & 4/4 & --\\
+Fashion-MNIST & A & 0.1 & 0.4425 & 24.302 & 3/4 & 1\\
+Fashion-MNIST & B & 0.03 & 0.6850 & 20.306 & 3/4 & 1\\
+Fashion-MNIST & C & 0.3 & -0.1500 & 7.744 & 4/4 & --\\
+Digits & A & 0.3 & 1.4815 & 16.715 & 1/4 & 1, 2, 4\\
+Digits & B & 0.01 & 0.0926 & 1.620 & 3/4 & 2\\
+Digits & C & 0.3 & -0.1852 & 3.856 & 4/4 & --\\
+\bottomrule\end{tabular}\end{center}
+
+\section*{S2. Digits validation pairs}
+The scikit-learn Digits data use 192 input bits from three thresholds per pixel, four layers of 1,000 gates and a 1,077/270 training/validation split. The 450 reserved images were outside this evaluation. The 270-image sequence gives 269 pairs. A loss of two correct classifications passes the budget, while three fails.
+
+\textbf{Table S2.} Digits counts. Subscript 0 denotes the matched control. $K$ counts correct classifications and $T$ counts settled learned-gate transitions over the full sequence.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrrl}
+\toprule
+Method & Seed & $K_0$ & $K$ & $T_0$ & $T$ & Loss (pp) & Reduction (\%) & Pass\\
+\midrule
+A & 1 & 248 & 245 & 379,602 & 318,730 & 1.111 & 16.036 & No\\
+A & 2 & 253 & 247 & 377,280 & 314,169 & 2.222 & 16.728 & No\\
+A & 3 & 248 & 248 & 376,560 & 315,359 & 0.000 & 16.253 & Yes\\
+A & 4 & 249 & 242 & 379,777 & 312,011 & 2.593 & 17.844 & No\\
+B & 1 & 248 & 246 & 379,602 & 375,116 & 0.741 & 1.182 & Yes\\
+B & 2 & 253 & 249 & 377,280 & 373,369 & 1.481 & 1.037 & No\\
+B & 3 & 248 & 250 & 376,560 & 367,535 & -0.741 & 2.397 & Yes\\
+B & 4 & 249 & 252 & 379,777 & 372,697 & -1.111 & 1.864 & Yes\\
+C & 1 & 248 & 247 & 379,602 & 365,710 & 0.370 & 3.660 & Yes\\
+C & 2 & 253 & 252 & 377,280 & 362,189 & 0.370 & 4.000 & Yes\\
+C & 3 & 248 & 250 & 376,560 & 360,197 & -0.741 & 4.345 & Yes\\
+C & 4 & 249 & 251 & 379,777 & 366,792 & -0.741 & 3.419 & Yes\\
+\bottomrule\end{tabular}\end{center}
+
+The Digits A and control runs reproduce previously studied models. They are counted once. The four-seed evidence is descriptive. Digits is excluded from the reported MNIST and Fashion-MNIST test averages.
+
+\newpage
+{\Large\bfseries Held-out comparisons and measurement scope}
+
+\section*{S3. Official-test results by seed}
+All 20 selected models were evaluated once on the official 10,000-image test partitions in their original order. Four MNIST controls serve both A and C. Four Fashion-MNIST controls serve C. Each model contributes 9,999 adjacent image pairs, or 479,952,000 gate-pair opportunities. The official test counts in Table S3 are the saved run results. The separate test audit verified the saved scores, methodology and statistics without independently replaying every per-layer transition.
+
+\textbf{Table S3.} Correct predictions and total settled gate transitions. Each row compares one candidate with its own control.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Method & Seed & $K_0$ & $K$ & $T_0$ & $T$ & Loss (pp) & Reduction (\%)\\
+\midrule
+MNIST & A & 1 & 9701 & 9649 & 152,645,717 & 113,627,252 & 0.52 & 25.561\\
+MNIST & C & 1 & 9701 & 9698 & 152,645,717 & 137,306,527 & 0.03 & 10.049\\
+MNIST & A & 2 & 9684 & 9643 & 151,345,400 & 111,723,926 & 0.41 & 26.180\\
+MNIST & C & 2 & 9684 & 9691 & 151,345,400 & 135,904,080 & -0.07 & 10.203\\
+MNIST & A & 3 & 9720 & 9650 & 151,582,334 & 112,261,054 & 0.70 & 25.941\\
+MNIST & C & 3 & 9720 & 9694 & 151,582,334 & 135,915,636 & 0.26 & 10.335\\
+MNIST & A & 4 & 9702 & 9674 & 152,213,550 & 113,287,712 & 0.28 & 25.573\\
+MNIST & C & 4 & 9702 & 9680 & 152,213,550 & 136,917,695 & 0.22 & 10.049\\
+Fashion-MNIST & C & 1 & 8316 & 8294 & 176,977,739 & 163,591,003 & 0.22 & 7.564\\
+Fashion-MNIST & C & 2 & 8342 & 8347 & 177,480,070 & 163,804,029 & -0.05 & 7.706\\
+Fashion-MNIST & C & 3 & 8282 & 8306 & 177,203,488 & 163,200,686 & -0.24 & 7.902\\
+Fashion-MNIST & C & 4 & 8256 & 8274 & 176,876,399 & 163,157,785 & -0.18 & 7.756\\
+\bottomrule\end{tabular}\end{center}
+
+For MNIST seed 1, C lost three correct predictions, giving 0.03 pp. Its transition reduction was $100(1-T/T_0)=10.0489\%$. The sample standard deviation describes variation across four seeds on the same split.
+
+\section*{S4. Hardware interpretation}
+The standalone Digits core used a 12 MHz clock and accepted one image per cycle. The seed-1 learned-gate counts in Table S2 correspond to 1,076,000 opportunities. Zero-delay mapped net transitions fell from 398,626 to 394,112. The number of unique mapped net bits fell from 3,565 to 3,523, so the average was nearly unchanged at 111.82 and 111.87 transitions per net.
+
+The UART implementation ran separately from the standalone burst at 104 clocks per bit. The 270 transactions occupied 10,991,700 cycles, giving 294.77 simulated inferences/s. Aggregate activity from a nextpnr-routed simulation was used in the Lattice Radiant 2026.1.1.229.0 calculator with one independent placement per model. The preliminary FPGA estimates use typical process, 25~$^\circ$C and the 1.2 V core and 3.3 V I/O. The FPGA estimates include clock and interface activity and exclude external board components.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrr}
+\toprule
+FPGA estimate & Control & C\\
+\midrule
+Total power (mW) & 4.499 & 4.271\\
+Clock row (mW) & 2.824 & 2.618\\
+Logic including routing (mW) & 0.235 & 0.233\\
+Energy per inference ($\mu$J) & 15.263 & 14.489\\
+Clock-row taps & 221 & 204\\
+\bottomrule\end{tabular}\end{center}
+
+The clock row accounted for 206 of the 228~$\mu$W total gap and included a static reset network billed at full activity. The tap share of reset is unknown. The delay sensitivity calculation changed the logic difference from $-2$ to $+6$~$\mu$W. The sign of the logic effect is unresolved. This is a single-placement vendor estimate, with no electrical measurement.
+
+\textbf{Data files.} See \texttt{selection\_pairs.csv} for all 36 validation pairs, \texttt{paired\_results.csv} for the two image benchmarks, and \texttt{EVIDENCE.md} for the evidence map.
+
+\end{document}
