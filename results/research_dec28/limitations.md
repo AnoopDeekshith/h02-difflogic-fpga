@@ -70,7 +70,18 @@ splits, target, architecture, clock and ordered inputs, with selection on
 validation data. See the [walkthrough](../../docs/steps/dec28-1.2-fashion-mnist-baseline.md)
 and [benchmark context](01_benchmarks/fashion_mnist_baseline/benchmark_context.md).
 
-## CIFAR-10 deferred (Dec 23)
+## CIFAR-10 reopened (Dec 28)
+
+The [current validation-only study](../../docs/steps/dec28-1.3-cifar10.md)
+uses a 40-epoch CPU protocol. The original held-out freeze predates this
+extension. A successful comparison would support a software switching claim
+on the validation partition. The [seed-0 review](../../docs/reviews/dec28-1.3-cifar10-external-review.md)
+accepted the baseline and discovery. The same 5,000 images guided selection
+and reported the discovery effect. Confirmation tests repeatability across
+seeds on this split. The compiler version and CPU flags were absent from
+the training environment record, so bit-exact retraining across hosts is uncertain.
+
+## CIFAR-10 deferred (Dec 23, historical decision)
 
 Step 1.3 is deferred by decision on Dec 23 because only CPU compute is
 available and the MNIST/Fashion-MNIST penalty work needs roughly 31 CPU-hours.

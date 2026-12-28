@@ -1,0 +1,254 @@
+{
+  "schema": "dec28_step54_radiant_review_acceptance_v1",
+  "status": "accepted_within_stated_scope",
+  "base_head": "803bbbe",
+  "portable_export_commit": "7971906",
+  "review": {
+    "path": "docs/reviews/dec28-5.4-radiant-external-review.md",
+    "sha256": "aa90d34cd0ad698c6bb1b59660dc22f64f3a0abfee2a7d2f62a09f435bfc4386"
+  },
+  "review_scope": "Independent second-shell review and correction recheck",
+  "disposition": {
+    "B1": "resolved by explicit SIM=iverilog in the activated environment",
+    "B2": "resolved by documenting the combined clock and static reset row",
+    "N1": "logic direction unresolved",
+    "N2-N7": "addressed in text, AF guide not independently checked offline"
+  },
+  "review_snapshot": {
+    "path": "runs/research_dec28/audit/step54_corrections_before.sha256",
+    "sha256": "9cd80dc2939b26ec824d6b63ea0b9a5fc60f8b77b7f3ed3c3ad6f1c0cd81fb53"
+  },
+  "review_snapshot_files": 275,
+  "before": {
+    "path": "runs/research_dec28/audit/step54_recheck.poKbTD/before.log",
+    "sha256": "354bfd5611005a226d22ac060b201d2c8ff52cff324b48060c1bf0e44bd9bd4b"
+  },
+  "after": {
+    "path": "runs/research_dec28/audit/step54_recheck.poKbTD/after.log",
+    "sha256": "354bfd5611005a226d22ac060b201d2c8ff52cff324b48060c1bf0e44bd9bd4b"
+  },
+  "regression": {
+    "path": "runs/research_dec28/audit/step54_recheck.poKbTD/pytest.log",
+    "sha256": "969ed9d0be1a9f361928caee7db7c83175ce7e5a7580665c20b61e02abebe9dd"
+  },
+  "tests": "520 passed, 6 skipped, official-test module excluded",
+  "original_snapshot": {
+    "path": "runs/research_dec28/audit/step54_sensitivity_before.sha256",
+    "sha256": "611ab6f2b1887a634b19f1232e28d8f6d5dcb2fe650a3f6fc6b3ed4f3e08909d"
+  },
+  "original_documents": "runs/research_dec28/audit/step54_corrections01/original",
+  "primary": {
+    "path": "runs/research_dec28/05_hardware/step54_power01/pair_summary.json",
+    "sha256": "945548f2692f14f724dd9ee3340fbbe3c08687ae0dc1d21430ef11acfe646245"
+  },
+  "secondary": {
+    "path": "runs/research_dec28/05_hardware/step54_power02/pair_summary.json",
+    "sha256": "e5b854646b2a92a36d0c7cbca03e4158db3bd80d52e422365db2fc9bb417368e"
+  },
+  "clock_variants": {
+    "path": "runs/research_dec28/audit/step54_external.3LXX4b/pwc/summary.txt",
+    "sha256": "1e52ac96f7753581d325b6eedcd5129b481712c6b58d6fcefab2a6763c10b411"
+  },
+  "pair": {
+    "control": "digits-s1-baseline01",
+    "candidate": "digits-s1-C-l0.3",
+    "target": "iCE40UP5K-SG48I",
+    "clock_hz": 12000000,
+    "workload": "270 ordered validation images, UART at 104 clocks/bit",
+    "head_pipeline": true,
+    "layer_pipeline": false,
+    "cycles": 10991700,
+    "simulated_inferences_per_s": 294.76787030213706
+  },
+  "models": {
+    "digits-s1-baseline01": {
+      "settled_power_w": {
+        "static_w": 0.000728,
+        "dynamic_w": 0.003772,
+        "total_w": 0.004499,
+        "logic_including_routing_dynamic_w": 0.000235,
+        "clocks_dynamic_w": 0.002824,
+        "io_dynamic_w": 0.000712
+      },
+      "settled_energy_j_per_inference": {
+        "static_j_per_inference": 2.46974e-06,
+        "dynamic_j_per_inference": 1.2796510000000001e-05,
+        "total_j_per_inference": 1.5262857500000003e-05,
+        "logic_including_routing_dynamic_j_per_inference": 7.972375e-07,
+        "clocks_dynamic_j_per_inference": 9.58042e-06,
+        "io_dynamic_j_per_inference": 2.41546e-06
+      },
+      "settled_activity": {
+        "method": "zero-delay settled",
+        "nets": 4304,
+        "changes": 76303534,
+        "cycles": 10991700,
+        "rx_transitions": 24920,
+        "tx_transitions": 21886,
+        "rx_and_button_af_pct": 0.11335826123347617,
+        "tx_af_pct": 0.19911387683433865,
+        "af_pct": 0.16129003033143663,
+        "completed_inferences": 270,
+        "inferences_per_s": 294.76787030213706,
+        "capture_sha256": "6b5e2e082e3c7da62674f120b1a6cc89be2956be3c8df18d596b5f18d6463897",
+        "nextpnr_route_sha256": "0f527a82f07f9bb65d6b2df7b5740853232b2d4d8854ba7251ff753aad0eee89",
+        "nextpnr_bitstream_sha256": "3e4f285d0df33a6a6ee2c14619950864424f853df2ce19a5d4586faf9f8cc4dd"
+      },
+      "delay_power_w": {
+        "static_w": 0.000728,
+        "dynamic_w": 0.003874,
+        "total_w": 0.004601,
+        "logic_including_routing_dynamic_w": 0.000337,
+        "clocks_dynamic_w": 0.002825,
+        "io_dynamic_w": 0.000712
+      },
+      "delay_energy_j_per_inference": {
+        "static_j_per_inference": 2.46974e-06,
+        "dynamic_j_per_inference": 1.3142545e-05,
+        "total_j_per_inference": 1.5608892500000002e-05,
+        "logic_including_routing_dynamic_j_per_inference": 1.1432725000000001e-06,
+        "clocks_dynamic_j_per_inference": 9.5838125e-06,
+        "io_dynamic_j_per_inference": 2.41546e-06
+      },
+      "delay_activity": {
+        "method": "Two-state SDF-derived sensitivity",
+        "nets": 4304,
+        "changes": 109155852,
+        "cycles": 10991700,
+        "rx_transitions": 24920,
+        "tx_transitions": 21886,
+        "rx_and_button_af_pct": 0.11335826123347617,
+        "tx_af_pct": 0.19911387683433865,
+        "af_pct": 0.23073309658152671,
+        "completed_inferences": 270,
+        "inferences_per_s": 294.76787030213706,
+        "capture_sha256": "40c833c725e2cbd96a6d7095480e5d3a2d8c5515be746191deea4222ebb56388",
+        "nextpnr_route_sha256": "0f527a82f07f9bb65d6b2df7b5740853232b2d4d8854ba7251ff753aad0eee89",
+        "nextpnr_bitstream_sha256": "3e4f285d0df33a6a6ee2c14619950864424f853df2ce19a5d4586faf9f8cc4dd",
+        "settled_capture_sha256": "6b5e2e082e3c7da62674f120b1a6cc89be2956be3c8df18d596b5f18d6463897"
+      },
+      "radiant_route": {
+        "udb_sha256": "c44dc9a1cbc499a6c1bc4b8fd042b39576b306ce81dc231bf4a709ce9ce2f87c",
+        "clocks": [
+          "PRIMARY \"clk_c\" from comp \"clk\" on CLK_PIN site \"35 (PR13B)\", clk load = 474, ce load = 0, sr load = 0",
+          "PRIMARY \"reset_pipe[1]\" from Q1 on comp \"board.adapter.SLICE_4314\" on site \"R13C17D\", clk load = 0, ce load = 0, sr load = 221",
+          "PRIMARY \"board.adapter.n27559\" from F0 on comp \"board.adapter.receiver.SLICE_1221\" on site \"R13C2D\", clk load = 0, ce load = 96, sr load = 0"
+        ],
+        "packed_slices": 2524,
+        "par_sha256": "7c71c02502cc28fa516113b84f4d0c359cb1400eade65493b2dce93ba92ebbfd",
+        "twr_sha256": "d148b9e47759b8753f724f98684c752992eaaa5aa240a321d56f1f8c473e0c69"
+      },
+      "radiant_pcf_sha256": "2f1fa7ae785770b25c221b6b43d9c73cd9fd889c106098d67ca482b530217cec",
+      "settled_csv": {
+        "path": "runs/research_dec28/05_hardware/step54_power01/digits-s1-baseline01/uart.csv",
+        "sha256": "0d02026ecf8bd2a560dd52874aa38b0b04863f4defb6cca797efa6db7dc6246b"
+      },
+      "delay_csv": {
+        "path": "runs/research_dec28/05_hardware/step54_power02/digits-s1-baseline01/uart.csv",
+        "sha256": "9bfb4d911fb7a485e13582801f7d4e70e407e0ce464008c50657ec1bc7d6e684"
+      }
+    },
+    "digits-s1-C-l0.3": {
+      "settled_power_w": {
+        "static_w": 0.000708,
+        "dynamic_w": 0.003563,
+        "total_w": 0.004271,
+        "logic_including_routing_dynamic_w": 0.000233,
+        "clocks_dynamic_w": 0.002618,
+        "io_dynamic_w": 0.000712
+      },
+      "settled_energy_j_per_inference": {
+        "static_j_per_inference": 2.40189e-06,
+        "dynamic_j_per_inference": 1.2087477500000001e-05,
+        "total_j_per_inference": 1.44893675e-05,
+        "logic_including_routing_dynamic_j_per_inference": 7.904525000000001e-07,
+        "clocks_dynamic_j_per_inference": 8.881565e-06,
+        "io_dynamic_j_per_inference": 2.41546e-06
+      },
+      "settled_activity": {
+        "method": "zero-delay settled",
+        "nets": 4260,
+        "changes": 76504125,
+        "cycles": 10991700,
+        "rx_transitions": 24920,
+        "tx_transitions": 21936,
+        "rx_and_button_af_pct": 0.11335826123347617,
+        "tx_af_pct": 0.1995687655230765,
+        "af_pct": 0.16338432443327597,
+        "completed_inferences": 270,
+        "inferences_per_s": 294.76787030213706,
+        "capture_sha256": "1061068544e2bdbb20e6a763c190e6d9a77aa5ec0fe8d056a4593fd531c19237",
+        "nextpnr_route_sha256": "fce6efd7bad6b0464c9defc69ceb753d8aa4d56c892b16b40fb4aa4c0cbb8c05",
+        "nextpnr_bitstream_sha256": "5467da35cc8f6cb4d1c0037091e82c7ef32b4e9edeb56b28175827b6a82102e4"
+      },
+      "delay_power_w": {
+        "static_w": 0.000708,
+        "dynamic_w": 0.003674,
+        "total_w": 0.004382,
+        "logic_including_routing_dynamic_w": 0.000343,
+        "clocks_dynamic_w": 0.002619,
+        "io_dynamic_w": 0.000712
+      },
+      "delay_energy_j_per_inference": {
+        "static_j_per_inference": 2.40189e-06,
+        "dynamic_j_per_inference": 1.2464045000000001e-05,
+        "total_j_per_inference": 1.4865934999999998e-05,
+        "logic_including_routing_dynamic_j_per_inference": 1.1636275e-06,
+        "clocks_dynamic_j_per_inference": 8.8849575e-06,
+        "io_dynamic_j_per_inference": 2.41546e-06
+      },
+      "delay_activity": {
+        "method": "Two-state SDF-derived sensitivity",
+        "nets": 4260,
+        "changes": 112760539,
+        "cycles": 10991700,
+        "rx_transitions": 24920,
+        "tx_transitions": 21936,
+        "rx_and_button_af_pct": 0.11335826123347617,
+        "tx_af_pct": 0.1995687655230765,
+        "af_pct": 0.24081452454030508,
+        "completed_inferences": 270,
+        "inferences_per_s": 294.76787030213706,
+        "capture_sha256": "db1cb698503d3f0284f7c135eb2516bfe239cd8a04d778c4202798f1f20d36a1",
+        "nextpnr_route_sha256": "fce6efd7bad6b0464c9defc69ceb753d8aa4d56c892b16b40fb4aa4c0cbb8c05",
+        "nextpnr_bitstream_sha256": "5467da35cc8f6cb4d1c0037091e82c7ef32b4e9edeb56b28175827b6a82102e4",
+        "settled_capture_sha256": "1061068544e2bdbb20e6a763c190e6d9a77aa5ec0fe8d056a4593fd531c19237"
+      },
+      "radiant_route": {
+        "udb_sha256": "f94a585f9829eec8fb7cd00a66a4c6261ff28fd9c4d08fbe5988e1dd69ad7392",
+        "clocks": [
+          "PRIMARY \"clk_c\" from comp \"clk\" on CLK_PIN site \"35 (PR13B)\", clk load = 473, ce load = 0, sr load = 0",
+          "PRIMARY \"reset_pipe[1]\" from Q1 on comp \"board.SLICE_1231\" on site \"R16C28D\", clk load = 0, ce load = 0, sr load = 220",
+          "PRIMARY \"board.adapter.n27485\" from F0 on comp \"board.adapter.receiver.SLICE_1264\" on site \"R13C2C\", clk load = 0, ce load = 96, sr load = 0"
+        ],
+        "packed_slices": 2510,
+        "par_sha256": "467e0ee620cf554c6a4a08a0c6ddfcea131d6950b84eec2aef54aabe5c242707",
+        "twr_sha256": "13c00e1bd85ff808d9f439aa91b6132c4c90fafa02489ddf1453b779afa55838"
+      },
+      "radiant_pcf_sha256": "9e79471d3184852288d63a0c40390e03e074b052ece8f277424452867967be0e",
+      "settled_csv": {
+        "path": "runs/research_dec28/05_hardware/step54_power01/digits-s1-C-l0.3/uart.csv",
+        "sha256": "aae3c2c091bff97adae1c4c20d8f81e5ab2fc9a5a3240e164f3f5c0f3ff393c9"
+      },
+      "delay_csv": {
+        "path": "runs/research_dec28/05_hardware/step54_power02/digits-s1-C-l0.3/uart.csv",
+        "sha256": "516e24c0b7706f286c4e655eddb5463bde3d034d63f5138e2e73f33b1998f0ff"
+      }
+    }
+  },
+  "settled_total_change_pct": -5.067792842853979,
+  "delay_total_change_pct": -4.759834818517728,
+  "clock_row": {
+    "taps_control": 221,
+    "taps_candidate": 204,
+    "difference_uw": 206,
+    "empirical_uw_per_tap": 12.117647058823529,
+    "static_reset_included_at_100pct": true,
+    "bias": "Both totals biased upward by unknown reset tap and spine shares"
+  },
+  "limits": [
+    "One Radiant placement per model, preliminary FPGA board-top estimate",
+    "Separate nextpnr activity inputs. Two-state sensitivity differs from Icarus on 147 and 108 first-image timed net counts.",
+    "No resolved logic or core energy direction, electrical measurement, causal saving or novelty claim"
+  ]
+}

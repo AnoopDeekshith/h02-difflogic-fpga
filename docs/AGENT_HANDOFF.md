@@ -3,6 +3,144 @@
 Plan: [December execution plan](DLGN_Research_Execution_Plan_Dec28.md).
 Rules: [AGENTS.md](../AGENTS.md).
 
+## Dec28 — CIFAR-10 Step 1.3 and validation extension
+
+**ACCEPT — seed-0 baseline and discovery only.** The [independent review](reviews/dec28-1.3-cifar10-external-review.md)
+reported no blockers. Logs are under `runs/research_dec28/audit/cifar10_external.7LvunR/`.
+Four-seed confirmation is running and will require its own review.
+The [walkthrough](steps/dec28-1.3-cifar10.md) records pilot
+v1 and the separately frozen v2 study. Use the Linux checkout at
+`~/h02-difflogic-fpga-dec27`. The original seed-0 runs used base commit
+`bd6869d` with the frozen source hashes below. The plan SHA-256 is
+`1e1f0d4a24568c8a434ebb1e3c1ddf7652fa222df9a42a1270361a044af67534`.
+The completed discovery record has SHA-256
+`3286e6e6eed61435032b1a915765735007a7bd97bcc0be8a53ed8a28e24ecb46`.
+The 13 accepted seed-0 models include the control with 2,481/5,000 correct
+and 92,919,809 transitions. The verifier confirmed selection of A 0.1,
+B 0.03 and C 0.3 under the 50-image loss limit. The developer
+logs are under `runs/research_dec28/audit/cifar10_discovery.f7dskggu/`.
+Do not edit training sources or start duplicate jobs. The official test
+set stays locked.
+
+### Seed-0 review commands and confirmation follow-up
+
+Review the training-only loader, split and threshold encoding, C++ gate
+formula and gradients, source snapshots, per-epoch order and final checkpoint.
+Check that all hard predictions and settled transitions reproduce with an
+independent batch size. Check the first eight warm-up epochs of Method C
+against each corresponding control. For the completed comparison, recompute
+the discovery choices, four-seed changes and per-seed 1 pp decisions.
+Separate the pilot, validation evidence and earlier held-out results.
+
+```bash
+cd ~/h02-difflogic-fpga-dec27
+source .venv/bin/activate
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+r=runs/research_dec28/cifar10_v2
+cat "$r/cifar10-s0-ctrl-l0/status.json"
+tail -n 10 "$r/comparison.log"
+sha256sum "$r/plan.json" results/research_dec28/01_benchmarks/cifar10_baseline/protocol_v2.json
+SIM=iverilog python -m pytest tests -q -rs --ignore=tests/test_official_test_evaluation.py
+python scripts/audit_cifar10.py discovery
+python -c 'from scripts.compare_cifar10 import discovery; print(discovery(False))'
+```
+
+After `confirmation.json` exists, also run
+
+```bash
+python scripts/compare_cifar10.py verify
+python scripts/audit_cifar10.py all
+```
+
+Before and after review, check the frozen source files and completed run
+directories only. The developer's 410-entry snapshot can be checked from
+the repository root with `sha256sum -c runs/research_dec28/audit/cifar10_discovery.f7dskggu/before.sha256`.
+Leave active files out of the snapshot. For confirmation, take a new snapshot
+covering the completed runs and both summaries. Write the follow-up report
+to `docs/reviews/dec28-2.6-cifar10-external-review.md` and logs to a new
+directory beneath `runs/research_dec28/audit/`. Record ACCEPT or HOLD
+with evidence and any blockers. The developer handles corrections, the
+disposition and commit after independent acceptance.
+
+## Dec27 — Step 5.4 Linux comparison
+
+**Step 5.4 independently accepted within the stated scope.** The verifier
+in Anoop's second shell appended ACCEPT to the [review](reviews/dec28-5.4-radiant-external-review.md).
+The original HOLD and its corrections are preserved. The [walkthrough](steps/dec28-5.4-radiant-power.md)
+and [acceptance record](../results/research_dec28/05_hardware/step54_radiant_review_acceptance.json)
+document the results. Review and recheck logs are under
+`runs/research_dec28/audit/step54_external.3LXX4b/` and
+`runs/research_dec28/audit/step54_recheck.poKbTD/`.
+
+### Accepted corrections
+
+- **B1**. Activating the venv exposes the pip Verilator wrapper, which
+  fails before simulation because Perl FindBin is missing. The corrected
+  command explicitly selects Icarus. The developer reproduced both failures
+  and reran the command below with 520 passed and six historical fixtures
+  skipped in 70.27 s. The reviewer confirmed the same result in 52.19 s. See `step54_corrections01/rtl_failure.log` and
+  `step54_corrections01/pytest.log` under the audit directory.
+- **B2**. The 100% `clk_c` row bills the pad-driven clock and the static
+  fabric-fed reset. The reset has zero transitions in the capture. The
+  saved PCFs cannot separate its taps and spines. This biases each total
+  upward by an unknown amount. The reviewer's variants in `pwc/summary.txt`
+  show 13 µW per design for the fabric feed and one trunk. The 221 vs 204
+  tap counts explain the entire 206 µW clock difference at about 12.12 µW
+  per tap in these placements. This is a preliminary vendor-model coefficient.
+- **N1–N7**. The sign of the logic difference remains unresolved. The
+  settled −2 µW is near the 1 µW report resolution. The sensitivity +6 µW
+  is comparable to the first-image asymmetric simulator discrepancy.
+  The walkthrough records the UART carry-chain differences, ignored helper
+  hashes, global mapping, static contribution, asynchronous-reset assumption
+  and Lattice AF examples. The reviewer could not check the external guide
+  offline.
+
+```bash
+cd ~/h02-difflogic-fpga-dec27
+source .venv/bin/activate
+SIM=iverilog python -m pytest tests -q -rs --ignore=tests/test_official_test_evaluation.py
+```
+
+### Evidence and limits
+
+Both designs passed 270/270 settled and C++ UART replies against the
+accepted arrays. All 34 portable Step 5.1 files from `7971906` matched
+their hashes. The fresh Linux nextpnr placements in `step54_uart01` and
+Radiant 2026.1.1.229.0 builds in `step54_build01` passed at 12 MHz.
+The accepted Step 5.3 placements are separate. The streaming core AF
+values of 42.076601% and 42.108032% are activity proxies.
+
+At 294.767870 simulated inferences/s, the primary settled estimate
+(`step54_settled05`, `step54_power01`) gives 4.499 versus 4.271 mW and
+15.26286 versus 14.48937 µJ per UART inference (−5.07%). The 17-tap gap
+accounts for 206 of 228 µW, with 20 µW from static and 2 µW from logic.
+The separate two-state sensitivity (`step54_sdf09`, `step54_power02`)
+gives 15.60889 versus 14.86594 µJ (−4.76%). The first image agrees on
+all settled net counts, with timed differences on 147 and 108 nets
+between `step54_timed_ref01` and `step54_sdf08`. The cause remains
+unresolved. The six-reply partial runs in `step54_uart02` are excluded.
+
+The estimates cover one Radiant placement per model and the FPGA board
+top only. No electrical measurement, core energy claim or novelty claim.
+
+### Preservation and next step
+
+The recheck verified all 275 hashes before and after with no diff.
+The reviewed snapshot is `runs/research_dec28/audit/step54_corrections_before.sha256`.
+The six pre-correction documents are archived in
+`runs/research_dec28/audit/step54_corrections01/original/`. The developer
+updated the project records after acceptance. The six scripts and experiment
+outputs retain the reviewed hashes.
+
+**Next is Dec28 Step 5.5.** Consolidate the fixed pair's accuracy, activity,
+resources, timing and vendor energy estimates in the [hardware comparison](DLGN_Research_Execution_Plan_Dec28.md#step-55--hardware-results-comparison).
+Keep streaming core activity, the eight-image SDF diagnostic and the
+270-image UART estimates separately labeled. Show the placement-dependent
+tap gap, the reset bias and the unresolved logic direction. Mark unavailable
+fanout-weighted activity, physical board checks and electrical energy explicitly.
+Prepare the hardware figure and a separate two-shell review before freezing
+the evidence. Keep the frozen pair and preserve both Linux checkouts.
+
 ## Step5.1 artifact access for Linux
 
 At Anoop's explicit request, Git now includes both portable `rtl_head`

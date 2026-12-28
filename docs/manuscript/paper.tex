@@ -1,0 +1,204 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,booktabs,graphicx,cite}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Switching-Aware Training of Logic Gate Networks\\on MNIST and Fashion-MNIST}
+\author{\IEEEauthorblockN{Anoop Deekshith Ravikumar}
+\IEEEauthorblockA{Department of Electrical and Computer Engineering\\University of California, Santa Cruz}}
+\maketitle
+
+\begin{abstract}
+We compare three training penalties for reducing settled Boolean transitions in differentiable logic gate networks. We select settings on validation data and compare each classifier with its unregularized control over four matched seeds per dataset. On the official MNIST and Fashion-MNIST test sets, a gradually introduced penalty reduced gate transitions by 10.16\% and 7.73\%, respectively. Mean accuracy changed by $-0.11$ and $+0.06$ percentage points. All eight pairs stayed within the one-percentage-point accuracy budget. On MNIST, a fixed penalty reduced transitions by 25.81\% at a mean accuracy cost of 0.48 points. Only the gradual setting qualified on all validation seeds across both tasks and a smaller Digits benchmark.
+\end{abstract}
+\begin{IEEEkeywords}
+differentiable logic gates, switching activity, regularization, classification
+\end{IEEEkeywords}
+
+\section{Introduction}
+Neural inference uses energy to move operands and perform arithmetic \cite{horowitz}. A differentiable logic gate network (DLGN) can implement its learned layers as a circuit of two-input Boolean gates \cite{petersen}. Once the circuit is built, each gate computes its function without fetching weights or multiplying inputs. The readout still counts the final outputs to classify an image. Internal signals also charge and discharge capacitances as inputs change. At fixed capacitance and supply voltage, fewer charging events reduce the energy spent on that node.
+
+Two classifiers of the same size can produce different numbers of transitions on the same images. Consider a gate whose two inputs often agree. An exclusive OR will usually output zero, whereas a gate that copies one input may switch frequently. Can training exploit the choice of gate function while preserving accuracy?
+
+We compare three ways to add a switching cost to classification. The first estimates switching from the fraction of examples on which a gate is active. The second penalizes differences between consecutive examples. The third introduces the first cost gradually. We evaluate the resulting Boolean networks on two image datasets, matching each model to a control trained with the same wiring and example order.
+
+We characterize the accuracy--activity trade-off at fixed network size. A gradual penalty passed the accuracy criterion on every seed of both tasks. A fixed penalty gave a larger reduction on MNIST but failed on one Fashion-MNIST seed.
+
+\section{Related Work}
+Petersen \emph{et al.} relaxed the choice among the 16 Boolean functions of two inputs \cite{petersen}. Later work introduced convolutional logic trees \cite{conv} and learned connections \cite{mommen}. These approaches change which features a network can represent. We keep the connections fixed to study the effect of the training objective.
+
+Nguyen \emph{et al.} incorporated actuator cost into a learning objective for closed-loop stimulation \cite{nguyen}. In DLGNs, Fieldhouse and Tang minimized expected standard-cell area \cite{fieldhouse}. A small cell can switch often, so area alone leaves the switching rate unspecified. Spingarn Eliezer \emph{et al.} used modeled bit flips to set a power budget for quantized arithmetic \cite{pann}. DiffPower uses the same independent-sample transition probability as our first penalty, with capacitance weighting for circuit optimization \cite{diffpower}. We compare unweighted gate-output penalties during classifier training, before layout.
+
+FPGA studies have examined how network width, depth and readout affect resources and power \cite{wormald}. Here the layer sizes and the readout stay fixed. We ask how far a change in the objective alone can move the accuracy--activity trade-off for this architecture.
+
+\section{Training for Lower Activity}
+\subsection{From a soft gate to a Boolean function}
+Each gate has two fixed input wires. During training its 16 parameters determine a probability vector through a softmax. For soft inputs $a,b\in[0,1]$, let $q_{ij}$ be the probability-weighted mean of the truth-table entry at binary input $(i,j)$. The gate output is
+\begin{align}
+y={}&(1-a)(1-b)q_{00}+(1-a)bq_{01}\nonumber\\
+   &+a(1-b)q_{10}+abq_{11}.
+\end{align}
+After training, each gate takes the Boolean function with the largest parameter. Each of ten classes receives 800 last-layer outputs. The integer score ranges from 0 to 800. Training uses cross-entropy on the group sums divided by a temperature of 10. At inference the largest integer sum wins, with ties resolved by the lowest class index.
+
+\subsection{Three penalties}
+Let $y_{gj}$ denote the soft output of gate $g$ on example $j$ in a batch of $B$ examples. Let $N$ be the number of learned gates. All three objectives have the form
+\begin{equation}
+\mathcal L=\mathcal L_{\mathrm{CE}}+\lambda_e R,
+\end{equation}
+where $\mathcal L_{\mathrm{CE}}$ is cross-entropy and $\lambda_e$ is the coefficient at epoch $e$. The control uses $\lambda_e=0$. Each penalty includes all learned layers and excludes the encoder and class sums.
+
+\textit{A. Batch mean.} For two independent binary outputs with probability $p$ of a one, the probability of a change is $p(1-p)+(1-p)p$. We replace $p$ by the batch mean of the soft outputs and use
+\begin{equation}
+p_g=\frac{1}{B}\sum_{j=1}^{B}y_{gj},\qquad
+R_A=\frac{1}{N}\sum_{g=1}^{N}2p_g(1-p_g).
+\end{equation}
+A gate that usually emits the same value incurs a small cost. The approximation discards order. For example, $0011$ and $0101$ both give $p_g=0.5$ but have one and three changes, respectively.
+
+\textit{B. Consecutive differences.} We penalize changes within the shuffled batch,
+\begin{equation}
+R_B=\frac{\sum_{g=1}^{N}\sum_{j=2}^{B}|y_{gj}-y_{g,j-1}|}{N(B-1)}.
+\end{equation}
+For Boolean outputs each difference counts one change or zero. During training, a gate that emits $0.5$ on every example has zero cost under B. Its final Boolean function may still switch. This motivates evaluating the discrete network. Training pairs stop at batch boundaries.
+
+\textit{C. Gradual batch mean.} We use $R_A$ with a schedule that gives classification a head start. Over 60 epochs,
+\begin{equation}
+\lambda_e=\lambda_{\max}\min\{1,\max\{0,(e-12)/24\}\}.
+\end{equation}
+The first 12 epochs use cross-entropy alone. The coefficient reaches its maximum at epoch 36 and stays there through epoch 60. A and B use constant coefficients throughout.
+
+\section{Experimental Design}
+\subsection{Matched controls}
+MNIST \cite{mnist} and Fashion-MNIST \cite{fashion} each contain 60,000 training and 10,000 test images. We split each training set into 50,000 training and 10,000 validation examples by stratified sampling in scikit-learn with split seed 0. A pixel becomes one if its 8-bit intensity is at least 128. The 784 bits enter the network in row-major order.
+
+For both datasets we adopt the six layers of 8,000 gates and temperature of 10 from the small MNIST model in \cite{petersen}. We train the 48,000 gates with Adam at learning rate 0.01, batch size 100, for 60 epochs (30,000 updates). We evaluate the final checkpoint. The different training budget in \cite{petersen} motivates using a local unregularized reference.
+
+The random wiring stays fixed during training. Each seed shares wiring, initialization and epoch permutations with its control. We reuse controls across methods. Evaluation uses a common validation order and the original test order. Both benchmarks run in software.
+
+\subsection{Counting transitions}
+For image $t$, let $b_g(t)$ denote the settled Boolean output of gate $g$. Over $M$ images, the transition rate per gate per adjacent pair is
+\begin{equation}
+r=\frac{\sum_{t=2}^{M}\sum_{g=1}^{N}|b_g(t)-b_g(t-1)|}{N(M-1)}.
+\end{equation}
+Evaluation counts all adjacent pairs, including those across batch boundaries. For either 10,000-image partition there are 479,952,000 opportunities. Multiplying $r$ by $N$ gives the mean number of gate transitions per image pair.
+
+Let $r_0$ be the control rate for the same seed. Let $a_0$ and $a$ be control and candidate hard accuracies in percent. We report accuracy loss $a_0-a$ in percentage points and relative reduction $100(r_0-r)/r_0$ in percent. A negative loss means accuracy increased. We set a one-point budget before selection. It allows at most 100 additional errors in 10,000 images.
+
+\subsection{Selection before test evaluation}
+On seed 0 we screened 0.01, 0.03, 0.1 and 0.3 per method. Within budget, we minimized transitions, breaking ties by higher accuracy then smaller coefficient. Both datasets selected A at 0.1, B at 0.03 and C at the grid maximum of 0.3.
+
+On the same validation split, seeds 1--4 each had to reduce activity and meet the accuracy budget. The common method also had to qualify on Digits. We froze that method and a separate MNIST choice before testing 20 distinct models in 12 pairs. Tables report mean hard accuracy and paired changes as mean $\pm$ sample standard deviation.
+
+\section{Results}
+\subsection{Which settings survive a change of seed?}
+In the seed-0 sweep, B at 0.3 reduced activity by 82.09\% on MNIST and 80.25\% on Fashion-MNIST. The corresponding accuracy losses were 16.45 and 18.23 points. The one-point budget excluded both runs.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{validation.pdf}
+\caption{Validation changes for seeds 1--4. Shading marks losses above one point.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Validation results across four paired seeds.}
+\label{tab:val}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Method & Acc. (\%) & Loss (pp) & Reduction (\%) & Pass\\
+\midrule
+MNIST & Control & 96.980 & -- & -- & --\\
+ & A & 96.418 & $0.563\pm0.112$ & $25.81\pm0.33$ & 4/4\\
+ & B & 96.178 & $0.803\pm0.251$ & $26.55\pm0.52$ & 3/4\\
+ & C & 96.875 & $0.105\pm0.130$ & $10.18\pm0.16$ & 4/4\\
+\midrule
+Fashion & Control & 83.998 & -- & -- & --\\
+ & A & 83.555 & $0.443\pm0.639$ & $24.30\pm0.66$ & 3/4\\
+ & B & 83.313 & $0.685\pm0.551$ & $20.31\pm0.66$ & 3/4\\
+ & C & 84.148 & $-0.150\pm0.260$ & $7.74\pm0.14$ & 4/4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All six mean losses were below one point (Table~\ref{tab:val}). Yet B lost 1.12 points on MNIST seed 2. A and B lost 1.10 and 1.48 points on Fashion-MNIST seed 1. Each point in Fig.~\ref{fig:tradeoff} compares one seed with its control.
+
+Only C passed all seeds on MNIST, Fashion-MNIST and Digits. On MNIST, A also qualified and reduced activity more than C. We retained A as a secondary MNIST comparison. Results for B and Fashion-MNIST A stop at validation.
+
+\subsection{Do the reductions persist on unseen images?}
+\begin{table}[t]
+\caption{Paired results on the official test sets.}
+\label{tab:test}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Dataset & Method & Acc. (\%) & Loss (pp) & Reduction (\%)\\
+\midrule
+MNIST & Control & 97.018 & -- & --\\
+ & C & 96.908 & $0.110\pm0.156$ & $10.159\pm0.138$\\
+ & A & 96.540 & $0.478\pm0.178$ & $25.814\pm0.301$\\
+\midrule
+Fashion & Control & 82.990 & -- & --\\
+ & C & 83.053 & $-0.063\pm0.204$ & $7.732\pm0.140$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 12 selected pairs reduced activity and met the accuracy budget on the test set (Table~\ref{tab:test}). For C, the mean number of transitions per image pair fell from 15,196 to 13,652 on MNIST and from 17,715 to 16,345 on Fashion-MNIST. The largest accuracy loss for C was 0.26 points on MNIST and 0.22 points on Fashion-MNIST. The small mean accuracy gain on Fashion-MNIST includes a loss on one seed.
+
+A cut the MNIST count to 11,274 transitions per pair. Its largest loss was 0.70 points. On average it added about 48 errors per 10,000 images to the control's 298. Relative to C, A saved about 2,379 additional transitions per pair at a cost of 0.37 additional accuracy points on average. Mean reductions differed by less than 0.03 points between validation and test in each group.
+
+\subsection{Where do the changes occur?}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{layers.pdf}
+\caption{Mean validation transition rate by layer for seeds 1--4.}
+\label{fig:layers}
+\end{figure*}
+
+C reduced activity in every layer on both tasks. On Fashion-MNIST the mean rate fell from 0.329 to 0.303 in the first layer and from 0.427 to 0.409 in the last. The larger reductions under A were also concentrated in the earlier layers. On MNIST, A lowered the first-layer rate from 0.207 to 0.126 transitions per gate per pair. The last layer fell from 0.437 to 0.397. The relative changes are about 39\% and 9\%, respectively. Fashion-MNIST shows the same pattern for A. Its first-layer rate fell from 0.329 to 0.215, and its last-layer rate fell from 0.427 to 0.399 (Fig.~\ref{fig:layers}).
+
+A gate can remain constant over the evaluated images even when its truth table contains both zero and one. On MNIST, the mean number of gates with no observed changes rose from 4,807 in the control to 11,251 under A. The mean count of gates with an explicitly constant truth table rose from 1,942 to 3,620. The latter accounts for only part of the increase. Some learned functions may receive a restricted set of inputs. The observed counts alone cannot identify the cause or show how many gates a synthesis tool would eliminate.
+
+\section{Discussion}
+\subsection{What the comparisons establish}
+C differed from A in peak coefficient and duration. The comparison cannot isolate the effect of the ramp. A schedule study would need separate controls for peak and cumulative penalty weight.
+
+The one-point budget is an engineering criterion. Four seeds on one split describe training variation. Both datasets share dimensions, encoding and architecture. Reordering images can change transitions without affecting accuracy. Our reductions apply to the specified orders.
+
+\subsection{From transitions to hardware power}
+The software count omits capacitance, glitches, routing, clock and interface activity.
+
+A separate check used the scikit-learn $8\times8$ Digits data \cite{digits}, four layers of 1,000 gates and an iCE40UP5K-SG48 at 12 MHz. The seed-1 control and C classified 248 and 247 of 270 validation images correctly. In zero-delay simulation at one image per clock, standalone RTL gate transitions fell from 379,602 to 365,710. Mapped net transitions fell by 1.13\%, with nearly unchanged activity per net.
+
+Separately, a nextpnr-routed UART simulation supplied aggregate activity for one Lattice Radiant placement per model. At 294.8 simulated inferences/s, preliminary FPGA estimates including the interface were 15.26 and 14.49~$\mu$J per inference for the control and C.
+
+The 17-tap placement difference explained 206 of the 228~$\mu$W power gap. The clock row also charged an inactive reset network, biasing both totals upward. Estimated logic power for C was 2~$\mu$W lower with settled activity and 6~$\mu$W higher with delay sensitivity. Its direction remains unresolved. With one placement per model, the estimate cannot establish a training effect on energy.
+
+\section{Conclusion}
+For a common setting, C met the one-point budget on every seed of both tasks. For MNIST alone, A reduced transitions more at a larger accuracy cost. Establishing an energy benefit requires matched physical implementations and power measurements.
+
+The supplement gives the full coefficient grid, all 36 validation pairs including Digits, the 12 test pairs and the selection rule.
+
+\section*{Acknowledgment}
+OpenAI Codex drafted the abstract, Sections I--VII, tables and figure code from project records and assisted with review.
+\IEEEtriggeratref{6}
+\begin{thebibliography}{00}
+\bibitem{horowitz} M. Horowitz, ``Computing's energy problem (and what we can do about it),'' in \emph{IEEE Int. Solid-State Circuits Conf. (ISSCC)}, 2014, pp. 10--14.
+\bibitem{petersen} F. Petersen, C. Borgelt, H. Kuehne, and O. Deussen, ``Deep differentiable logic gate networks,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 35, 2022.
+\bibitem{conv} F. Petersen, H. Kuehne, C. Borgelt, J. Welzel, and S. Ermon, ``Convolutional differentiable logic gate networks,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 37, 2024.
+\bibitem{mommen} W. Mommen, L. Keuninckx, M. Hartmann, W. Van Leekwijck, and P. Wambacq, ``Fully trainable deep differentiable logic gate networks and lookup table networks,'' arXiv:2607.09399, 2026.
+\bibitem{nguyen} B. Nguyen, C. Josephson, M. Teodorescu, G. Cauwenberghs, and J. Eshraghian, ``Neuromorphic energy-aware learning for adaptive deep brain stimulation,'' arXiv:2606.28600, 2026.
+\bibitem{fieldhouse} S. Fieldhouse and K.-T. Tang, ``Silicon aware neural networks,'' arXiv:2604.19334, 2026.
+\bibitem{pann} N. Spingarn Eliezer, R. Banner, E. Hoffer, H. Ben-Yaakov, and T. Michaeli, ``Energy awareness in low precision neural networks,'' arXiv:2202.02783, 2022.
+\bibitem{diffpower} I. Jacobson, Z. Zhao, R. Mehrotra, G. Zhou, V. Rashingkar, and Y. Chen, ``DiffPower: GPU-accelerated differentiable switching power analysis and optimization,'' arXiv:2608.03778, 2026.
+\bibitem{wormald} S. Wormald, G. Kravatsky, D. Woodard, and D. Forte, ``Resource utilization of differentiable logic gate networks deployed on FPGAs,'' arXiv:2605.04109, 2026.
+\bibitem{mnist} Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, ``Gradient-based learning applied to document recognition,'' \emph{Proc. IEEE}, vol. 86, no. 11, pp. 2278--2324, 1998.
+\bibitem{fashion} H. Xiao, K. Rasul, and R. Vollgraf, ``Fashion-MNIST: A novel image dataset for benchmarking machine learning algorithms,'' arXiv:1708.07747, 2017.
+\bibitem{digits} Scikit-learn developers, ``load\_digits,'' \emph{Scikit-learn documentation}. [Online]. Available: \url{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html}
+\end{thebibliography}
+\end{document}

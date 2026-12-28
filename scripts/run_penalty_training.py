@@ -1,4 +1,4 @@
-"""Dec-28 Step 2: train one MNIST or Fashion-MNIST DLGN with a switching penalty.
+"""Dec-28 Step 2: train one MNIST, Fashion-MNIST or CIFAR-10 DLGN with a switching penalty.
 
 Derived from the verified Step 1.2 runner. Data, split, encoding, model,
 initialisation, batch order, optimizer and evaluation are unchanged; the only
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from dlgn.data import validation_indices
 from dlgn.experiment import array_identity, digest
-from dlgn import mnist_baseline, fashion_mnist_baseline
+from dlgn import cifar10, mnist_baseline, fashion_mnist_baseline
 from dlgn.mnist_baseline import BaselineDLGN, encode, evaluate
 from dlgn.penalties import METHODS, batch_mean_penalty, direct_penalty, epoch_lambda, training_loss
 
@@ -49,6 +49,7 @@ FIELDS.append("run_role")
 PROTOCOL = "dec28-penalty-v1"
 DATASETS = {  # config dataset -> (registry name, loader)
     "MNIST-official-training-only": ("MNIST", mnist_baseline.load_training),
+    "CIFAR-10-official-training-only": ("CIFAR-10", cifar10.load_training),
     "Fashion-MNIST-official-training-only": ("Fashion-MNIST", fashion_mnist_baseline.load_training),
 }
 SCHEDULES = {"unregularized": "none", "batch_mean": "constant", "direct": "constant",
@@ -59,6 +60,13 @@ ROLES = {"equivalence": ("dec28:2.0-equivalence", 1), "discovery": ("dec28:2.5",
 FROZEN = dict(encoding="uint8-ge128-row-major-784", validation_n=10000, split_seed=0, width=8000,
               depth=6, tau=10.0, batch_size=100, eval_batch_size=256, learning_rate=0.01,
               threads=1, device="cpu")
+
+
+CIFAR_DATASET = "CIFAR-10-official-training-only"
+CIFAR_PROTOCOL = "dec28-cifar10-v2"
+CIFAR_EPOCHS = 40
+CIFAR_SETTINGS = dict(FROZEN, encoding=cifar10.ENCODING, validation_n=5000,
+                      width=12000, depth=4, tau=1/0.03)
 
 
 def now():
@@ -89,7 +97,8 @@ def environment():
                 packages={p: importlib.metadata.version(p) for p in ("torch", "numpy", "scikit-learn", "pytest")},
                 deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),
                 threads=torch.get_num_threads(),
-                host_memory=command(["sysctl", "-n", "hw.memsize"]),
+                host_memory=command(["sysctl", "-n", "hw.memsize"] if sys.platform == "darwin"
+                                    else ["grep", "MemTotal", "/proc/meminfo"]),
                 git_commit=command(["git", "rev-parse", "HEAD"])["stdout"],
                 git_status=command(["git", "status", "--short"]),
                 pip_freeze=command([sys.executable, "-m", "pip", "freeze"]))
@@ -114,13 +123,19 @@ def registry_update(path, row):
 
 
 def validate_config(c):
-    if c.get("protocol_id") != PROTOCOL or c.get("dataset") not in DATASETS:
-        raise ValueError(f"Config must use {PROTOCOL} and a supported dataset")
-    for k, v in FROZEN.items():
+    is_cifar = c.get("dataset") == CIFAR_DATASET
+    protocol = CIFAR_PROTOCOL if is_cifar else PROTOCOL
+    if c.get("protocol_id") != protocol or c.get("dataset") not in DATASETS:
+        raise ValueError("Dataset and protocol must match")
+    for k, v in (CIFAR_SETTINGS if is_cifar else FROZEN).items():
         if c.get(k) != v:
             raise ValueError(f"{k} must equal the frozen baseline value {v!r}")
-    if c.get("run_role") not in ROLES or c.get("epochs") != ROLES[c["run_role"]][1]:
-        raise ValueError("run_role must be equivalence (1 epoch), discovery or confirmatory (60 epochs)")
+    role = c.get("run_role")
+    if role not in ROLES:
+        raise ValueError("Unknown training role")
+    epochs = CIFAR_EPOCHS if is_cifar and role != "equivalence" else ROLES[role][1]
+    if c.get("epochs") != epochs:
+        raise ValueError(f"{role} must use {epochs} epochs")
     if c.get("method") not in METHODS or c.get("schedule") != SCHEDULES[c["method"]]:
         raise ValueError("Unknown method or schedule does not match method")
     lam = c.get("lambda")
@@ -142,7 +157,14 @@ def run(config_path, run_id, data_root, output_root, ledger_root, resume=False):
     if not run_id or Path(run_id).name != run_id or run_id in (".", ".."):
         raise ValueError("run-id must be a simple directory name")
     dataset_name, load_training = DATASETS[c["dataset"]]
+    is_cifar = c["dataset"] == CIFAR_DATASET
+    sources = SOURCES
+    if is_cifar:
+        sources += ("dlgn/cifar10.py", "dlgn/cifar_cpu.cpp", "dlgn/cifar_cpu.py",
+                    "scripts/run_cifar10.py")
     step_id = ROLES[c["run_role"]][0]
+    if is_cifar and c["run_role"] == "discovery" and c["method"] == "unregularized":
+        step_id = "dec28:1.3"
     folder = Path(output_root) / run_id
     registry = Path(ledger_root) / "run_registry.csv"
     if not resume and registry.exists():
@@ -154,7 +176,7 @@ def run(config_path, run_id, data_root, output_root, ledger_root, resume=False):
         if json.loads((folder / "status.json").read_text())["status"] == "complete":
             raise ValueError("Cannot resume a completed run")
         provenance = json.loads((folder / "provenance.json").read_text())
-        if provenance["sources"] != {s: digest(ROOT / s) for s in SOURCES}:
+        if provenance["sources"] != {s: digest(ROOT / s) for s in sources}:
             raise ValueError("Resume sources differ from original run")
         checkpoint_manifest = json.loads((folder / "checkpoint_manifest.json").read_text())
         if checkpoint_manifest["sha256"] != digest(folder / "checkpoint.pt"):
@@ -165,7 +187,7 @@ def run(config_path, run_id, data_root, output_root, ledger_root, resume=False):
         gradual = c["method"] == "gradual_batch_mean"
         row = dict(run_id=run_id, step_id=step_id, status="running", dataset=dataset_name,
                    run_role=c["run_role"], architecture_id=f"d{c['depth']}-w{c['width']}-tau{c['tau']}",
-                   input_bits=784, num_gates=c["width"]*c["depth"], method=c["method"],
+                   input_bits=9216 if is_cifar else 784, num_gates=c["width"]*c["depth"], method=c["method"],
                    **{"lambda": "" if gradual else c["lambda"]},
                    lambda_max=c["lambda"] if gradual else "", schedule=c["schedule"],
                    seed=c["seed"], epochs=c["epochs"], batch_size=c["batch_size"],
@@ -175,11 +197,11 @@ def run(config_path, run_id, data_root, output_root, ledger_root, resume=False):
                    error_or_notes="Official test locked")
         atomic_json(folder / "config.json", c)
         snapshots = folder / "sources"
-        for name in SOURCES:
+        for name in sources:
             dest = snapshots / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes((ROOT / name).read_bytes())
-        atomic_json(folder / "provenance.json", dict(sources={s: digest(ROOT / s) for s in SOURCES},
+        atomic_json(folder / "provenance.json", dict(sources={s: digest(ROOT / s) for s in sources},
                     config_sha256=digest(Path(config_path)), command=sys.argv, created=now()))
     row["status"] = "running"
     atomic_json(folder / "registry_row.json", row)
@@ -197,7 +219,7 @@ def run(config_path, run_id, data_root, output_root, ledger_root, resume=False):
         row["git_commit"] = env["git_commit"]
         images, labels, resources = load_training(data_root, download=False)
         tr, va = validation_indices(len(labels), labels, c["validation_n"]/len(labels), c["split_seed"])
-        x = encode(images)
+        x = cifar10.encode(images) if is_cifar else encode(images)
         del images
         split_id = array_identity(np.concatenate([tr, va]))
         row["split_id"] = split_id
@@ -216,12 +238,18 @@ def run(config_path, run_id, data_root, output_root, ledger_root, resume=False):
                     validation_class_counts=np.bincount(labels[va], minlength=10).tolist(),
                     encoding=c["encoding"], encoded_inputs_identity=array_identity(x),
                     labels_identity=array_identity(labels)))
-        xtr = torch.from_numpy(x[tr].astype(np.float32))
+        # Keep CIFAR-10 in Boolean form until each batch to save ~1.2 GB.
+        xtr = torch.from_numpy(x[tr] if is_cifar else x[tr].astype(np.float32))
         ytr = torch.from_numpy(labels[tr])
         xval, yval = x[va], labels[va]
+        del x
         np.save(folder / "x_validation_bits.npy", xval)
         np.save(folder / "y_validation.npy", yval)
-        model = BaselineDLGN(784, c["width"], c["depth"], 10, c["tau"], seed=c["seed"])
+        model_cls = BaselineDLGN
+        if is_cifar:
+            from dlgn.cifar_cpu import CpuDLGN
+            model_cls = CpuDLGN
+        model = model_cls(xtr.shape[1], c["width"], c["depth"], 10, c["tau"], seed=c["seed"])
         opt = torch.optim.Adam(model.parameters(), lr=c["learning_rate"])
         generator = torch.Generator().manual_seed(c["seed"])
         history, completed, prior_runtime = [], 0, 0
@@ -245,7 +273,7 @@ def run(config_path, run_id, data_root, output_root, ledger_root, resume=False):
             epoch_start = time.perf_counter()
             for start in range(0, len(tr), c["batch_size"]):
                 idx = order[start:start+c["batch_size"]]
-                ce = F.cross_entropy(model(xtr[idx]), ytr[idx])
+                ce = F.cross_entropy(model(xtr[idx].float()), ytr[idx])
                 outputs = [l.last_out for l in model.layers]
                 loss, raw = training_loss(ce, c["method"], lam_e, outputs)
                 if not torch.isfinite(loss):
@@ -291,7 +319,7 @@ def run(config_path, run_id, data_root, output_root, ledger_root, resume=False):
             registry_update(registry, row)
             print(json.dumps(record), flush=True)
         initial = json.loads((folder / "provenance.json").read_text())["sources"]
-        if initial != {s: digest(ROOT / s) for s in SOURCES}:
+        if initial != {s: digest(ROOT / s) for s in sources}:
             raise ValueError("Source files changed during the run")
         atomic_json(folder / "manifest.json", dict(
             files={p.name: digest(p) for p in folder.iterdir() if p.is_file() and p.name not in
@@ -336,7 +364,10 @@ def main():
     args = parser.parse_args()
     if args.data_root is None:
         dataset = json.loads(Path(args.config).read_text()).get("dataset", "")
-        args.data_root = "runs/research_dec28/data/" + ("fashion_mnist" if dataset.startswith("Fashion") else "mnist")
+        data_name = "fashion_mnist" if dataset.startswith("Fashion") else "mnist"
+        if dataset == CIFAR_DATASET:
+            data_name = "cifar10"
+        args.data_root = "runs/research_dec28/data/" + data_name
     logdir = Path(args.output_root) / "invocations"
     logdir.mkdir(parents=True, exist_ok=True)
     with (logdir / f"{time.time_ns()}.log").open("x") as log:

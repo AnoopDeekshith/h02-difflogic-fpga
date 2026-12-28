@@ -1,0 +1,66 @@
+{
+  "baseline_gate": "hard >=40%, absolute soft-hard gap <=5 pp, nonzero activity",
+  "confirmatory_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "control": {
+    "batch_size": 100,
+    "checkpoint_rule": "final epoch; no early stopping or test selection",
+    "control_run_id": "",
+    "dataset": "CIFAR-10-official-training-only",
+    "depth": 4,
+    "device": "cpu",
+    "encoding": "rgb-channel-major-uint8-ge64-128-192-9216",
+    "epochs": 40,
+    "eval_batch_size": 256,
+    "lambda": 0,
+    "learning_rate": 0.01,
+    "method": "unregularized",
+    "protocol_id": "dec28-cifar10-v2",
+    "run_role": "discovery",
+    "schedule": "none",
+    "seed": 0,
+    "split_seed": 0,
+    "tau": 33.333333333333336,
+    "threads": 1,
+    "validation_n": 5000,
+    "width": 12000
+  },
+  "discovery_seed": 0,
+  "grid": [
+    0.01,
+    0.03,
+    0.1,
+    0.3
+  ],
+  "methods": [
+    "batch_mean",
+    "direct",
+    "gradual_batch_mean"
+  ],
+  "official_test_accessed": false,
+  "partition": "validation",
+  "protocol_id": "dec28-cifar10-v2",
+  "selection": "within 1 pp, then fewest toggles, most correct, smallest lambda",
+  "source_hashes": {
+    "dlgn/cifar10.py": "a3110fa5be7fe0c2ec7626c53b2d50d6e44f39c4b3b56969a5dd19c3e730427a",
+    "dlgn/cifar_cpu.cpp": "9c5c9bdaa562968db6d7f4f46a29a41dadc4012a5a1f1edc9667f20316dfd732",
+    "dlgn/cifar_cpu.py": "ee8c247c143dc0569be508c7f9ba2f4fc51542396ff26ca3e99ab633ccc87759",
+    "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+    "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+    "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+    "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+    "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+    "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+    "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+    "dlgn/penalties.py": "5c4efef693364aee0a3771a5855161192390fcf141a8ed24f5524d5ea49953ba",
+    "scripts/compare_cifar10.py": "adafdfda8e09d45e63d017b50bbac9e588d863c572f9a3ecd48e412c2cab2fac",
+    "scripts/run_cifar10.py": "4c5a4b8e787b1b4717cba16303784781cf41dd05536af78727a44c520008006f",
+    "scripts/run_penalty_training.py": "540c545b6c7f64631528d761c50c338e5ded7ec3e08cb2a1feeee84d083cfbe2",
+    "scripts/summarize_penalty_confirmatory.py": "97abc0382e67777defd2d854d6dcc746f3405586ee0c0b74cedc5bbe83e4daa3",
+    "scripts/summarize_penalty_discovery.py": "d3f3f99e226f17eea83bad6cf48a57e94394736bd03ebebef10b6903a3049756"
+  }
+}

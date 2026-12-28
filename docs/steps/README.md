@@ -6,7 +6,7 @@ whose numbering is separate from the historical Digits steps below. The
 MNIST Step 1.1 and Fashion-MNIST Step 1.2 are complete and independently
 verified within their one-seed software discovery-baseline scopes. Official
 test data stayed locked; no Fashion RTL, hardware energy or novelty claim is
-implied. Step 1.3 (CIFAR-10) was deferred by Anoop on Dec 23.
+implied. Step 1.3 (CIFAR-10) was reopened on Dec 28 after the Dec 23 deferral.
 
 Start at step 1.1 and follow the previous/next links, or jump to a topic below.
 These notes explain completed work and remaining limitations;
@@ -21,7 +21,7 @@ A completed learning note does not imply hardware deployment or energy reduction
 |---|---|
 | 1.1 | [MNIST baseline](dec28-1.1-mnist-baseline.md) — verified software discovery baseline |
 | 1.2 | [Fashion-MNIST baseline](dec28-1.2-fashion-mnist-baseline.md) — verified fixed epoch-60 software baseline |
-| 1.3 | CIFAR-10 — deferred (compute/deadline); see `results/research_dec28/limitations.md` |
+| 1.3 | [CIFAR-10](dec28-1.3-cifar10.md) — baseline and seed-0 discovery independently accepted, four-seed confirmation running |
 | 1.4 | [New Digits baseline controls](dec28-1.4-digits-anchor-baselines.md) — five controls/pilot equivalence independently verified; historical controls reproduced exactly, no penalty/hardware result |
 | 1.5 | [Baseline quality/protocol table](dec28-1.5-baseline-quality-table.md) — 15 controls, six discovery/paired cohorts independently verified (507 tests /21.15 s); no new inference |
 | 2.6 Digits | [Digits A/B/C confirmation](dec28-2.6-digits-confirmation.md) — twelve models independently verified (492 tests /20.31 s); C 4/4 within budget, A 1/4, B 3/4; A is historical reproducibility; no hardware/energy result |
@@ -34,6 +34,7 @@ A completed learning note does not imply hardware deployment or energy reduction
 | 5.1 | [Matched Digits seed1 RTL export](dec28-5.1-digits-seed1-rtl.md) — independently accepted for the fixed270-vector workload in Icarus and Verilator; no physical energy claim |
 | 5.2 | [Matched RTL and mapped activity](dec28-5.2-mapped-activity.md) — independently accepted fixed-workload comparison; 3.660% logical and 1.132% total mapped changes, per-net activity unchanged; no energy claim |
 | 5.3 | [Matched placement, timing, and timed activity](dec28-5.3-place-route-timing.md) — independently accepted within scope after corrections; six routes and two 8-image captures pass; core/UART/clock/total separated; no energy claim |
+| 5.4 | [Matched Radiant power estimation](dec28-5.4-radiant-power.md) — Both routed projects pass at 12 MHz. The combined clock/reset tap count dominates both UART estimates. Logic direction remains unresolved. Independently accepted within scope after correction recheck. |
 | 3.2 | [A/B subset](dec28-3.2-ab-plots-and-diagnostics.md) verified (`f64bb67`); [full A/B/C software presentation](dec28-3.2-three-method-analysis.md) independently accepted, including C constants/rules; hardware-chain figure remains open |
 
 Dec 25 [continuation audit](../reviews/dec28-2.6-continuation-audit.md): 406

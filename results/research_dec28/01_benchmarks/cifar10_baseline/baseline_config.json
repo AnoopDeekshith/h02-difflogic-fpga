@@ -1,0 +1,23 @@
+{
+  "batch_size": 100,
+  "checkpoint_rule": "final epoch; no early stopping or test selection",
+  "control_run_id": "",
+  "dataset": "CIFAR-10-official-training-only",
+  "depth": 4,
+  "device": "cpu",
+  "encoding": "rgb-channel-major-uint8-ge64-128-192-9216",
+  "epochs": 40,
+  "eval_batch_size": 256,
+  "lambda": 0,
+  "learning_rate": 0.01,
+  "method": "unregularized",
+  "protocol_id": "dec28-cifar10-v2",
+  "run_role": "discovery",
+  "schedule": "none",
+  "seed": 0,
+  "split_seed": 0,
+  "tau": 33.333333333333336,
+  "threads": 1,
+  "validation_n": 5000,
+  "width": 12000
+}
