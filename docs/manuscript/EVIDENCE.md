@@ -4,7 +4,7 @@ This is a four-page IEEE conference working draft on MNIST and Fashion-MNIST, wi
 
 ## Rebuild
 
-The Overleaf archive contains the main source `paper.tex`, both vector figures, `supplement.tex`, a standalone `supplement.pdf`, the evidence guide and three CSV files. Use `paper.tex` as the main document and XeLaTeX as the compiler. The separate supplement is outside the four-page manuscript. The bibliography is embedded. The local build used Tectonic 0.15.0 with IEEEtran, newtx, amsmath, booktabs, graphicx, cite and hyperref. The four-page layout should be rechecked after changing compilers or adding authors.
+The Overleaf archive contains the compiled review copy `paper.pdf`, the main source `paper.tex`, both vector figures, `supplement.tex`, a standalone `supplement.pdf`, the evidence guide and three CSV files. Use `paper.tex` as the main document and XeLaTeX as the compiler. Open the two PDFs and three CSV files directly from the extracted archive. Repository-relative links in this guide require the project checkout. The separate supplement is outside the four-page manuscript. The bibliography is embedded. The local build used Tectonic 0.15.0 with IEEEtran, newtx, amsmath, booktabs, graphicx, cite and hyperref. The four-page layout should be rechecked after changing compilers or adding authors.
 
 The figure generator uses the December checkout's Python environment with NumPy and Matplotlib. From the checkout root, run
 
@@ -37,7 +37,7 @@ The same control can appear in several rows. Count it once per dataset and seed.
 | Methods A, B and C | [Penalty implementation](../../dlgn/penalties.py), [training runner](../../scripts/run_penalty_training.py), [schedule checks](../steps/dec28-2.6-method-c-confirmation.md) |
 | Data and fixed settings | [MNIST](../steps/dec28-1.1-mnist-baseline.md), [Fashion-MNIST](../steps/dec28-1.2-fashion-mnist-baseline.md), [configs](../../configs/research_dec28/penalty_v1/) |
 | Seed-0 sweep and selection | [All points](../../results/research_dec28/02_penalty_sweeps/discovery_summary_v1.md), [frozen decision](../../results/research_dec28/04_selection/selection_summary.md), [selection policy](../steps/dec28-4.1-validation-selection-freeze.md) |
-| Table I and Fig. 1 | [Training registry](../../results/research_dec28/run_registry.csv), [paired results](../../results/research_dec28/figures/abc_analysis_v1/paired_comparisons.csv) |
+| Table I and Fig. 1 (Digits rows are also in `selection_pairs.csv`) | [Training registry](../../results/research_dec28/run_registry.csv), [paired results](../../results/research_dec28/figures/abc_analysis_v1/paired_comparisons.csv) |
 | Fig. 2 and constant counts | [Layer data](../../results/research_dec28/figures/abc_analysis_v1/layer_diagnostics.csv), [validation review](../reviews/dec28-3.2-three-method-analysis-external-review.md) |
 | Table II and test comparisons | [Test registry](../../results/research_dec28/04_heldout/official_test_v1/test_registry.csv), [summary](../../results/research_dec28/04_heldout/official_test_v1/summary.json), [independent review](../reviews/dec28-4.2-official-test-external-review.md) |
 | Digits hardware context | [Mapped core](../steps/dec28-5.2-mapped-activity.md), [UART estimate](../steps/dec28-5.4-radiant-power.md), [review and correction](../reviews/dec28-5.4-radiant-external-review.md) |
@@ -52,8 +52,17 @@ The held-out evaluation was a single run of the frozen selection. The external r
 - The rounded table entries may differ in the last digit from older summaries because those summaries use a different rounding convention. Use the integer counts in the CSV for comparisons.
 - The test comparison uses 9,999 adjacent pairs per model. A gate with no transitions on that sequence may still implement a nonconstant function. The logical count carries no capacitance weighting. The hardware paragraph refers to the separate 4,000-gate Digits model only.
 - The original selection included Digits. A and B failed the validation budget on at least one Digits seed. C qualified on all four seeds across all three datasets. The paper shows the two standard image benchmarks and one fixed hardware pair.
+- Seed 0 supplies an equal-peak comparison at 0.3 on both image benchmarks. Fixed batch mean lost 1.63 and 1.21 accuracy points on MNIST and Fashion-MNIST, while gradual batch mean lost 0.02 and gained 0.18. The grid contains no fixed 0.1825 comparison. The 60 epoch coefficients under the gradual schedule sum to 10.95, averaging 0.1825.
+- For the MNIST fixed-versus-gradual test comparison, subtract each fixed model’s total transitions from its gradual partner’s total, divide by 9,999 adjacent pairs and average across four seeds. The result is 2,378.84 fewer transitions per pair. The mean difference in correct counts is 36.75 more errors per 10,000 images.
+- For the power diagnostic, the reported zero-tap variant was 145 µW for both clock rows. The corresponding restored variants were 2,823 and 2,617 µW. The unknown share attributable to reset prevents a corrected total. The paper and supplement omit the biased totals.
 - The observed comparison does not isolate the causal effect of a ramp. The settings differ in coefficient and schedule. The four seeds share a split, and the task-specific choices were selected on validation data. The test accuracy and activity are descriptive.
 - The final paper needs author review, independent rewriting and agreement on the byline. The draft names Anoop for review purposes. It does not imply consent by other contributors. The AI disclosure describes this working draft and should accurately reflect the final version. See the [MCSoC instructions](https://mcsoc-forum.org/2027/index.php/paper-submission/) and [IEEE guidance](https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/).
+
+## Citation checks for the annotated review
+
+The motivation uses Horowitz’s operation and memory-access comparison. The original DLGN comparison uses Petersen et al., Table 4 (48,000 gates and 97.69%), Appendix A.1 (up to 200 epochs) and Tables 6 and 8 (architecture and variability). References 3–7 cover convolutional gates, learned connections, stimulation cost, expected cell area and modeled arithmetic bit flips, respectively. Reference 9 varies FPGA network dimensions and discusses final-layer summation. References 10–12 identify the datasets. The local split, chosen coefficients and accuracy numbers come from the project records. [Prior-work comparison and section locators](../../literature/comparison.csv)
+
+For reference 8, Eq. 1 weights each net’s switching activity by its capacitive load. Section II-B introduces temporal independence to estimate transitions. The manuscript contrasts this with the unweighted learned-gate penalty. [DiffPower, Sections II-A–B](https://arxiv.org/html/2608.03778v1#S2)
 
 ## Primary references
 

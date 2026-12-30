@@ -15,6 +15,8 @@ the [project checklist](../PROJECT_CHECKLIST.md) records exact status.
 Each note covers why, what, how, a small example, evidence, code and limitations.
 A completed learning note does not imply hardware deployment or energy reduction.
 
+December manuscript work is tracked in the [Step 8 revision walkthrough](dec28-8-manuscript-revision.md).
+
 The [seed-0 schedule pilot](dec28-8-seed0-schedule-pilot.md) includes the independent review and the disposition of its four findings.
 
 The [CIFAR-10 official-test walkthrough](dec29-4.2-cifar10-official-test.md) covers the separate freeze and all eight pairs.

@@ -1,0 +1,214 @@
+{
+  "scope": "Post hoc seed-0 validation pilot on MNIST and Fashion-MNIST",
+  "independent_review": {
+    "verdict": "ACCEPT",
+    "report": "docs/reviews/dec28-8-schedule-pilot-external-review.md",
+    "reviewed_package_sha256": "48a4f79584b4f17fa1e5182c5358eb9ee9451c6596692f5845285b0f76380488"
+  },
+  "runs": {
+    "fashion-s0-schedule-ctrl": {
+      "config_sha256": "b28e2ae2cf627e6b3f433a003d4269e15c603af20c7f2f4c9a88e8b1829a5964",
+      "sources": {
+        "scripts/run_penalty_training.py": "540c545b6c7f64631528d761c50c338e5ded7ec3e08cb2a1feeee84d083cfbe2",
+        "dlgn/penalties.py": "5c4efef693364aee0a3771a5855161192390fcf141a8ed24f5524d5ea49953ba",
+        "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+        "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+      },
+      "manifest_sha256": "12c043f607ea5f1b1fd5cf64916cca226ff24428746aaecf90683848c114c71a",
+      "checkpoint_sha256": "443f61efb97d19d6f910949814b9dc16072bf29ecfa4066f859ba08611cacf82",
+      "model_sha256": "a9893386867d8304d521fcceb330529e1dc33ef50435c825c64e2e2735a5cbdb",
+      "history_sha256": "cbd7d476dbe27d020b02cb71fb08447e539b7aa100e2395d52ae73422d843922",
+      "validation_scores_sha256": "8c8e5c0a36c62f18c763747c1608746d3adae72d6617f9f674911ea46d8ce285",
+      "validation_labels_sha256": "4a3d8f6d1b3837da024f5a82b30f8a35a8fbb9e4c44af6ebc77bbaffc1b7630d",
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "init_hash": "190c003fffb461ec3e3e0fd4ec3223269d6cd2a363f6f375222bc63f77d5c353",
+      "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
+      "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc",
+      "git_commit": "84bf8ff76b4847922a3d30d26cf33eeab0e56849",
+      "start_time": "2026-12-28T20:07:55.093393+00:00",
+      "end_time": "2026-12-29T00:25:43.390556+00:00",
+      "platform": "Linux-6.12.0-211.44.1.el10_2.x86_64-x86_64-with-glibc2.39",
+      "packages": {
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.4",
+        "scikit-learn": "1.9.1",
+        "pytest": "9.2.0"
+      }
+    },
+    "fashion-s0-schedule-fixed": {
+      "config_sha256": "4fa96e90de171e9cb261c1c77e9f09de1dfdeb74b2d639db482779403e09d672",
+      "sources": {
+        "scripts/run_penalty_training.py": "540c545b6c7f64631528d761c50c338e5ded7ec3e08cb2a1feeee84d083cfbe2",
+        "dlgn/penalties.py": "5c4efef693364aee0a3771a5855161192390fcf141a8ed24f5524d5ea49953ba",
+        "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+        "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+      },
+      "manifest_sha256": "80968319f0c2a82c132a0a4d493dfda0adfed51690b5017e22bc38f54fe8136c",
+      "checkpoint_sha256": "9d0f87cdb67db35c230f35eed29f859be14dfeddaf3be09c6eed7dbac51e45d1",
+      "model_sha256": "ff0beaebe157765d435c846d6d2adc375267e472cd889b85ef2769c4289ad973",
+      "history_sha256": "63084ac6dce95dcac26cc3c517e5a3536a2b16d880fdf978959ad44281cd2ce3",
+      "validation_scores_sha256": "964f90f91bc782de51dfa9b633328297296ef236d987dae04a9f71d64c4cab7a",
+      "validation_labels_sha256": "4a3d8f6d1b3837da024f5a82b30f8a35a8fbb9e4c44af6ebc77bbaffc1b7630d",
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "init_hash": "190c003fffb461ec3e3e0fd4ec3223269d6cd2a363f6f375222bc63f77d5c353",
+      "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
+      "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc",
+      "git_commit": "84bf8ff76b4847922a3d30d26cf33eeab0e56849",
+      "start_time": "2026-12-29T00:25:58.115926+00:00",
+      "end_time": "2026-12-29T04:46:54.708304+00:00",
+      "platform": "Linux-6.12.0-211.44.1.el10_2.x86_64-x86_64-with-glibc2.39",
+      "packages": {
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.4",
+        "scikit-learn": "1.9.1",
+        "pytest": "9.2.0"
+      }
+    },
+    "fashion-s0-schedule-gradual": {
+      "config_sha256": "c7ad7337cfacea5dde5a16bf759a5341f12642d783e0968b54dfa8d92a544222",
+      "sources": {
+        "scripts/run_penalty_training.py": "540c545b6c7f64631528d761c50c338e5ded7ec3e08cb2a1feeee84d083cfbe2",
+        "dlgn/penalties.py": "5c4efef693364aee0a3771a5855161192390fcf141a8ed24f5524d5ea49953ba",
+        "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+        "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+      },
+      "manifest_sha256": "c7a1a14a15a1542538a3db2c8a4733bd049ab4c223e8898d66655d8168aef0e9",
+      "checkpoint_sha256": "100ec6d7486e1c313ffff8f4604e9409946d5add546d5de6326c8377ef7bee97",
+      "model_sha256": "fdc99d431156a59c8947436c2d9109d60fb55278a03a9163aceb8e6dbd51d691",
+      "history_sha256": "609a4dea7dd0ce269ff0b05d57e4b48ac3c2b797ab60b8dc8ece83b28a2c95ea",
+      "validation_scores_sha256": "e1ad1a60f1aad3c56ffaeb0c4fae9db1eb35f8b21cb9d9c32e51b2e3d82967a1",
+      "validation_labels_sha256": "4a3d8f6d1b3837da024f5a82b30f8a35a8fbb9e4c44af6ebc77bbaffc1b7630d",
+      "split_id": "f8fbcef248f70411317304b97bb6121cda8dc915115c5d9f610e9c85ada02721",
+      "init_hash": "190c003fffb461ec3e3e0fd4ec3223269d6cd2a363f6f375222bc63f77d5c353",
+      "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
+      "eval_order_id": "e023ca5e65218ba3ed2dbcbf8a743b14b33f38f6cdea329c759b71d1999765dc",
+      "git_commit": "84bf8ff76b4847922a3d30d26cf33eeab0e56849",
+      "start_time": "2026-12-29T04:47:07.416122+00:00",
+      "end_time": "2026-12-29T08:02:26.040250+00:00",
+      "platform": "Linux-6.12.0-211.44.1.el10_2.x86_64-x86_64-with-glibc2.39",
+      "packages": {
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.4",
+        "scikit-learn": "1.9.1",
+        "pytest": "9.2.0"
+      }
+    },
+    "mnist-s0-schedule-ctrl": {
+      "config_sha256": "1218b7bb72e36987752225867d9f1aa3f2f316c1536da45d49ec88a6199cb1a5",
+      "sources": {
+        "scripts/run_penalty_training.py": "540c545b6c7f64631528d761c50c338e5ded7ec3e08cb2a1feeee84d083cfbe2",
+        "dlgn/penalties.py": "5c4efef693364aee0a3771a5855161192390fcf141a8ed24f5524d5ea49953ba",
+        "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+        "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+      },
+      "manifest_sha256": "80a094c4a2c873cef533b8c0f3b942ce37dfc13e8f63ad8ea6031cf3fef8f7fe",
+      "checkpoint_sha256": "57297bb587ca4c04388272610d965eb79478ea1a0cc3ec0a9911fb446d9b3e48",
+      "model_sha256": "a55ae034076b0152ae69c5c695cfc86f74cea6b543333688f10966b47ca9b141",
+      "history_sha256": "d65d1987c0985af2fa3118ba8f31bc28b524c27ce13468201ee4093e795aaf88",
+      "validation_scores_sha256": "4127f9dcc8c48fb075478d4ae553036a91e2cacd363310f1ce843af1a70341a3",
+      "validation_labels_sha256": "91418382ccb5f29ddf6faf27a67b586466a6a08e83916d9906860519993e3879",
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "init_hash": "190c003fffb461ec3e3e0fd4ec3223269d6cd2a363f6f375222bc63f77d5c353",
+      "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
+      "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+      "git_commit": "84bf8ff76b4847922a3d30d26cf33eeab0e56849",
+      "start_time": "2026-12-28T20:07:54.708249+00:00",
+      "end_time": "2026-12-29T00:27:56.529078+00:00",
+      "platform": "Linux-6.12.0-211.44.1.el10_2.x86_64-x86_64-with-glibc2.39",
+      "packages": {
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.4",
+        "scikit-learn": "1.9.1",
+        "pytest": "9.2.0"
+      }
+    },
+    "mnist-s0-schedule-fixed": {
+      "config_sha256": "fa87d711e0a2d3da7c83118c70c5504607864515c4200f7f1980c1b64859613c",
+      "sources": {
+        "scripts/run_penalty_training.py": "540c545b6c7f64631528d761c50c338e5ded7ec3e08cb2a1feeee84d083cfbe2",
+        "dlgn/penalties.py": "5c4efef693364aee0a3771a5855161192390fcf141a8ed24f5524d5ea49953ba",
+        "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+        "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+      },
+      "manifest_sha256": "25f5e13406d0d8327cb12226f85f39048052185acdb7f6cfaebd6ef9d12034ee",
+      "checkpoint_sha256": "4eaea1e0317da64f0205b97cf43fa83662d70db4aa0ce18c6de2c222efecb3da",
+      "model_sha256": "2931d2c5fb12d9ffed93811aba97a107d433976c786404fae24755c44ab43393",
+      "history_sha256": "a6ae3b945594f305e1c08423b0d3dec3fd98f8ff051d5b4fd147f1d2090b285d",
+      "validation_scores_sha256": "d754b61d169a16735296e1621e1fcd025ef424f7f43127de0ffce805a5d9859b",
+      "validation_labels_sha256": "91418382ccb5f29ddf6faf27a67b586466a6a08e83916d9906860519993e3879",
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "init_hash": "190c003fffb461ec3e3e0fd4ec3223269d6cd2a363f6f375222bc63f77d5c353",
+      "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
+      "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+      "git_commit": "84bf8ff76b4847922a3d30d26cf33eeab0e56849",
+      "start_time": "2026-12-29T00:28:04.668447+00:00",
+      "end_time": "2026-12-29T04:50:32.429161+00:00",
+      "platform": "Linux-6.12.0-211.44.1.el10_2.x86_64-x86_64-with-glibc2.39",
+      "packages": {
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.4",
+        "scikit-learn": "1.9.1",
+        "pytest": "9.2.0"
+      }
+    },
+    "mnist-s0-schedule-gradual": {
+      "config_sha256": "80998b52e52b5861edb9e07e0d9c82cbf25f3de0d87421299c215d7fcb673347",
+      "sources": {
+        "scripts/run_penalty_training.py": "540c545b6c7f64631528d761c50c338e5ded7ec3e08cb2a1feeee84d083cfbe2",
+        "dlgn/penalties.py": "5c4efef693364aee0a3771a5855161192390fcf141a8ed24f5524d5ea49953ba",
+        "dlgn/fashion_mnist_baseline.py": "e5b13a53c276b6f788222cc048031daec90d497fbe1664922a6081d9ef75bc10",
+        "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+        "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+        "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+        "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+        "dlgn/data.py": "51a73f496196282b10ba374a93caeb74357a1b1a8eadae16b03d2e6c1d6ca717",
+        "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09"
+      },
+      "manifest_sha256": "61f35869add8932a882a38f1368da1d770030524dda00ea6e4729b56c4563838",
+      "checkpoint_sha256": "5db69be7b18e62a212f2223d0537d3d288df5466a14d7a0c6fe0d0cb4178796e",
+      "model_sha256": "d33408d180fd2f488c8a8076324b2e4214b0c7d4510d57ba459298dfe4fc2b8e",
+      "history_sha256": "d6f451b1f5a22beaa1325c02b3a3c36a33e1ba5fd10195cb9ad373f7b102d03f",
+      "validation_scores_sha256": "fe975d53d68dd6592ea149f6fe5e7a6dd71c5b668b2e3ff04abfcebedf00e4d9",
+      "validation_labels_sha256": "91418382ccb5f29ddf6faf27a67b586466a6a08e83916d9906860519993e3879",
+      "split_id": "304f5841af63455ab01e3fca2b3984344777438dae168fee95e6a6221d7e6fdd",
+      "init_hash": "190c003fffb461ec3e3e0fd4ec3223269d6cd2a363f6f375222bc63f77d5c353",
+      "connectivity_hash": "de7432afbcf5498510790ef56bae26b2f7a7ebf9782d6378d9579c8ac7800344",
+      "eval_order_id": "a5ed925413f070f1fedbcf810f6f3b795e2365b6b8570d5b3088795946f0dd74",
+      "git_commit": "84bf8ff76b4847922a3d30d26cf33eeab0e56849",
+      "start_time": "2026-12-29T04:50:36.980853+00:00",
+      "end_time": "2026-12-29T08:07:18.277902+00:00",
+      "platform": "Linux-6.12.0-211.44.1.el10_2.x86_64-x86_64-with-glibc2.39",
+      "packages": {
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.4",
+        "scikit-learn": "1.9.1",
+        "pytest": "9.2.0"
+      }
+    }
+  }
+}

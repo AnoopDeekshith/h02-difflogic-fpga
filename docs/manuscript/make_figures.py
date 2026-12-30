@@ -19,7 +19,7 @@ ANALYSIS = ROOT / "figures/abc_analysis_v1"
 TEST = ROOT / "04_heldout/official_test_v1"
 DATASETS = ("mnist", "fashion")
 NAMES = {"mnist": "MNIST", "fashion": "Fashion-MNIST"}
-LABELS = {"ctrl": "Control", "A": "A", "B": "B", "C": "C"}
+LABELS = {"ctrl": "Control", "A": "Fixed batch mean", "B": "Adjacent difference", "C": "Gradual batch mean"}
 COLORS = {"ctrl": "#333333", "A": "#00519c", "B": "#b44010", "C": "#007559"}
 MARKERS = {"ctrl":"x", "A": "o", "B": "s", "C": "^"}
 SEEDS = (1, 2, 3, 4)
@@ -171,7 +171,7 @@ def selection_evidence(rows):
 def plots(data):
     plt.rcParams.update({"font.size": 8.5, "font.family": "DejaVu Sans", "axes.linewidth": 0.65,
                          "pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False})
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.4), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.5), sharex=True, sharey=True)
     for ax,d in zip(axes,DATASETS):
         ax.axvspan(1.0,1.65,color="#eeeeee",zorder=0)
         ax.axvline(1, ls="--", lw=0.9, color="#4b4b4b")
@@ -186,15 +186,15 @@ def plots(data):
         for method in ("A","B","C"):
             g=[r for r in data if r["dataset"]==d and r["method"]==method and r["partition"]=="validation"]
             ax.scatter([r["loss_pp"] for r in g],[r["reduction_pct"] for r in g],s=27,
-                       marker=MARKERS[method],color=COLORS[method],label=method,
+                       marker=MARKERS[method],color=COLORS[method],label=LABELS[method],
                        edgecolors="white",linewidths=.45,zorder=3)
     axes[0].set_ylabel("Transition reduction (%)")
-    axes[0].legend(loc="lower right",frameon=False,ncol=3,handletextpad=.3,columnspacing=.7)
-    fig.subplots_adjust(left=.085,right=.985,bottom=.21,top=.87,wspace=.09)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False)
+    fig.subplots_adjust(left=.085,right=.985,bottom=.30,top=.84,wspace=.09)
     fig.savefig(HERE/"validation.pdf",metadata={"CreationDate":None})
     plt.close(fig)
     layers=csv_rows(ANALYSIS/"layer_diagnostics.csv")
-    fig,axes=plt.subplots(1,2,figsize=(7.0,2.4),sharex=True,sharey=True)
+    fig,axes=plt.subplots(1,2,figsize=(7.0,2.5),sharex=True,sharey=True)
     for ax,d in zip(axes,DATASETS):
         for m in ("ctrl","A","B","C"):
             vals=[]
@@ -208,8 +208,8 @@ def plots(data):
         ax.set(title=NAMES[d],xlabel="Logic layer",xticks=range(1,7),ylim=(.08,.47))
         ax.grid(axis="y",lw=.5,color="#dddddd")
     axes[0].set_ylabel("Transitions per gate per pair")
-    axes[1].legend(loc="lower right",ncol=2,frameon=False,columnspacing=.7,handletextpad=.4)
-    fig.subplots_adjust(left=.085,right=.985,bottom=.21,top=.87,wspace=.09)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False)
+    fig.subplots_adjust(left=.085,right=.985,bottom=.30,top=.84,wspace=.09)
     fig.savefig(HERE/"layers.pdf",metadata={"CreationDate":None})
     plt.close(fig)
 

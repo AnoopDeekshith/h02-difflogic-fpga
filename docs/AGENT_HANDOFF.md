@@ -24,6 +24,12 @@ Rules: [AGENTS.md](../AGENTS.md).
 | [Rebuilt ZIP](manuscript/writing_reference.zip) after N1–N4 | `68a631712fc2d95a097d6e802e95675682df5fd3de9a2ca1d7787e2a3ec4c412` |
 | [Paired validation CSV](../results/research_dec28/schedule_pilot_v1/paired_validation.csv) in both versions | `ee18c9c3bc0e8ff9c15c5edaa94c9ef233345dc1bdb1ac3c0ad55cb24feb6e57` |
 
+## Dec28 — Step 8 manuscript revision for independent verification
+
+Review the working draft against the [20 comments](reviews/DLGN_Manuscript_Review.pdf) and [revision disposition](steps/dec28-8-manuscript-revision.md). Snapshot is the uncommitted manuscript package on base `10180c6`. SHA-256 of `docs/manuscript/overleaf.zip` is `68d024d6b6994d2c5567408169a407484ec493d4bda3397762e4dd04a3e0ba9a`. The ZIP contains the manuscript sources, PDFs, generators and three evidence tables.
+
+Rebuild in a scratch folder, visually inspect the compiled figures and check Table I (including Digits), the selection claims and seed-0 schedule comparison against the registries. Recalculate the MNIST error trade-off and silent-gate decomposition. Cross-check the hardware counts and clock sensitivity against Steps 5.2 and 5.4. Verify the 36 grid points, 36 validation pairs and 12 official-test comparisons in the package. Record findings only in `docs/reviews/dec28-8-manuscript-revision-external-review.md`. See the separate CIFAR handoff below for that work. Author rewrite, byline, professor review and submission remain open.
+
 ## Dec28 — CIFAR-10 Step 1.3 and validation extension
 
 **ACCEPT — seed-0 discovery and four-seed confirmation evidence.** The [independent review](reviews/dec28-1.3-cifar10-external-review.md)

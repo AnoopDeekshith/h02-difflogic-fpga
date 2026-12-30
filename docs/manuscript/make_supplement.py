@@ -60,9 +60,9 @@ s = r"""\documentclass[10pt,letterpaper]{article}
 The main paper reports MNIST and Fashion-MNIST. The common method was selected using these two tasks and Digits. This supplement records the full decision and the test pairs. The accompanying CSV files retain the exact counts and model identifiers.
 
 \section*{S1. Selection rule}
-For each dataset, seed 0 screened A (batch mean), B (consecutive differences) and C (gradual batch mean) at 0.01, 0.03, 0.1 and 0.3. For C this is the maximum coefficient. Within the one-point budget, the setting with fewest transitions won. Ties favored more correct predictions, then smaller coefficients. All 36 screening points are in \texttt{discovery\_grid.csv}.
+For each dataset, seed 0 screened A (fixed batch mean), B (adjacent difference) and C (gradual batch mean) at 0.01, 0.03, 0.1 and 0.3. For C this is the maximum coefficient. Within the one-point budget, the setting with fewest transitions won. Ties favored more correct predictions, then smaller coefficients. All 36 screening points are in \texttt{discovery\_grid.csv}.
 
-For each selected setting, seeds 1--4 used the same data order, initialization and wiring as their own control. Each pair passed if the candidate had fewer transitions and lost at most one percentage point. A method qualified only when all four pairs passed. Among qualified methods the largest mean paired reduction won within each dataset. The common method had to qualify on all three. If more than one method qualified, the rule used the equal-dataset mean reduction. Only C qualified across all three. MNIST A was retained separately for its larger reduction.
+For each selected setting, seeds 1--4 used the same data order, initialization and wiring as their own control. Each pair passed if the candidate had fewer transitions and lost at most one percentage point. A method qualified only when all four pairs passed. Among qualified methods the largest mean paired reduction won within each dataset. The common method had to qualify on all three. If more than one method qualified, the rule used the equal-dataset mean reduction. Of these confirmed settings, only C qualified across all three. MNIST A was retained separately for its larger reduction.
 
 \textbf{Table S1.} Validation means and seed outcomes. Loss is control minus candidate accuracy in percentage points (pp). Reduction is the relative decrease in transitions.
 """
@@ -90,16 +90,13 @@ s += r"""
 For MNIST seed 1, C lost three correct predictions, giving 0.03 pp. Its transition reduction was $100(1-T/T_0)=10.0489\%$. The sample standard deviation describes variation across four seeds on the same split.
 
 \section*{S4. Hardware interpretation}
-The standalone Digits core used a 12 MHz clock and accepted one image per cycle. The seed-1 learned-gate counts in Table S2 correspond to 1,076,000 opportunities. Zero-delay mapped net transitions fell from 398,626 to 394,112. The number of unique mapped net bits fell from 3,565 to 3,523, so the average was nearly unchanged at 111.82 and 111.87 transitions per net.
+The standalone Digits core used a 12 MHz clock and accepted one image per cycle. The frozen 270-image validation order has SHA-256 prefix 2447bda6e683b0f1. The seed-1 learned-gate counts in Table S2 correspond to 1,076,000 opportunities. Zero-delay mapped net transitions fell from 398,626 to 394,112. The number of unique mapped net bits fell from 3,565 to 3,523, so the average was nearly unchanged at 111.82 and 111.87 transitions per net.
 
-The UART implementation ran separately from the standalone burst at 104 clocks per bit. The 270 transactions occupied 10,991,700 cycles, giving 294.77 simulated inferences/s. Aggregate activity from a nextpnr-routed simulation was used in the Lattice Radiant 2026.1.1.229.0 calculator with one independent placement per model. The preliminary FPGA estimates use typical process, 25~$^\circ$C and the 1.2 V core and 3.3 V I/O. The FPGA estimates include clock and interface activity and exclude external board components.
+The UART implementation ran separately from the standalone burst at 104 clocks per bit. The 270 transactions occupied 10,991,700 cycles, giving 294.77 simulated inferences/s. Aggregate activity from a nextpnr-routed simulation was used in the Lattice Radiant 2026.1.1.229.0 calculator with one independent placement per model. The calculator used typical process, 25~$^\circ$C and the 1.2 V core and 3.3 V I/O. The zero-tap sensitivity check compared clock rows at 221 and 204 taps against the same 145~$\mu$W zero-tap value. Restoring the taps gave 2,823 and 2,617~$\mu$W in those calculator variants. The inactive reset shared the clock row, and its share of taps and spines could not be recovered. We therefore omit total power and energy estimates.
+
 """
-s += table(r"FPGA estimate & Control & C",[
-    ["Total power (mW)","4.499","4.271"],["Clock row (mW)","2.824","2.618"],
-    ["Logic including routing (mW)","0.235","0.233"],[r"Energy per inference ($\mu$J)","15.263","14.489"],
-    ["Clock-row taps","221","204"]],"lrr")
 s += r"""
-The clock row accounted for 206 of the 228~$\mu$W total gap and included a static reset network billed at full activity. The tap share of reset is unknown. The delay sensitivity calculation changed the logic difference from $-2$ to $+6$~$\mu$W. The sign of the logic effect is unresolved. This is a single-placement vendor estimate, with no electrical measurement.
+Logic dynamic power including routing was 235 and 233~$\mu$W with settled activity. Accounting for delay sensitivity changed the candidate-minus-control difference from $-2$ to $+6~\mu$W. These single-placement vendor estimates leave the direction unresolved. There was no electrical measurement.
 
 \textbf{Data files.} See \texttt{selection\_pairs.csv} for all 36 validation pairs, \texttt{paired\_results.csv} for the two image benchmarks, and \texttt{EVIDENCE.md} for the evidence map.
 
