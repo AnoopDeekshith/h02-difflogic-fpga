@@ -12,7 +12,7 @@ Rules: [AGENTS.md](../AGENTS.md).
 | [Pre-test freeze](../results/research_dec28/04_heldout/cifar10_v1/freeze.json) | `5226eb9e9e64da7b6dd2c0b967ebc7cd216c5070f6ef4ab83400fb15b5dfe3ed` |
 | [Official-test results](../results/research_dec28/04_heldout/cifar10_v1/results.json) | `7f69a9d7aaf34c198c32a3d7ba278edba24f114005be4d0e86097cfa9a69acb6` |
 | Independently reviewed PDF, archived under `runs/research_dec28/cifar10_official_v1/reviewed_paper/` | `fff1772e979ef641f7c6612917f606a103edddb84e0030080d7dc3fd68eda43f` |
-| [PDF with the readout clarification](manuscript/gate_selection_review.pdf) | `b1d6414d3b6f4cf0f15d5628c0440cc98cf17bd1f8b0a24a88f0386adb6107ab` |
+| [PDF with the readout clarification](manuscript/2026-12-29_18-25_PST.pdf) | `b1d6414d3b6f4cf0f15d5628c0440cc98cf17bd1f8b0a24a88f0386adb6107ab` |
 
 ## Dec28 — Writing-reference feedback and seed-0 schedule pilot
 
