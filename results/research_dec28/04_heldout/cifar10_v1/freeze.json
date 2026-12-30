@@ -1,0 +1,226 @@
+{
+  "archive": {
+    "md5": "c58f30108f718f92721af3b95e74349a",
+    "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+    "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz"
+  },
+  "confirmation_sha256": "50bec4be58dd025d09cf2943390d52fb730a39e9d5b3b38eba73b4c1aa530cd8",
+  "encoding": "rgb-channel-major-uint8-ge64-128-192-9216",
+  "frozen_at_utc": "2026-12-30T01:43:37.546690+00:00",
+  "member": "cifar-10-batches-py/test_batch",
+  "models": {
+    "cifar10-s1-A-l0.1": {
+      "hashes": {
+        "checkpoint.pt": "584e992b7dd387876318dcb670a5f7d6c84629b8971696badaf6681450cb40b8",
+        "config.json": "d28d95c27398a181c80c6ea64ba8a1a549bb143a920881763b33f8ca9208d69d",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "67fcc3b9a4bcbff81901f9e5d3dad271b7e23b6a63207207c527c89f7de09080"
+      },
+      "manifest_sha256": "a9a98008efb5257f1349bd16c2cecfd46b1a8d3fcf616d23facfd19445eddce9",
+      "method": "batch_mean",
+      "seed": 1
+    },
+    "cifar10-s1-C-l0.3": {
+      "hashes": {
+        "checkpoint.pt": "b4ab3d48edebf0380dbef8c80341329c1679fe242b87b7ab6ccbeb69bfdd4987",
+        "config.json": "d3e020615c270f51514cb9ec30a6ae16af66520e9dc87e70ef9c35f4b9ad2727",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "ef871e9e425d6c9b5904f923da6a3b3b47a6f959c5f27823d7434eec50ff69a7"
+      },
+      "manifest_sha256": "d9e48a7f7778edd8ad6cd2be99380b9873bb548c92a1b150539fa1994c74523e",
+      "method": "gradual_batch_mean",
+      "seed": 1
+    },
+    "cifar10-s1-ctrl-l0": {
+      "hashes": {
+        "checkpoint.pt": "366be16171e500f23a15b4efeec8d08c284f379f93a6dd6c719f2e863fb48b88",
+        "config.json": "cb8dc71501871625756942f54c83dffb597eeb92929363edfd79292eebbc69fa",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "ee2e88daa141c5db78c9c6623cf7e20b7a3d5f7ff0c1dbd16e3e349c512866a6"
+      },
+      "manifest_sha256": "a9fd517400716ed7dda0eb9c18d0af021ac11ae218da273dbd398e1eacf4cf1b",
+      "method": "unregularized",
+      "seed": 1
+    },
+    "cifar10-s2-A-l0.1": {
+      "hashes": {
+        "checkpoint.pt": "58ca0c043d4e71697c3b40bd369c4d2b8c10b66fd77f3587bd22106b53ef071c",
+        "config.json": "88b2a908b75fefcab01922016aec79075878a4c493abd3069ea2d5004fd0422e",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "0238e95e9f9b93ff39ff39d611ace23a1e1372a6d690af14bf3427ac7abfc120"
+      },
+      "manifest_sha256": "32e7c9fb3fa2e699dc0e085b47695da4754d97d4f62922c268d51358d62134ed",
+      "method": "batch_mean",
+      "seed": 2
+    },
+    "cifar10-s2-C-l0.3": {
+      "hashes": {
+        "checkpoint.pt": "8a27ce3f9a5f5198456ef453e607838f38a496e9972160373677f660f5e893a7",
+        "config.json": "2866bd78cbf63d1f7edeb6364c135219d751f6f51fdedd7a50f950995db8179b",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "cbf8795a70a35bfa991c5189245ffbca972826574e0f423680e95f003598393a"
+      },
+      "manifest_sha256": "bdddbfc715542b7c6e7ab481dcd42e4134bc0972aae4ab69799b83abb207bdc4",
+      "method": "gradual_batch_mean",
+      "seed": 2
+    },
+    "cifar10-s2-ctrl-l0": {
+      "hashes": {
+        "checkpoint.pt": "e308734ca3ab04b6864469a29eebfc5d7f54c9c8f983935c57d1645f13c0a9e9",
+        "config.json": "a279968d4aab0e37192617fb7521b9fce129226821ef1a52958040a4880b653d",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "6badcc8311001625ec5cedd6fd839a1032b364f9e32edc712ccc23ed97b76681"
+      },
+      "manifest_sha256": "7dd5a0a1f0d25bb9afb94d5f7f1d7def0ec058e657033afa7e967b9a6034cc97",
+      "method": "unregularized",
+      "seed": 2
+    },
+    "cifar10-s3-A-l0.1": {
+      "hashes": {
+        "checkpoint.pt": "888dfa779c8a2a33e9d82362a0a7af8b2faf5688499344a52f37248896d24013",
+        "config.json": "85103bb4c0b77e6c5960cec57a3d5bbc139026582537327ebc6d50e6f688b9bb",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "0e4f48638bbaa58dd087ba98cce6625152919bb064bb9ae75ac547d06a9bb86a"
+      },
+      "manifest_sha256": "ab9ba2bc96df011632741058fe97d605af0056d5837c40a84acb9bdd1233c99a",
+      "method": "batch_mean",
+      "seed": 3
+    },
+    "cifar10-s3-C-l0.3": {
+      "hashes": {
+        "checkpoint.pt": "cd52da232aea0d5c54f357daf4063633f967b8d30c048bf3f368d138eded4632",
+        "config.json": "2412942af22243dcc1fd88cd5a6c75d461f3574153df035eff723471ef053467",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "bfc1e18e035d92c9278e88d9d18eea3abd31b748e32ca7e7c19cc72400b0f69a"
+      },
+      "manifest_sha256": "8f9984c7054ad541d22d9efc2648a3710120ccf3bb9e1f13c91075f3f4c2b22f",
+      "method": "gradual_batch_mean",
+      "seed": 3
+    },
+    "cifar10-s3-ctrl-l0": {
+      "hashes": {
+        "checkpoint.pt": "48813ef10ca44b94f4f08cfaa64902cacd1c3aa39c0cb7209cbd335c6a468757",
+        "config.json": "1a54b985bbc2279aafcf9ae394833cde248221933fd3baab4b33514aaefcf752",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "586519c7f28f9de326506cff4f158c30ef24d2f6b1719ef84176be200ebf5953"
+      },
+      "manifest_sha256": "67011bc10a38a7428d4f02b01184452c39b524ea7a83491a36749ab185def7cd",
+      "method": "unregularized",
+      "seed": 3
+    },
+    "cifar10-s4-A-l0.1": {
+      "hashes": {
+        "checkpoint.pt": "aa6b3ecc2ea7f5111ad9ad06613a598f32214968f3c21eeb3994742f2a0d36a2",
+        "config.json": "1a85a07ed5b53a2f59541f2725c5d7dad947bd0f1834c6946d4421337a193cfe",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "81461087f0b2f6258ccbda46d2e234aef17348490c213265f12871f72ac688f3"
+      },
+      "manifest_sha256": "1a478c65b52a3b5b045d303b0942e8413b3ee922c7b69c03913f2e56e3e9f92a",
+      "method": "batch_mean",
+      "seed": 4
+    },
+    "cifar10-s4-C-l0.3": {
+      "hashes": {
+        "checkpoint.pt": "441830aa4ed84c17c3f8b863c4701c962c74bf95c554fe8650a5672e13460e67",
+        "config.json": "f50653df0f620bbdb26682f2cfadd79e8c26f3c85ffd1ebbe577eb47c87f5c3b",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "9615999528f2d79e7f764dfc86c022a19bb0c32f3450d03cc66906ae886a9513"
+      },
+      "manifest_sha256": "bbb6214c0ad7fd8b7c505d4b15eef23d079341a39a5fc95c117b4ccbd62fa801",
+      "method": "gradual_batch_mean",
+      "seed": 4
+    },
+    "cifar10-s4-ctrl-l0": {
+      "hashes": {
+        "checkpoint.pt": "4f8a3dbbc0978e7a3ddb26879802ceb6b650d73860b0728c425f4e445c00144d",
+        "config.json": "c66992f45cd4b828ea94f959cd36d4ff821b073d41004f5e21a0ff9923b57ba7",
+        "dataset.json": "a86332ca61f597e6821a793eaa82d19fe68118d2e46394a27491624967e9013d",
+        "model.json": "a8ccb04f964332b57cd648e0be0ef9dcb447fd0897db215e5fbe6411243d3b0a"
+      },
+      "manifest_sha256": "7f1769519a0a7d6ea4360c6740dd2388c02de7debae6195a6a8475695d4c315e",
+      "method": "unregularized",
+      "seed": 4
+    }
+  },
+  "order": "official stored order, indices 0 through 9999",
+  "pairs": [
+    {
+      "candidate_run_id": "cifar10-s1-C-l0.3",
+      "control_run_id": "cifar10-s1-ctrl-l0",
+      "dataset": "CIFAR-10",
+      "method": "gradual_batch_mean",
+      "role": "primary",
+      "seed": 1
+    },
+    {
+      "candidate_run_id": "cifar10-s2-C-l0.3",
+      "control_run_id": "cifar10-s2-ctrl-l0",
+      "dataset": "CIFAR-10",
+      "method": "gradual_batch_mean",
+      "role": "primary",
+      "seed": 2
+    },
+    {
+      "candidate_run_id": "cifar10-s3-C-l0.3",
+      "control_run_id": "cifar10-s3-ctrl-l0",
+      "dataset": "CIFAR-10",
+      "method": "gradual_batch_mean",
+      "role": "primary",
+      "seed": 3
+    },
+    {
+      "candidate_run_id": "cifar10-s4-C-l0.3",
+      "control_run_id": "cifar10-s4-ctrl-l0",
+      "dataset": "CIFAR-10",
+      "method": "gradual_batch_mean",
+      "role": "primary",
+      "seed": 4
+    },
+    {
+      "candidate_run_id": "cifar10-s1-A-l0.1",
+      "control_run_id": "cifar10-s1-ctrl-l0",
+      "dataset": "CIFAR-10",
+      "method": "batch_mean",
+      "role": "secondary",
+      "seed": 1
+    },
+    {
+      "candidate_run_id": "cifar10-s2-A-l0.1",
+      "control_run_id": "cifar10-s2-ctrl-l0",
+      "dataset": "CIFAR-10",
+      "method": "batch_mean",
+      "role": "secondary",
+      "seed": 2
+    },
+    {
+      "candidate_run_id": "cifar10-s3-A-l0.1",
+      "control_run_id": "cifar10-s3-ctrl-l0",
+      "dataset": "CIFAR-10",
+      "method": "batch_mean",
+      "role": "secondary",
+      "seed": 3
+    },
+    {
+      "candidate_run_id": "cifar10-s4-A-l0.1",
+      "control_run_id": "cifar10-s4-ctrl-l0",
+      "dataset": "CIFAR-10",
+      "method": "batch_mean",
+      "role": "secondary",
+      "seed": 4
+    }
+  ],
+  "rule": "Report all eight pairs. Pass if transitions decrease and loss <= 100 correct of 10000.",
+  "sources": {
+    "dlgn/cifar10.py": "a3110fa5be7fe0c2ec7626c53b2d50d6e44f39c4b3b56969a5dd19c3e730427a",
+    "dlgn/cifar_cpu.cpp": "9c5c9bdaa562968db6d7f4f46a29a41dadc4012a5a1f1edc9667f20316dfd732",
+    "dlgn/cifar_cpu.py": "ee8c247c143dc0569be508c7f9ba2f4fc51542396ff26ca3e99ab633ccc87759",
+    "dlgn/experiment.py": "724d0cd87b4827250f263df0daae1c3a255f6a2886f12fcee952913d8ebd4c09",
+    "dlgn/gates.py": "ddf3ee96c0055b6a95f761580aeb91edf12f76fc4385902f396ce9468ff90804",
+    "dlgn/hard.py": "5b98258067a01625c4e17b575bc6a264e14e0c2edd0f0f232b3721a74202641c",
+    "dlgn/mnist_baseline.py": "8a0fe79d22098a4c9cad7b4ae4e617af77ca43f78cc0afa58390734916df9086",
+    "dlgn/model.py": "0f3863c440249b0c335bd5689b3bdd6e9b6a4497449a5d3269a2b64cdfd81905",
+    "dlgn/official_test.py": "7ae8440367d7b3c8faacf1f4aa74410cfa4852616b9298ff275cf56a687dbffa",
+    "scripts/evaluate_cifar10_official.py": "823f71edbeb3addf9340d641cb01d600eea3e78c4f8f7a4c170b086b2a6cd906"
+  },
+  "statistics": "Per-seed paired loss and relative reduction, four-seed mean and sample SD, maximum loss."
+}

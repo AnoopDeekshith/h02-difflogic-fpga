@@ -1,0 +1,9 @@
+seed,method,role,control_correct,candidate_correct,control_transitions,candidate_transitions,accuracy_loss_pp,reduction_pct,passed
+1,gradual_batch_mean,primary,4875,4912,185364352,176132368,-0.37,4.980452767962634,True
+2,gradual_batch_mean,primary,4902,4873,185369317,176218011,0.29,4.936796524961032,True
+3,gradual_batch_mean,primary,4876,4863,184935351,175813477,0.13,4.932466373073258,True
+4,gradual_batch_mean,primary,4907,4910,185843092,176973459,-0.03,4.772646055630628,True
+1,batch_mean,secondary,4875,4938,185364352,162057290,-0.63,12.573648465051145,True
+2,batch_mean,secondary,4902,4859,185369317,162960656,0.43,12.088657045653354,True
+3,batch_mean,secondary,4876,4831,184935351,162638131,0.45,12.056764636632398,True
+4,batch_mean,secondary,4907,4872,185843092,163310752,0.35,12.124389320857833,True

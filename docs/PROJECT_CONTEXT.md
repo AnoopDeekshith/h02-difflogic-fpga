@@ -10,6 +10,8 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec29 — CIFAR-10 official-test extension.** Anoop authorized the primary gradual and secondary fixed comparisons on seeds 1–4. The extension uses the previously trained 40-epoch checkpoints and its own [freeze and walkthrough](steps/dec29-4.2-cifar10-official-test.md). The [independent verifier](reviews/dec29-4.2-cifar10-official-test-external-review.md) accepted all eight pairs. Gradual and fixed training cut mean test transitions by 4.91% and 12.21% at mean accuracy losses of 0.005 and 0.150 percentage points.
+
 **Dec29 — Independently accepted schedule pilot.** Anoop also requested an [AI-authored writing reference](manuscript/writing_reference.pdf) for his independent rewrite. It has its own [editable package](manuscript/writing_reference.zip) outside the review snapshot. The revised reference restores the per-dataset worst observed test loss. The [matched seed-0 validation pilot](steps/dec28-8-seed0-schedule-pilot.md) finished all six 60-epoch fits. Fixed 0.1825 bought a larger transition reduction at greater accuracy cost than gradual peak 0.3 on both tasks. Developer replay matched all 60,000 validation predictions and the layer counts. The [independent verifier](reviews/dec28-8-schedule-pilot-external-review.md) accepted all six fits and the validation results.
 
 **Dec28 — Step 1.3 and CIFAR-10 discovery independently accepted.** Anoop authorized the full CIFAR-10 comparison
@@ -18,7 +20,7 @@ epoch agreed on hard scores, classes and activity. The 40-epoch seed-0 baseline
 reached 49.62% hard validation accuracy. The [CIFAR-10 comparison](steps/dec28-1.3-cifar10.md)
 replayed all 13 seed-0 models. A 0.1, B 0.03 and C 0.3 qualified for four
 paired seeds. All 16 confirmation fits are now complete in the separate Linux checkout. The [second-shell confirmation review](reviews/dec28-2.6-cifar10-external-review.md) accepted all 16 fits. All 12 comparisons met the accuracy and activity criteria. The official CIFAR-10
-test set stays locked. The earlier held-out selection and the Digits hardware
+test set remained locked during that validation study. The earlier held-out selection and the Digits hardware
 pair retain their original scope. The [second-shell review](reviews/dec28-1.3-cifar10-external-review.md)
 reproduced 650,000 hard scores, 65,000 classes and all activity counts.
 The [four-seed summary](../results/research_dec28/03_confirmatory/cifar10_v2/confirmation.json) is separate from the official-test study.

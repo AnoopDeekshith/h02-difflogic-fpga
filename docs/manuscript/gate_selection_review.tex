@@ -1,0 +1,191 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,booktabs,graphicx,cite}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Can Gate Selection Reduce Switching in Fixed-Wiring Logic Networks?}
+\author{}
+\maketitle
+
+\begin{abstract}
+Changing only the training objective reduced switching in fixed-wiring logic gate networks. Across four paired training seeds per dataset, a gradually introduced penalty reduced settled gate-output transitions between successive test images by 10.16\% on MNIST, 7.73\% on Fashion-MNIST and 4.91\% on CIFAR-10. The largest accuracy loss in any of these twelve comparisons was 0.29 percentage points. Switching matters because changes in a physical circuit charge and discharge electrical loads. In a smaller Digits classifier, FPGA mapping narrowed the observed reduction from 3.66\% at the learned gates to 1.13\% across mapped net bits.
+\end{abstract}
+\begin{IEEEkeywords}
+differentiable logic gate networks, switching activity, FPGA, hardware-aware training
+\end{IEEEkeywords}
+
+\section{Introduction}
+Consider two wires carrying the sequences $010101$ and $010111$ over six successive inputs. A gate that copies the first wire changes five times. An exclusive OR connected to the same wires produces $000010$ and changes twice. The difference comes entirely from the Boolean function. A differentiable logic gate network (DLGN) learns precisely this choice at each gate position \cite{petersen}. The question is whether training can exploit it throughout a classifier while preserving the decisions that give the circuit its purpose.
+
+Logic networks replace runtime weight fetches and multiplications in their learned layers with Boolean operations. The wires still drive electrical loads, and the class readout still counts votes \cite{horowitz,petersen}. During training, we can observe a gate's output on successive examples long before we know how an FPGA tool will implement it. This gives us a quantity to penalize and a reason to test how far its interpretation extends.
+
+We first ask whether a single training setting can reduce settled switching while keeping the loss of classification accuracy within one percentage point on every paired run. We also compare the extra reduction available from a fixed penalty on MNIST and CIFAR-10. A follow-up experiment holds the total penalty coefficient fixed across training. A separate Digits implementation follows the resulting gate activity through FPGA mapping.
+
+\section{Relationship to Prior Work}
+DLGNs relax the choice among 16 Boolean functions to permit gradient training \cite{petersen}. Convolutional logic trees \cite{conv} and trainable connections \cite{mommen} extend the architecture. FPGA studies show that width, depth and readout affect implementation cost \cite{wormald}. Our paired comparisons fix these quantities and change the training objective.
+
+Prior work on DLGNs penalizes the expected area of the standard cells that implement the network \cite{fieldhouse}. Other training objectives account for bit flips in quantized arithmetic \cite{pann} or the cost of delivering electrical stimulation \cite{nguyen}. DiffPower combines net activity with capacitive load in a circuit power model and uses temporal independence to estimate transitions \cite{diffpower}. At classifier-training time, mapped loads are unavailable. This study charges each learned gate equally, then tests whether a change in this quantity persists after discretization and, for one smaller model pair, after mapping.
+
+\section{Training and Measurement}
+\subsection{Choosing a Boolean function}
+Each gate receives two fixed inputs. Its 16 trainable parameters pass through a softmax to weight the candidate truth tables. If $q_{ij}$ is the probability-weighted truth-table entry for binary input $(i,j)$, then the gate's output for soft inputs $a,b$ is
+\begin{align}
+y={}&(1-a)(1-b)q_{00}+(1-a)bq_{01}\nonumber\\
+ &+a(1-b)q_{10}+abq_{11}.
+\end{align}
+At the final checkpoint the highest-weight function becomes the gate's Boolean truth table. Training applies cross-entropy to each class sum divided by $\tau$. MNIST and Fashion-MNIST use 800 final-layer gates per class and $\tau=10$. CIFAR-10 uses 1,200 gates per class and $\tau=100/3$. Inference selects the largest integer sum, resolving ties in favor of the lowest class index.
+
+\subsection{Two activity costs, three settings}
+Write $y_{gj}$ for the soft output of gate $g$ on batch example $j$, with $N$ learned gates and batch size $B$. The training loss at epoch $e$ is $\mathcal{L}_{\rm CE}+\lambda_e R$. The control has $\lambda_e=0$. All activity terms cover the learned layers and exclude the input encoding and class sums.
+
+\emph{Fixed batch mean} uses a constant coefficient. If two successive binary outputs are independent and each equals one with probability $p$, they differ with probability $2p(1-p)$. Estimating $p$ from the soft outputs gives
+\begin{equation}
+ p_g=B^{-1}\sum_{j=1}^{B}y_{gj},\qquad
+ R_{\rm mean}=N^{-1}\sum_{g=1}^{N}2p_g(1-p_g).
+\end{equation}
+This cost loses the ordering of examples. For instance, $0011$ and $0101$ both have mean one-half, although their observed transition counts are one and three.
+
+\emph{Adjacent difference} uses a constant coefficient with the ordered cost
+\begin{equation}
+ R_{\rm adj}=\frac{1}{N(B-1)}\sum_{g=1}^{N}\sum_{j=2}^{B}|y_{gj}-y_{g,j-1}|.
+\end{equation}
+For binary outputs, the term inside the sum is exactly the transition indicator. For soft outputs, a gate that emits 0.5 throughout a batch incurs zero cost. Its discretized function can still switch. Training pairs stop at batch boundaries. Evaluation uses the discrete model and includes the boundary pairs.
+
+\emph{Gradual batch mean} reuses $R_{\rm mean}$. In the 60-epoch protocol its coefficient is zero for epochs 1--12, rises linearly to $\lambda_{\max}$ at epoch 36 and stays there through epoch 60. During the rise, $\lambda_e=\lambda_{\max}(e-12)/24$.
+
+\subsection{Paired training and selection}
+MNIST \cite{mnist} and Fashion-MNIST \cite{fashion} each supply 60,000 training and 10,000 official test images. Stratified sampling with split seed 0 allocated 50,000 images to training and 10,000 to validation. Thresholding each pixel at 128 gave 784 row-major input bits. The small network of Petersen \emph{et al.}\ has six layers of 8,000 gates \cite{petersen}. Each model used Adam, a learning rate of 0.01, batches of 100 and 60 epochs. The MNIST control reached 97.018\% mean test accuracy. The published 48,000-gate model reached 97.69\% with training up to 200 epochs, a 0.67-point gap. The local control supplies the matched comparison at the training budget used here.
+
+Within each seed, models shared wiring, initialization, training permutations and evaluation order. For $M$ images and $N$ gates, the $T$ settled gate changes over adjacent images give rate $T/[N(M-1)]$. Each 10,000-image sequence has 479,952,000 opportunities. Tables give mean paired accuracy loss (control minus candidate, percentage points) and mean relative transition reduction, with sample standard deviations.
+
+Seed 0 screened coefficients 0.01, 0.03, 0.1 and 0.3. Within the one-point budget, the fewest transitions won, with ties resolved by accuracy and then smaller coefficient. MNIST and Fashion-MNIST selected fixed 0.1, adjacent difference 0.03 and gradual peak 0.3. Only these settings advanced to seeds 1--4. Each seed had to lower activity and meet the accuracy budget. The common setting also had to qualify on Digits. The original test freeze covered 12 pairs from 20 MNIST and Fashion-MNIST models.
+
+CIFAR-10 \cite{cifar} used 45,000 training and 5,000 validation images. Thresholds of 64, 128 and 192 on each color channel gave 9,216 input bits. The four layers had 12,000 gates each. Its 40-epoch schedule used eight warm-up epochs followed by a 16-epoch ramp. In a separate freeze, we selected the gradual method (peak 0.3) as the primary comparison and fixed batch mean (0.1), the largest qualifying validation reduction, as secondary. Each used the same four seed-matched controls. All twelve final models received the 10,000 official test images in stored order.
+
+\subsection{FPGA diagnostic on Digits}
+The hardware pair used four layers of 1,000 learned gates on the scikit-learn Digits task \cite{digits}. The seed-1 control and gradual model (peak 0.3) received the same 270 validation images in their frozen order. The iCE40UP5K-SG48 core accepts one image per cycle at 12 MHz. Whole-layer RTL counts cover 269 adjacent pairs. After Yosys mapping, zero-delay simulation counts transitions on each distinct net bit, including logic outputs, clock, controls and data inputs, from just before the first drive to the final output check. This window captures pipeline fill and drain. A separate UART diagnostic supplied aggregate simulated activity to one Radiant placement per model.
+
+\section{Results}
+\subsection{A common setting and a task-specific choice}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{validation.pdf}
+\caption{Each point compares one validation run with its same-seed control. Zero loss means equal accuracy. Points to its left gained accuracy. The dashed line marks the one-percentage-point budget. Shading marks seeds that exceed it.}
+\label{fig:tradeoff}
+\end{figure*}
+\begin{table}[t]
+\caption{Validation results for seeds 1--4. A = fixed batch mean, B = adjacent difference, C = gradual batch mean. Pass counts seeds with fewer transitions and at most one point of accuracy loss.}
+\label{tab:val}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Method & Acc. (\%) & Loss (pp) & Reduction (\%) & Pass\\
+\midrule
+MNIST & Control & 96.980 & -- & -- & --\\
+ & A & 96.418 & $0.563\pm0.112$ & $25.81\pm0.33$ & 4/4\\
+ & B & 96.178 & $0.803\pm0.251$ & $26.55\pm0.52$ & 3/4\\
+ & C & 96.875 & $0.105\pm0.130$ & $10.18\pm0.16$ & 4/4\\
+\midrule
+Fashion & Control & 83.998 & -- & -- & --\\
+ & A & 83.555 & $0.443\pm0.639$ & $24.30\pm0.66$ & 3/4\\
+ & B & 83.313 & $0.685\pm0.551$ & $20.31\pm0.66$ & 3/4\\
+ & C & 84.148 & $-0.150\pm0.260$ & $7.74\pm0.14$ & 4/4\\
+\midrule
+Digits & Control & 92.407 & -- & -- & --\\
+ & A & 90.926 & $1.481\pm1.171$ & $16.71\pm0.81$ & 1/4\\
+ & B & 92.315 & $0.093\pm1.224$ & $1.62\pm0.63$ & 3/4\\
+ & C & 92.593 & $-0.185\pm0.642$ & $3.86\pm0.40$ & 4/4\\
+\bottomrule
+\end{tabular}
+\end{table}
+All three settings met the accuracy budget on average on MNIST and Fashion-MNIST (Table~\ref{tab:val}). Individual runs explain the choice. Adjacent difference lost 1.12 points on MNIST seed 2. Fixed and adjacent difference lost 1.10 and 1.48 points on Fashion-MNIST seed 1 (Fig.~\ref{fig:tradeoff}). On Digits, fixed 0.3 passed once, adjacent 0.01 three times, and gradual peak 0.3 four times. Gradual alone qualified across the original three tasks. Fixed also advanced on MNIST for its larger reduction.
+
+\begin{table}[t]
+\caption{Official-test results across four paired seeds per dataset. MNIST and Fashion-MNIST used 60 training epochs, CIFAR-10 used 40.}
+\label{tab:test}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Dataset & Method & Acc. (\%) & Loss (pp) & Reduction (\%)\\
+\midrule
+MNIST & Control & 97.018 & -- & --\\
+ & Gradual & 96.908 & $0.110\pm0.156$ & $10.159\pm0.138$\\
+ & Fixed & 96.540 & $0.478\pm0.178$ & $25.814\pm0.301$\\
+\midrule
+Fashion & Control & 82.990 & -- & --\\
+ & Gradual & 83.053 & $-0.063\pm0.204$ & $7.732\pm0.140$\\
+\midrule
+CIFAR-10 & Control & 48.900 & -- & --\\
+ & Gradual & 48.895 & $0.005\pm0.282$ & $4.906\pm0.091$\\
+ & Fixed & 48.750 & $0.150\pm0.522$ & $12.211\pm0.243$\\
+\bottomrule
+\end{tabular}
+\end{table}
+On the official test sets (Table~\ref{tab:test}), gradual batch mean reduced transitions from 15,196 to 13,652 per adjacent image pair on MNIST and from 17,715 to 16,345 on Fashion-MNIST. The largest observed accuracy loss across the four seeds was 0.26 percentage points on MNIST (seed 3) and 0.22 on Fashion-MNIST (seed 1). These correspond to 26 and 22 additional errors in 10,000 images, against the original one-point allowance of 100. The secondary MNIST setting, fixed batch mean, cut transitions to 11,274 per pair. Compared directly with gradual batch mean over the same four seeds, the fixed setting saved another 2,379 transitions per pair and made about 37 additional errors per 10,000 images.
+
+\emph{Does the timing of the penalty matter?} A fixed coefficient of 0.1825 and a gradual schedule peaking at 0.3 both sum to 10.95 over 60 epochs. We compared them on seed 0. Since the Linux initialization did not reproduce the historical weight hashes bit for bit, each dataset received three separate runs with a common initialization, wiring and example order. On MNIST the fixed schedule cut transitions by 39.33\% and lost 0.89 accuracy points against its local control. The gradual schedule cut transitions by 9.62\% and gained 0.10 points. On Fashion-MNIST the fixed schedule cut transitions by 35.51\% and lost 0.34 points, while the gradual schedule cut them by 7.64\% and gained 0.22 points. Equal total coefficient therefore yielded two distinct trade-offs on this validation seed.
+
+\emph{Does the reduction extend to CIFAR-10?} All three settings met the budget on each validation seed. Fixed batch mean, adjacent difference and gradual batch mean reduced validation transitions by 12.19\%, 6.55\% and 4.91\%, respectively. On the official test set (Table~\ref{tab:test}), gradual training cut transitions by 4.91\% while mean accuracy stayed close to its control (48.895\% versus 48.900\%). Fixed training saved 12.21\% at a mean cost of 0.15 points. Across seeds, the largest losses were 29 additional errors in 10,000 images for gradual and 45 for fixed. Both settings met the budget in all four pairs. The modest absolute accuracy limits this finding to the evaluated classifier.
+
+\subsection{Which gates account for the reduction?}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{layers.pdf}
+\caption{Each point is the mean validation transition rate at one layer over four paired seeds.}
+\label{fig:layers}
+\end{figure*}
+Gradual batch mean lowered the mean validation rate in all six layers on MNIST and Fashion-MNIST. Fixed batch mean had a larger effect near the input. On MNIST the first-layer rate fell from 0.207 to 0.126 transitions per gate per pair, a 39\% reduction. The last-layer rate fell from 0.437 to 0.397, a 9\% reduction (Fig.~\ref{fig:layers}).
+
+Why did some layers switch less? On MNIST validation, fixed batch mean increased the average number of gates that never switched by 6,444. Only 1,678.5 of that net increase came from truth tables that return the same value for every input. The remaining 74\% came from nonconstant functions. Such a gate may stay quiet because the validation sequence never drives it into an input combination that changes its output. Removing it would require evidence about all inputs the circuit can reach.
+
+\subsection{What survives FPGA mapping?}
+\begin{table}[t]
+\caption{Digits FPGA diagnostic, seed 1. Both models received the same 270 images at 12 MHz. Net-bit counts cover the mapped burst, including pipeline fill and drain.}
+\label{tab:digits}
+\centering\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Measure & Control & Gradual\\
+\midrule
+Correct predictions (of 270) & 248 & 247\\
+Settled learned-gate transitions & 379,602 & 365,710\\
+Mapped net-bit transitions & 398,626 & 394,112\\
+Distinct mapped net bits & 3,565 & 3,523\\
+Transitions per mapped bit & 111.82 & 111.87\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both Digits implementations reproduced every NumPy class score and predicted label for the 270 inputs. The gradual model made one additional classification error (Table~\ref{tab:digits}). At the learned gates, it reduced transitions by 3.66\%. Across the mapped design, the reduction was 1.13\%. The gradual design had 42 fewer mapped net bits, and its nets averaged 111.87 changes over the burst, compared with 111.82 for the control. Fewer observed nets account for the lower aggregate count in this pair.
+
+\section{Interpretation and Limits}
+Two comparisons help interpret the gradual schedule. In the original seed-0 screen, applying 0.3 from the first epoch cost 1.63 accuracy points on MNIST and 1.21 on Fashion-MNIST. Reaching that same peak gradually cost 0.02 points on MNIST and gained 0.18 on Fashion-MNIST. The Linux pilot then matched the cumulative coefficient. The gradual schedule still made 99 fewer errors than the fixed schedule on the 10,000 MNIST validation images and 56 fewer on Fashion-MNIST. Both comparisons favor gradual training for accuracy on this seed. Neither isolates the contribution of the warm-up, ramp or peak individually.
+
+Would a weaker fixed penalty achieve the same accuracy? In the original validation grid, fixed 0.03 saved 12.27\% of transitions on MNIST and 10.71\% on Fashion-MNIST, at losses of 0.42 and 0.26 points. The gradual runs in that grid saved 9.61\% and 7.65\%, respectively. Even the weakest fixed coefficient tested, 0.01, cost more accuracy on both tasks. The grid provides no fixed setting at exactly the gradual model's accuracy. All seeds used one split, and a different input sequence could change the transition counts.
+
+Physical nets differ in load and can glitch. In the Digits UART diagnostic, differences in global-distribution taps (221 versus 204) accounted for 206 of the 228~$\mu$W gap in the estimated clock row. That row also assigned full activity to an inactive reset. Even the logic estimate changed direction. The gradual model was 2~$\mu$W lower under settled activity and 6~$\mu$W higher with modeled delays. These estimates leave the energy effect unresolved.
+
+\section{Conclusion}
+With network wiring fixed, gradual batch mean consistently reduced settled switching and kept all twelve test pairs within the accuracy budget. Fixed batch mean saved more transitions on MNIST and CIFAR-10 at a greater mean accuracy cost. On Digits, mapping reduced the number of observed net bits while average activity per bit barely changed. Establishing an energy benefit would require measuring joules per completed inference across placements at matched clock, throughput and input order.
+
+\begin{thebibliography}{00}
+\bibitem{petersen} F. Petersen, C. Borgelt, H. Kuehne, and O. Deussen, ``Deep differentiable logic gate networks,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 35, 2022.
+\bibitem{horowitz} M. Horowitz, ``Computing's energy problem (and what we can do about it),'' in \emph{IEEE Int. Solid-State Circuits Conf. (ISSCC)}, 2014, pp. 10--14.
+\bibitem{conv} F. Petersen, H. Kuehne, C. Borgelt, J. Welzel, and S. Ermon, ``Convolutional differentiable logic gate networks,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 37, 2024.
+\bibitem{mommen} W. Mommen, L. Keuninckx, M. Hartmann, W. Van Leekwijck, and P. Wambacq, ``Fully trainable deep differentiable logic gate networks and lookup table networks,'' arXiv:2607.09399, 2026.
+\bibitem{wormald} S. Wormald, G. Kravatsky, D. Woodard, and D. Forte, ``Resource utilization of differentiable logic gate networks deployed on FPGAs,'' arXiv:2605.04109, 2026.
+\bibitem{fieldhouse} S. Fieldhouse and K.-T. Tang, ``Silicon aware neural networks,'' arXiv:2604.19334, 2026.
+\bibitem{pann} N. Spingarn Eliezer, R. Banner, E. Hoffer, H. Ben-Yaakov, and T. Michaeli, ``Energy awareness in low precision neural networks,'' arXiv:2202.02783, 2022.
+\bibitem{nguyen} B. Nguyen, C. Josephson, M. Teodorescu, G. Cauwenberghs, and J. Eshraghian, ``Neuromorphic energy-aware learning for adaptive deep brain stimulation,'' arXiv:2606.28600, 2026.
+\bibitem{diffpower} I. Jacobson, Z. Zhao, R. Mehrotra, G. Zhou, V. Rashingkar, and Y. Chen, ``DiffPower: GPU-accelerated differentiable switching power analysis and optimization,'' arXiv:2608.03778, 2026.
+\bibitem{mnist} Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, ``Gradient-based learning applied to document recognition,'' \emph{Proc. IEEE}, vol. 86, no. 11, pp. 2278--2324, 1998.
+\bibitem{fashion} H. Xiao, K. Rasul, and R. Vollgraf, ``Fashion-MNIST: A novel image dataset for benchmarking machine learning algorithms,'' arXiv:1708.07747, 2017.
+\bibitem{digits} Scikit-learn developers, ``load\_digits,'' \emph{Scikit-learn documentation}. [Online]. Available: \url{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html}
+\bibitem{cifar} A. Krizhevsky, V. Nair, and G. Hinton, ``The CIFAR-10 dataset,'' University of Toronto. [Online]. Available: \url{https://www.cs.toronto.edu/~kriz/cifar.html}
+\end{thebibliography}
+\end{document}

@@ -3,6 +3,17 @@
 Plan: [December execution plan](DLGN_Research_Execution_Plan_Dec28.md).
 Rules: [AGENTS.md](../AGENTS.md).
 
+## Dec29 — CIFAR-10 official-test extension
+
+**ACCEPT.** Anoop completed all five [independent checks](reviews/dec29-4.2-cifar10-official-test-external-review.md). His independent replay matched 1.2 million integer scores and all 48 layer transition counts. All eight pairs passed. The [walkthrough](steps/dec29-4.2-cifar10-official-test.md) records the readout clarification (N1), status updates (N2), and the reproduction commands.
+
+| Artifact | SHA-256 |
+|---|---|
+| [Pre-test freeze](../results/research_dec28/04_heldout/cifar10_v1/freeze.json) | `5226eb9e9e64da7b6dd2c0b967ebc7cd216c5070f6ef4ab83400fb15b5dfe3ed` |
+| [Official-test results](../results/research_dec28/04_heldout/cifar10_v1/results.json) | `7f69a9d7aaf34c198c32a3d7ba278edba24f114005be4d0e86097cfa9a69acb6` |
+| Independently reviewed PDF, archived under `runs/research_dec28/cifar10_official_v1/reviewed_paper/` | `fff1772e979ef641f7c6612917f606a103edddb84e0030080d7dc3fd68eda43f` |
+| [PDF with the readout clarification](manuscript/gate_selection_review.pdf) | `b1d6414d3b6f4cf0f15d5628c0440cc98cf17bd1f8b0a24a88f0386adb6107ab` |
+
 ## Dec28 — Writing-reference feedback and seed-0 schedule pilot
 
 **ACCEPT.** Anoop independently verified all six seed-0 validation fits and the writing reference on December 29. All 185 independent checks and 548 tests passed. The [report](reviews/dec28-8-schedule-pilot-external-review.md) records five completed checks and four nonblocking findings. The [walkthrough](steps/dec28-8-seed0-schedule-pilot.md#independent-review-and-disposition) records the wording and record updates. The author rewrite, byline and final disclosure remain with the contributors.

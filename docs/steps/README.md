@@ -17,6 +17,8 @@ A completed learning note does not imply hardware deployment or energy reduction
 
 The [seed-0 schedule pilot](dec28-8-seed0-schedule-pilot.md) includes the independent review and the disposition of its four findings.
 
+The [CIFAR-10 official-test walkthrough](dec29-4.2-cifar10-official-test.md) covers the separate freeze and all eight pairs.
+
 ## Documented steps
 
 | Dec28 step | Walkthrough |
