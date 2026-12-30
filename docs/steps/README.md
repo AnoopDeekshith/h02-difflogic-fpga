@@ -15,6 +15,8 @@ the [project checklist](../PROJECT_CHECKLIST.md) records exact status.
 Each note covers why, what, how, a small example, evidence, code and limitations.
 A completed learning note does not imply hardware deployment or energy reduction.
 
+The [seed-0 schedule pilot](dec28-8-seed0-schedule-pilot.md) includes the independent review and the disposition of its four findings.
+
 ## Documented steps
 
 | Dec28 step | Walkthrough |

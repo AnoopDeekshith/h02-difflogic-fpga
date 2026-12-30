@@ -3,6 +3,16 @@
 Plan: [December execution plan](DLGN_Research_Execution_Plan_Dec28.md).
 Rules: [AGENTS.md](../AGENTS.md).
 
+## Dec28 — Writing-reference feedback and seed-0 schedule pilot
+
+**ACCEPT.** Anoop independently verified all six seed-0 validation fits and the writing reference on December 29. All 185 independent checks and 548 tests passed. The [report](reviews/dec28-8-schedule-pilot-external-review.md) records five completed checks and four nonblocking findings. The [walkthrough](steps/dec28-8-seed0-schedule-pilot.md#independent-review-and-disposition) records the wording and record updates. The author rewrite, byline and final disclosure remain with the contributors.
+
+| Artifact | SHA-256 |
+|---|---|
+| Independently reviewed ZIP, saved under `runs/research_dec28/schedule_pilot_v1/reviewed_package/writing_reference.zip` | `48a4f79584b4f17fa1e5182c5358eb9ee9451c6596692f5845285b0f76380488` |
+| [Rebuilt ZIP](manuscript/writing_reference.zip) after N1–N4 | `68a631712fc2d95a097d6e802e95675682df5fd3de9a2ca1d7787e2a3ec4c412` |
+| [Paired validation CSV](../results/research_dec28/schedule_pilot_v1/paired_validation.csv) in both versions | `ee18c9c3bc0e8ff9c15c5edaa94c9ef233345dc1bdb1ac3c0ad55cb24feb6e57` |
+
 ## Dec28 — CIFAR-10 Step 1.3 and validation extension
 
 **ACCEPT — seed-0 discovery and four-seed confirmation evidence.** The [independent review](reviews/dec28-1.3-cifar10-external-review.md)

@@ -10,6 +10,8 @@ new research. Its numbering is separate from the historical checklist below.
 Dec28 Steps 1.1 and 1.2 established the standard-dataset discovery baselines;
 software and hardware results target a December 28, 2026 Pacific freeze.
 
+**Dec29 — Independently accepted schedule pilot.** Anoop also requested an [AI-authored writing reference](manuscript/writing_reference.pdf) for his independent rewrite. It has its own [editable package](manuscript/writing_reference.zip) outside the review snapshot. The revised reference restores the per-dataset worst observed test loss. The [matched seed-0 validation pilot](steps/dec28-8-seed0-schedule-pilot.md) finished all six 60-epoch fits. Fixed 0.1825 bought a larger transition reduction at greater accuracy cost than gradual peak 0.3 on both tasks. Developer replay matched all 60,000 validation predictions and the layer counts. The [independent verifier](reviews/dec28-8-schedule-pilot-external-review.md) accepted all six fits and the validation results.
+
 **Dec28 — Step 1.3 and CIFAR-10 discovery independently accepted.** Anoop authorized the full CIFAR-10 comparison
 after the earlier compute deferral. A one-epoch pilot and the first optimized
 epoch agreed on hard scores, classes and activity. The 40-epoch seed-0 baseline

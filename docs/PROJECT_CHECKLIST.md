@@ -62,7 +62,7 @@ Literature work can run alongside these steps.
 | Steps 5.1–5.5 | Matched Digits RTL/mapping/routing/activity/power comparison; board functional checks where available |
 | Step 6 (ongoing) | Final registry/tables, checkpoint/data/source provenance, reproducible artifact archive and limitations; supervisor-update notes for Anoop to review |
 | Step 7 | Independent final audit and experiment/hardware freeze by Dec 28; explicitly document omissions |
-| Step 8 | Anoop writes/revises the manuscript in his own words; technical/numerical audit, citations/figures, professor review, venue/template/deadline checks and submission preparation |
+| Step 8 | [Seed-0 schedule follow-up](steps/dec28-8-seed0-schedule-pilot.md) accepted after [independent replay and manuscript review](reviews/dec28-8-schedule-pilot-external-review.md). Anoop writes/revises the manuscript in his own words; technical/numerical audit, citations/figures, professor review, venue/template/deadline checks and submission preparation |
 
 The working plan reserves Dec 29–30 for manuscript work; actual venue
 requirements must be verified before submission. Sending to the professor or
