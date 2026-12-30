@@ -15,11 +15,11 @@ after the earlier compute deferral. A one-epoch pilot and the first optimized
 epoch agreed on hard scores, classes and activity. The 40-epoch seed-0 baseline
 reached 49.62% hard validation accuracy. The [CIFAR-10 comparison](steps/dec28-1.3-cifar10.md)
 replayed all 13 seed-0 models. A 0.1, B 0.03 and C 0.3 qualified for four
-paired seeds. Confirmation is running. The official CIFAR-10
+paired seeds. All 16 confirmation fits are now complete in the separate Linux checkout. The [second-shell confirmation review](reviews/dec28-2.6-cifar10-external-review.md) accepted all 16 fits. All 12 comparisons met the accuracy and activity criteria. The official CIFAR-10
 test set stays locked. The earlier held-out selection and the Digits hardware
 pair retain their original scope. The [second-shell review](reviews/dec28-1.3-cifar10-external-review.md)
 reproduced 650,000 hard scores, 65,000 classes and all activity counts.
-The four-seed comparison requires a separate review.
+The [four-seed summary](../results/research_dec28/03_confirmatory/cifar10_v2/confirmation.json) is separate from the official-test study.
 
 **Dec27 — Step 5.4 independently accepted within scope.** Commit `7971906` supplied 34 hash-checked
 portable Step 5.1 files. The separate checkout at `803bbbe` ran matched

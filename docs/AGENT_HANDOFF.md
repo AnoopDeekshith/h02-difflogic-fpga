@@ -5,9 +5,9 @@ Rules: [AGENTS.md](../AGENTS.md).
 
 ## Dec28 — CIFAR-10 Step 1.3 and validation extension
 
-**ACCEPT — seed-0 baseline and discovery only.** The [independent review](reviews/dec28-1.3-cifar10-external-review.md)
+**ACCEPT — seed-0 discovery and four-seed confirmation evidence.** The [independent review](reviews/dec28-1.3-cifar10-external-review.md)
 reported no blockers. Logs are under `runs/research_dec28/audit/cifar10_external.7LvunR/`.
-Four-seed confirmation is running and will require its own review.
+All 16 four-seed confirmation fits finished on the Linux checkout on Dec 28. The [confirmation review](reviews/dec28-2.6-cifar10-external-review.md) accepted the 16 fits. The [reviewed counts](../results/research_dec28/03_confirmatory/cifar10_v2/confirmation.json) and [walkthrough](steps/dec28-1.3-cifar10.md#four-seed-validation-confirmation) record the outcomes and seed-2 resumes in this checkout.
 The [walkthrough](steps/dec28-1.3-cifar10.md) records pilot
 v1 and the separately frozen v2 study. Use the Linux checkout at
 `~/h02-difflogic-fpga-dec27`. The original seed-0 runs used base commit
